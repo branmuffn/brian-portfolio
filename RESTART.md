@@ -8,14 +8,15 @@ A plain-language guide to stopping, restarting, and finding everything for your 
 
 | Part | What it is | Link / location | When you'll need it |
 |---|---|---|---|
-| **This folder** | All the code, plus your private `resume.pdf` and `about-me.md` | `~/fc/brian-portfolio` on this Mac | Every time. Always start Claude here. |
+| **This folder** | All the code | `~/Projects/brian-portfolio` on the M14 | Every time. Always start Claude here. |
+| **Private source facts** | `resume.pdf` and `about-me.md` (never published) | `~/Projects/portfolio-notes/private/portfolio-private/` | When a card or the resume changes. |
 | **GitHub** | Public copy of the code. Pushing to it publishes the site | https://github.com/branmuffn/brian-portfolio | Rarely. Claude pushes for you. |
 | **Vercel** | Hosts the live website | https://briantea.vercel.app (dashboard: https://vercel.com, project `brian-portfolio`) | Only if a deploy fails or you add a custom domain. |
 
 How they connect: **code in this folder → pushed to GitHub → Vercel builds and publishes it automatically.**
 
 The portfolio has no database. **Supabase** is only used by the Splitwise clone
-(`~/fc/splitwise-clone`, see its own `RESUME.md`).
+(`~/Projects/splitwise-clone`, see its own `RESUME.md`).
 
 ---
 
@@ -23,9 +24,12 @@ The portfolio has no database. **Supabase** is only used by the Splitwise clone
 
 | Project | Live | Code | Keep in mind |
 |---|---|---|---|
-| Splitwise clone | https://split-tea.vercel.app | https://github.com/branmuffn/splitwise-clone (local: `~/fc/splitwise-clone`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
-| Pledge dashboard | https://klrju2rpjcgffbf5yktsqp.streamlit.app/ | https://github.com/branmuffn/fc-dashboard | Streamlit apps sleep after ~12 hours. Open it before a demo and click the wake-up button. |
-| OnBoard | (no permanent live link) | https://github.com/thanizmy/OnBoard (team repo, **private**) | Visitors can't open the GitHub link yet. Decide: remove it, or ask Thanh to make the repo public. |
+| Splitwise clone | https://split-tea.vercel.app | https://github.com/branmuffn/splitwise-clone (local: `~/Projects/splitwise-clone`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
+| Pledge dashboard | https://klrju2rpjcgffbf5yktsqp.streamlit.app/ | https://github.com/branmuffn/fc-dashboard | Streamlit apps sleep when nobody visits (waking takes ~35 s; the card says "may take ~30 s to wake"). Open it before a demo and click the wake-up button. |
+| Downstream | https://downstream-map.vercel.app (`?demo=1` for the demo) | https://github.com/branmuffn/downstream-app | Not connected to GitHub: publish with `npx vercel --prod` from its folder (needs `npx vercel login`). |
+| Frontline Squad | https://frontlinesquad.vercel.app | https://github.com/branmuffn/frontline-squad | Push to `main` publishes it. |
+| Scribe Bot | demo: GitHub only | https://github.com/branmuffn/scribe-bot-demo | The real app is private and runs on the M14. |
+| OnBoard | (no permanent live link) | team repo, private | The card links the hackathon winners page, not the code (decided 2026-11-11). |
 
 ---
 
@@ -41,7 +45,7 @@ The portfolio has no database. **Supabase** is only used by the Splitwise clone
 1. Open **Terminal**.
 2. Run:
    ```
-   cd ~/fc/brian-portfolio
+   cd ~/Projects/brian-portfolio
    claude
    ```
    Starting in this folder makes Claude automatically read `CLAUDE.md`, the project's instructions

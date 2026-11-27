@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import type { TimelineItem as Entry } from "./content";
+import { Glyph } from "./glyph";
 
 // The desktop sidebar's ticks and the phone outline call this when they jump to a job, so its details open
 // (Brian, 2026-11-15: jumping to a job opens it; a project stays a card). Ids that aren't jobs are ignored.
@@ -11,7 +12,7 @@ export function openTimelineEntry(id: string) {
 }
 
 // One job or school on the Experience timeline (Brian, 2026-11-14): date, organization and title show; the bullets fold
-// behind a ▸ on every screen size (click or tap the entry or the ▸ to open). Brian is trying "folded everywhere" first.
+// behind a chevron on every screen size (click or tap the entry or the chevron to open). Brian is trying "folded everywhere" first.
 export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -57,8 +58,8 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
               }}
               className="-my-2.5 -mr-2 grid h-11 w-11 shrink-0 place-items-center text-lg text-accent"
             >
-              <span aria-hidden className={`transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}>
-                ▸
+              <span aria-hidden className={`inline-grid transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}>
+                <Glyph name="right" />
               </span>
             </button>
           )}

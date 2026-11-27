@@ -60,7 +60,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   Panels show big screenshots with one caption each (`shots[].caption`); all projects with screenshots, OnBoard included, use
   desktop shots (`phones`/`Features` is unused). Projects without screenshots use `details` (plain sentences, max 3). Work in progress goes in `next`.
 - **Phones (below 640px, `max-sm:` classes; 2026-11-14):** project cards are compact rows (8rem thumbnail beside the title, one-liner
-  below, badge under the thumbnail, no arrows/dots); panels use a square ✕ close button and tighter type. Target: every panel but
+  below, badge under the thumbnail, no arrows/dots); panels use a square Close button (drawn ✕) and tighter type. Target: every panel but
   OnBoard fits one 390x844 screen. Tablet/desktop styles must stay unchanged.
   Screenshots are captured at 2x (2400px wide) so in-place zoom (2.5x) stays sharp.
 - **Phone scroll rail** (Brian picked B, 2026-11-15; `app/scroll-rail.tsx`, phones only via `sm:hidden`): a scroll-spy
@@ -86,6 +86,14 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   `sudo chown` in their own Terminal.
 - `create-next-app` refuses non-empty folders: scaffold in a subfolder, then move it up.
 
+- **Keyboard and icons (2026-11-27, review PF-01..05):** each card has a "View details" button that appears only when
+  tabbed to (`data-open-details` in `app/clickable-card.tsx`; focus returns to it on close). The first Esc zooms a zoomed
+  screenshot back out, the second closes the panel. Screenshot dots are not Tab stops (`tabIndex={-1}`; the arrows and
+  arrow keys move). Icons (‹ › ✕ ↗ and the timeline chevron) are drawn SVGs from `app/glyph.tsx`, never typed
+  characters. A project's first link `note` (e.g. the Streamlit "may take ~30 s to wake") also shows under the card title.
+- **Next.js 16.4.6** (2026-11-27 security update). A first local `npm run build` may stop once with an upgrade notice;
+  rerunning continues. Check `npm audit --omit=dev` after upgrades.
+
 ## Current site content (as of 2026-11-11)
 
 Hero (headshot, name, tagline "Engineer. Learner. Builder.", headline, intro, Resume button) → Projects →
@@ -93,16 +101,16 @@ Experience & education timeline + skills → Contact (email, LinkedIn, GitHub, r
 2026-11-15 (Brian): 7 projects (Azure vendor-risk card moved into the Dow job as a bullet; self-hosted automation card removed; Scribe Bot is open source with clean 2x demo shots); skills are short text lines (trimmed); TD job has its 3 resume bullets (the TD card keeps summary + metric). 2026-11-14: "How I build with AI" removed; headshot 224px laptop / 184px phone (160px under 880px tall, 112px
 under 760px); Experience entries are `app/timeline-item.tsx`: bullets fold behind a ▸ on all screen sizes (Brian trying it; was phones only).
 
-Projects, in order:
-Order (2026-11-11): OnBoard, Frontline Squad (featured, live game), TD Bank fraud, Scribe Bot (coming soon),
-Splitwise clone, pledge dashboard, Azure vendor risk, self-hosted automation. Notes on the older items:
+Projects, in order (2026-11-27, from `app/content.ts`): OnBoard (Winner · $20K prize), Frontline Squad (Live),
+Synthetic identity fraud analysis (TD), Scribe Bot (Open source, demo repo), Downstream (In progress), Splitwise clone
+(Live demo), Pledge reconciliation dashboard. Notes on the older items (items 5-6 were removed 2026-11-15):
 
 1. **OnBoard** (featured): Gloo AI Hackathon 2026, Best of the Ministry Track, $20,000 team prize,
    ongoing. Card shows the 5-of-7 tester stat, Brian's role, the team, the stack, and links.
    Use **7 survey responses**, not "8 testers" (the user chose the survey numbers).
 2. **TD Bank synthetic identity fraud analysis** (featured): ~0.25% of accounts, ~7% of loss dollars.
 3. **Splitwise clone** (Live): https://split-tea.vercel.app, GitHub
-   `branmuffn/splitwise-clone`. Code is in `~/fc/splitwise-clone` (has its own CLAUDE.md).
+   `branmuffn/splitwise-clone`. Code is in `~/Projects/splitwise-clone` (has its own CLAUDE.md).
 4. **Pledge reconciliation dashboard**: Streamlit https://klrju2rpjcgffbf5yktsqp.streamlit.app/,
    GitHub `branmuffn/fc-dashboard`.
 5. **Cloud-based AI vendor risk assessment** (Azure, from resume; no link).
@@ -119,6 +127,6 @@ contradicts the resume and is ignored. The degree is "M.S. Analytics" (the resum
   be made public on its own.
 - Optional: add the "two installable apps (worker + partner)" and "three privacy levels" details
   to the OnBoard card (both in the OnBoard README).
-- Optional: custom domain, social link-preview image, n8n repo links if they exist.
+- Optional: custom domain. (Social link-preview image: done, `app/opengraph-image.png` + `twitter-image.png`.)
 - Done 2026-11-15 (Brian asked): the original `Headshot.jpg` was removed from git history (filter-repo, force push).
   Clone fresh on other machines instead of pulling.
