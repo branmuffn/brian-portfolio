@@ -6,6 +6,7 @@ import { SideNav, BottomNav } from "./side-nav";
 import { Gallery, Features } from "./gallery";
 import { ClickableCard } from "./clickable-card";
 import { ScrollRail, type RailItem } from "./scroll-rail";
+import { Glyph } from "./glyph";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -105,7 +106,7 @@ function ProjectTitle({ p, size }: { p: Project; size: "lg" | "md" }) {
     <h3 className={`${cls} font-bold leading-snug tracking-tight text-ink`}>
       {main ? (
         <a href={main.href} {...ext} className="relative -my-2 inline-block py-2 hover:text-accent">
-          {p.title}{"\u00a0"}<span aria-hidden className="text-lg text-accent">↗</span>
+          {p.title}{"\u00a0"}<Glyph name="external" className="text-lg text-accent" />
         </a>
       ) : (
         p.title
@@ -126,7 +127,7 @@ function Links({ p }: { p: Project }) {
             {...ext}
             className="relative -my-3 inline-flex items-center gap-1 py-3 font-semibold text-ink underline decoration-accent/50 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
-            {l.label} <span aria-hidden>↗</span>
+            {l.label} <Glyph name="external" />
           </a>
           {l.note && <span className="text-sm text-muted">({l.note})</span>}
         </span>
@@ -284,6 +285,7 @@ function ProjectCard({ p }: { p: Project }) {
       <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:text-[0.68rem]">{p.context}</p>
       <div className="mt-1 max-sm:[&_h3]:text-lg">
         <ProjectTitle p={p} size="md" />
+        {p.links?.[0]?.note && <p className="mt-0.5 text-sm text-muted">({p.links[0].note})</p>}
       </div>
       <p className="mt-1.5 leading-relaxed max-sm:col-span-2 max-sm:mt-2.5 max-sm:text-[0.9rem] max-sm:leading-normal">{p.oneLine}</p>
     </ClickableCard>
@@ -433,10 +435,10 @@ export default function Home() {
               </a>
               <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:gap-8 land:flex-wrap land:gap-x-6 land:gap-y-4">
                 <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="linkedin" /> {profile.linkedinLabel} <span aria-hidden>↗</span>
+                  <Icon name="linkedin" /> {profile.linkedinLabel} <Glyph name="external" />
                 </a>
                 <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="github" /> {profile.githubLabel} <span aria-hidden>↗</span>
+                  <Icon name="github" /> {profile.githubLabel} <Glyph name="external" />
                 </a>
               </div>
             </div>
@@ -445,7 +447,7 @@ export default function Home() {
           <footer className="border-t border-line pb-16 pt-8 text-sm text-muted">
             Built by Brian Tea with Next.js ·{" "}
             <a href="https://github.com/branmuffn/brian-portfolio" {...ext} className="relative -my-3 inline-block py-3 hover:text-accent">
-              Source on GitHub ↗
+              Source on GitHub <Glyph name="external" />
             </a>
           </footer>
         </main>

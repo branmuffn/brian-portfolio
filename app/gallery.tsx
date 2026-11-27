@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Shot } from "./content";
 import { ZoomImage } from "./zoom-image";
+import { Glyph } from "./glyph";
 
 type Props = {
   shots: Shot[];
@@ -78,10 +79,10 @@ export function Gallery({ shots, sizes, className = "", style, plain = false, ca
       >
         <Shot key={shots[i].src} {...shots[i]} sizes={sizes} />
         <button type="button" onClick={() => go(-1)} className={`${arrow} left-2`} aria-label="Previous screenshot">
-          <span aria-hidden>‹</span>
+          <Glyph name="left" />
         </button>
         <button type="button" onClick={() => go(1)} className={`${arrow} right-2`} aria-label="Next screenshot">
-          <span aria-hidden>›</span>
+          <Glyph name="right" />
         </button>
         <span
           className={`pointer-events-none absolute right-2 top-2 rounded bg-navy/85 px-2 py-1 font-mono text-xs text-ink ${plain ? "sr-only" : ""}`}
@@ -99,6 +100,7 @@ export function Gallery({ shots, sizes, className = "", style, plain = false, ca
             onClick={() => setI(k)}
             aria-label={`Screenshot ${k + 1} of ${n}`}
             aria-current={k === i}
+            tabIndex={-1}
             className="grid h-8 w-8 place-items-center"
           >
             <span className={`block h-2 rounded-full transition-all ${k === i ? "w-5 bg-accent" : "w-2 bg-muted/60 hover:bg-ink"}`} />
@@ -140,10 +142,10 @@ export function Features({ shots }: { shots: Shot[] }) {
           style={{ "--phone-w": `calc(var(--fit-h, 60dvh) * ${s.width / s.height})` } as React.CSSProperties}
         />
         <button type="button" onClick={() => go(-1)} className={`${arrow} -left-6`} aria-label="Previous screen">
-          <span aria-hidden>‹</span>
+          <Glyph name="left" />
         </button>
         <button type="button" onClick={() => go(1)} className={`${arrow} -right-6`} aria-label="Next screen">
-          <span aria-hidden>›</span>
+          <Glyph name="right" />
         </button>
       </div>
       <ol className="space-y-2">

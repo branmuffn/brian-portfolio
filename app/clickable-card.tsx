@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { Glyph } from "./glyph";
 
 // A project card. Clicking anywhere on it (outside its links)
 // opens a panel with the whole project on one screen. The panel grows out of the card and
@@ -146,7 +147,7 @@ export function ClickableCard({
     <article
       id={id}
       ref={card}
-      className={`group/card ${className} ${panel ? "cursor-pointer" : ""}`}
+      className={`group/card relative ${className} ${panel ? "cursor-pointer" : ""}`}
       // A quick second click would otherwise select a word.
       onMouseDown={(e) => {
         if (e.detail > 1 && !(e.target as HTMLElement).closest("a, button, dialog")) e.preventDefault();
@@ -161,6 +162,15 @@ export function ClickableCard({
         open();
       }}
     >
+      {panel && (
+        <button
+          type="button"
+          data-open-details
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-3 focus-visible:top-3 focus-visible:z-20 focus-visible:rounded-lg focus-visible:bg-navy focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          View details: {title}
+        </button>
+      )}
       {children}
       {panel && (
         <dialog
@@ -169,6 +179,8 @@ export function ClickableCard({
           onClose={() => (document.documentElement.style.overflow = "")}
           onCancel={(e) => {
             e.preventDefault(); // Esc: animate out instead of vanishing
+            const zoomed = sheet.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+            if (zoomed) return zoomed.click(); // first Esc zooms the screenshot back out
             close();
           }}
           className="m-0 h-dvh max-h-none w-screen max-w-none cursor-default bg-transparent p-0 text-body backdrop:bg-black/75"
@@ -195,7 +207,7 @@ export function ClickableCard({
                 // Phones: a square ✕ of the same height, so the header keeps its width.
                 className="absolute right-3 top-3 z-10 inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-navy-raised px-5 text-base font-semibold text-ink transition-colors hover:border-accent hover:text-accent max-sm:right-2 max-sm:top-2 max-sm:w-12 max-sm:justify-center max-sm:px-0"
               >
-                <span className="max-sm:sr-only">Close</span> <span aria-hidden className="text-lg leading-none max-sm:text-[1.35rem]">✕</span>
+                <span className="max-sm:sr-only">Close</span> <Glyph name="close" className="text-lg leading-none max-sm:text-[1.35rem]" />
               </button>
               {panel}
             </div>
