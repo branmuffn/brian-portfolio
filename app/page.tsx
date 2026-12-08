@@ -231,6 +231,7 @@ function ProjectPanel({ p }: { p: Project }) {
           first && (
             <Gallery
               shots={p.shots!}
+              label={p.title}
               sizes="(min-width: 1024px) 52rem, 100vw"
               captions
               // Desktop: the panel sets --fit-h so everything fits on screen (see ClickableCard's fit()).
@@ -283,7 +284,7 @@ function ProjectCard({ p }: { p: Project }) {
       className="scroll-mt-6 flex flex-col rounded-2xl border border-line bg-navy-raised/60 p-4 max-sm:grid max-sm:grid-cols-[8rem_minmax(0,1fr)] max-sm:grid-rows-[auto_1fr_auto] max-sm:gap-x-3.5 max-sm:p-3 transition duration-200 ease-out hover:border-accent/40 motion-safe:lg:hover:-translate-y-0.5 lg:hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.6)]"
     >
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
-        {p.shots ? <Gallery plain shots={p.shots} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
+        {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
         {(p.cardBadge ?? p.status) && (
           <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:static max-sm:mt-1.5 max-sm:inline-block max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
             {p.cardBadge ?? p.status}

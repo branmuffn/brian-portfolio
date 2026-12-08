@@ -8,6 +8,7 @@ import { Glyph } from "./glyph";
 
 type Props = {
   shots: Shot[];
+  label: string; // the project's name, so each carousel and its arrows have their own name (a11y X-e, 2026-12-08)
   sizes: string;
   className?: string;
   style?: React.CSSProperties;
@@ -33,7 +34,7 @@ function Plain({ src, alt, width, height, sizes }: Shot & { sizes: string }) {
 
 // A few screenshots with arrows, dots and swipe, like a product or Instagram carousel.
 // Each one still zooms in place (see ZoomImage). One screenshot = no arrows.
-export function Gallery({ shots, sizes, className = "", style, plain = false, captions = false }: Props) {
+export function Gallery({ shots, label, sizes, className = "", style, plain = false, captions = false }: Props) {
   const [i, setI] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const n = shots.length;
@@ -59,7 +60,7 @@ export function Gallery({ shots, sizes, className = "", style, plain = false, ca
     `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
 
   return (
-    <div className={className} style={style} role="group" aria-roledescription="carousel" aria-label="Screenshots">
+    <div className={className} style={style} role="group" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
       <div
         className="group/gal relative"
         onKeyDown={(e) => {
@@ -78,10 +79,10 @@ export function Gallery({ shots, sizes, className = "", style, plain = false, ca
         }}
       >
         <Shot key={shots[i].src} {...shots[i]} sizes={sizes} />
-        <button type="button" onClick={() => go(-1)} className={`${arrow} left-2`} aria-label="Previous screenshot">
+        <button type="button" onClick={() => go(-1)} className={`${arrow} left-2`} aria-label={`Previous screenshot: ${label}`}>
           <Glyph name="left" />
         </button>
-        <button type="button" onClick={() => go(1)} className={`${arrow} right-2`} aria-label="Next screenshot">
+        <button type="button" onClick={() => go(1)} className={`${arrow} right-2`} aria-label={`Next screenshot: ${label}`}>
           <Glyph name="right" />
         </button>
         <span
