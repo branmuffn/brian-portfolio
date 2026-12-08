@@ -33,8 +33,27 @@ function useActive(items: NavItem[]) {
 // Phones and tablets: a bar fixed to the bottom of the screen, like an app's tab bar.
 export function BottomNav({ items }: { items: NavItem[] }) {
   const active = useActive(items);
+  const bar = useRef<HTMLElement>(null);
+  // Firefox leaves a link that is already partly on screen where it is, so Tab could stop on one half hidden under
+  // this bar (a11y BT-01 follow-up, 2026-12-08). Keyboard focus only; the bar, the rail and pop-ups are left alone.
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      const el = e.target as HTMLElement | null;
+      const nav = bar.current;
+      if (!el?.matches || !nav || nav.contains(el) || getComputedStyle(nav).display === "none") return;
+      if (!el.matches(":focus-visible") || el.closest("dialog, [data-scroll-rail]")) return;
+      requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const top = nav.getBoundingClientRect().top;
+        if (r.bottom > top && r.top < top && r.height < top) window.scrollBy({ top: r.bottom - top + 12 });
+      });
+    };
+    document.addEventListener("focusin", onFocus);
+    return () => document.removeEventListener("focusin", onFocus);
+  }, []);
   return (
     <nav
+      ref={bar}
       aria-label="Sections"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-navy/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden land:hidden"
     >
