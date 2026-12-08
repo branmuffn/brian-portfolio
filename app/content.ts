@@ -116,6 +116,22 @@ export const projects: Project[] = [
     links: [{ href: "https://github.com/branmuffn/scribe-bot-demo", label: "GitHub" }],
   },
   {
+    title: "To-do system",
+    navLabel: "To-do",
+    context: "Google Sheets + Apps Script · Personal project",
+    status: "Ongoing",
+    oneLine: "One Google Sheet that shows what to start today, so important work begins before the deadline pressure.",
+    summary:
+      "A low-maintenance to-do system that replaced weekly Excel lists. Every task has a show-up date, so important work reaches the Today list early enough to start calmly.",
+    shots: [
+      desk("/projects/todo-today.jpg", "To-do system Today tab: top 3 focus items, then tasks that need attention now, repeating ones included (sample data)", "Today (sample data)", "My top 3 focus items sit at the top. Below them, formulas list what needs attention now (repeating tasks included) and count what is coming up in the next 2 weeks. Tick a box to finish a task; one more box undoes the last tick."),
+      desk("/projects/todo-backlog.jpg", "To-do system Master Backlog with status, start-by dates and deadlines (sample data)", "Master Backlog", "Every task in one list. Start By decides when a task shows up; Deadline is for real due dates only. Status fills itself."),
+      desk("/projects/todo-recurring.jpg", "To-do system Recurring tab with repeat rules and next due dates (sample data)", "Recurring", "Repeating tasks, either every so often from the last time or a set number of times per week or month."),
+      desk("/projects/todo-day.jpg", "Diagram of a day with the to-do system: morning check, focus blocks, two short sorts, evening check-in", "How a day works", "A 2-minute morning check, focus blocks for hard work, two short sorts for new items, and a 2-minute evening check-in. A script tidies the sheet every night."),
+    ],
+    tools: ["Google Sheets", "Apps Script", "Gmail add-on"],
+  },
+  {
     title: "Downstream",
     context: "Proposed OMSA capstone with Frontier Commons and IFI",
     status: "In progress",
