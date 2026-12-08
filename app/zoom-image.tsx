@@ -7,11 +7,14 @@ type Props = { src: string; alt: string; width: number; height: number; sizes: s
 
 const ZOOM = 2.5; // screenshots are 2x, so this stays sharp
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
+// Keyboard look-around while zoomed: each arrow press moves the zoom point 10% of the image that way.
+const PAN: Record<string, [number, number]> = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
 
 // A screenshot that zooms in place, like a store's product photos.
 // Mouse: click to zoom in where you clicked, move the mouse to look around, click (or move off the image) to zoom out.
 // Touch: tap to zoom in, drag to look around, tap again to zoom out.
-// Keyboard: Enter or Space toggles zoom. No libraries.
+// Keyboard: Enter or Space toggles zoom; while zoomed, the arrow keys look around (a11y BT-08, 2026-12-08) instead of
+// changing the picture. No libraries.
 export function ZoomImage({ src, alt, width, height, sizes, className = "", style }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [zoomed, setZoomed] = useState(false);
@@ -28,7 +31,8 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
       ref={box}
       role="button"
       tabIndex={0}
-      aria-label={zoomed ? `Zoom out: ${alt}` : `Zoom in: ${alt}`}
+      // One fixed name; aria-pressed alone says whether it's zoomed (a11y X-d, 2026-12-08).
+      aria-label={`Zoom: ${alt}`}
       aria-pressed={zoomed}
       className={`group/zoom relative select-none overflow-hidden rounded-md border border-line ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"} ${className}`}
       style={{ touchAction: zoomed ? "none" : "manipulation", ...style }}
@@ -58,6 +62,13 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
         setZoomed(true);
       }}
       onKeyDown={(e) => {
+        const d = PAN[e.key];
+        if (zoomed && d) {
+          e.preventDefault(); // no page scroll
+          e.stopPropagation(); // and the gallery keeps the same picture
+          setOrigin((o) => ({ x: clamp(o.x + d[0]), y: clamp(o.y + d[1]) }));
+          return;
+        }
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         setOrigin({ x: 50, y: 50 });

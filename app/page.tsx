@@ -42,6 +42,12 @@ for (const item of rail) {
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+// Screen readers only: says the link opens in a new tab (and that the resume is a PDF). Hidden text takes no room, so
+// nothing on screen moves (a11y X-b, 2026-12-08).
+function NewTab({ pdf = false }: { pdf?: boolean }) {
+  return <span className="sr-only">{pdf ? " (PDF, opens in new tab)" : " (opens in new tab)"}</span>;
+}
+
 function Icon({ name }: { name: "mail" | "github" | "linkedin" | "file" }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", "aria-hidden": true, className: "shrink-0" };
   if (name === "github")
@@ -107,6 +113,7 @@ function ProjectTitle({ p, size }: { p: Project; size: "lg" | "md" }) {
       {main ? (
         <a href={main.href} {...ext} className="relative -my-2 inline-block py-2 hover:text-accent">
           {p.title}{"\u00a0"}<Glyph name="external" className="text-lg text-accent" />
+          <NewTab />
         </a>
       ) : (
         p.title
@@ -128,6 +135,7 @@ function Links({ p }: { p: Project }) {
             className="relative -my-3 inline-flex items-center gap-1 py-3 font-semibold text-ink underline decoration-accent/50 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             {l.label} <Glyph name="external" />
+            <NewTab />
           </a>
           {l.note && <span className="text-sm text-muted">({l.note})</span>}
         </span>
@@ -223,6 +231,7 @@ function ProjectPanel({ p }: { p: Project }) {
           first && (
             <Gallery
               shots={p.shots!}
+              label={p.title}
               sizes="(min-width: 1024px) 52rem, 100vw"
               captions
               // Desktop: the panel sets --fit-h so everything fits on screen (see ClickableCard's fit()).
@@ -275,7 +284,7 @@ function ProjectCard({ p }: { p: Project }) {
       className="scroll-mt-6 flex flex-col rounded-2xl border border-line bg-navy-raised/60 p-4 max-sm:grid max-sm:grid-cols-[8rem_minmax(0,1fr)] max-sm:grid-rows-[auto_1fr_auto] max-sm:gap-x-3.5 max-sm:p-3 transition duration-200 ease-out hover:border-accent/40 motion-safe:lg:hover:-translate-y-0.5 lg:hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.6)]"
     >
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
-        {p.shots ? <Gallery plain shots={p.shots} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
+        {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
         {(p.cardBadge ?? p.status) && (
           <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:static max-sm:mt-1.5 max-sm:inline-block max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
             {p.cardBadge ?? p.status}
@@ -307,14 +316,11 @@ export default function Home() {
       >
         Skip to content
       </a>
-      {/* Phones and tablets: section links in a bar at the bottom, within thumb reach (desktop uses the sidebar) */}
-      <BottomNav items={nav} />
-      {/* Phones only: scroll-spy rail on the right edge; tap it for an outline of every section, project and job */}
-      <ScrollRail items={rail} />
 
       <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:flex lg:justify-between lg:gap-16 lg:px-16 land:flex land:justify-between land:gap-8 land:px-[max(2rem,env(safe-area-inset-left))]">
-        {/* Left column: sticky on desktop */}
-        <header id="top" className="pt-16 lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:pb-20 lg:pt-12 lg:[@media(max-height:880px)]:py-10 lg:[@media(max-height:760px)]:py-6 land:sticky land:top-0 land:flex land:h-dvh land:w-[42%] land:shrink-0 land:flex-col land:justify-between land:overflow-hidden land:py-3">
+        {/* Left column: sticky on desktop. Phones held sideways (land:): if enlarged text makes it taller than the
+            screen, it scrolls instead of cutting the text off (a11y BT-09, 2026-12-08); sideways stays clipped as before. */}
+        <header id="top" className="pt-16 lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:pb-20 lg:pt-12 lg:[@media(max-height:880px)]:py-10 lg:[@media(max-height:760px)]:py-6 land:sticky land:top-0 land:flex land:h-dvh land:w-[42%] land:shrink-0 land:flex-col land:justify-between land:overflow-x-hidden land:overflow-y-auto land:py-3">
           <div className="land:grid land:grid-cols-[auto_minmax(0,1fr)] land:items-center land:gap-x-4">
             <Image
               src={headshot}
@@ -345,16 +351,19 @@ export default function Home() {
             <li>
               <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="linkedin" /> LinkedIn
+                <NewTab />
               </a>
             </li>
             <li>
               <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="github" /> GitHub
+                <NewTab />
               </a>
             </li>
             <li>
               <a href={profile.resume} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="file" /> <span>Resume</span>
+                <NewTab pdf />
               </a>
             </li>
           </ul>
@@ -377,9 +386,10 @@ export default function Home() {
                 className="rounded-md border border-accent px-5 py-3 font-semibold text-accent transition-colors hover:bg-accent/10"
               >
                 Resume
+                <NewTab pdf />
               </a>
               <a href="#projects" className="rounded-md px-5 py-3 font-semibold text-ink transition-colors hover:text-accent">
-                See my projects ↓
+                See my projects <span aria-hidden>↓</span>
               </a>
             </div>
           </section>
@@ -424,6 +434,7 @@ export default function Home() {
                   className="relative -my-3 inline-block py-3 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 >
                   resume
+                  <NewTab pdf />
                 </a>{" "}
                 has the details.
               </p>
@@ -436,9 +447,11 @@ export default function Home() {
               <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:gap-8 land:flex-wrap land:gap-x-6 land:gap-y-4">
                 <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
                   <Icon name="linkedin" /> {profile.linkedinLabel} <Glyph name="external" />
+                  <NewTab />
                 </a>
                 <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
                   <Icon name="github" /> {profile.githubLabel} <Glyph name="external" />
+                  <NewTab />
                 </a>
               </div>
             </div>
@@ -448,10 +461,18 @@ export default function Home() {
             Built by Brian Tea with Next.js ·{" "}
             <a href="https://github.com/branmuffn/brian-portfolio" {...ext} className="relative -my-3 inline-block py-3 hover:text-accent">
               Source on GitHub <Glyph name="external" />
+              <NewTab />
             </a>
           </footer>
         </main>
       </div>
+
+      {/* Both are fixed to the screen, so they sit here, after the page, only for the Tab order: name and links first,
+          then the content, then these (a11y X-a, 2026-12-08). */}
+      {/* Phones and tablets: section links in a bar at the bottom, within thumb reach (desktop uses the sidebar) */}
+      <BottomNav items={nav} />
+      {/* Phones only: scroll-spy rail on the right edge; tap it for an outline of every section, project and job */}
+      <ScrollRail items={rail} />
     </div>
   );
 }

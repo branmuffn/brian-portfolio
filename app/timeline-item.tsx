@@ -44,8 +44,10 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
         <p className="font-mono text-sm uppercase tracking-wider text-muted">
           {t.dates} · {t.kind === "work" ? "Work" : "Education"}
         </p>
-        <h3 className="mt-1 flex items-start justify-between gap-3 text-xl font-semibold leading-snug text-ink">
-          {t.org}
+        {/* The chevron button sits beside the heading, not inside it, so the heading's name is just the organization
+            (a11y BT-04, 2026-12-08). Same flex row and classes as before, so nothing moves. */}
+        <div className="mt-1 flex items-start justify-between gap-3">
+          <h3 className="text-xl font-semibold leading-snug text-ink">{t.org}</h3>
           {points.length > 0 && (
             <button
               type="button"
@@ -63,7 +65,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
               </span>
             </button>
           )}
-        </h3>
+        </div>
         <p className="mt-1">
           {t.title}
           {t.place && <span className="text-muted"> · {t.place}</span>}
