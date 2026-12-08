@@ -122,6 +122,16 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
   const [peek, setPeek] = useState<string | null>(null);
   const shown = peek && subs[peek]?.length ? peek : active;
 
+  // Esc hides a tick's name, whether the mouse or Tab brought it up (a11y BT-05, 2026-12-08). It listens on the whole
+  // window, since a mouse visitor's keyboard focus is usually elsewhere. Names come back once the mouse moves over the
+  // menu again or focus moves to another link in it.
+  const [hush, setHush] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setHush(true);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   // Phones held sideways (Brian, 2026-11-19): press and drag over the menu. Touching a section shows its ticks, sliding
   // over a tick shows its name, and lifting the finger jumps to whatever is under it (like the right-hand rail).
   const drag = useRef<string | null | undefined>(undefined); // undefined = no touch drag
@@ -180,6 +190,7 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
         }
       }}
       onMouseLeave={() => setPeek(null)}
+      onMouseMove={() => hush && setHush(false)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPeek(null)}
     >
       <ul className="space-y-1">
@@ -190,7 +201,14 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
           // the line shrinks back and the column slides away from the mouse).
           const peeked = Boolean(list) && !isActive;
           return (
-            <li key={item.href} className="flex items-center" onFocus={() => setPeek(item.href)}>
+            <li
+              key={item.href}
+              className="flex items-center"
+              onFocus={() => {
+                setPeek(item.href);
+                setHush(false);
+              }}
+            >
               <a
                 href={item.href}
                 // Only the name and line switch columns (not the empty row beside them), so moving the mouse slantwise
@@ -244,9 +262,12 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
                             <span
                               // A navy backing so the name stays readable where it reaches the page content on
                               // narrow laptops (1024px wide).
-                              className={`tick-name pointer-events-none absolute left-full top-1/2 z-10 -translate-y-1/2 whitespace-nowrap rounded bg-navy px-1 text-[15px] leading-5 group-hover/t:opacity-100 group-focus-visible/t:opacity-100 ${touched ? "opacity-100" : "opacity-0"} ${
+                              // The mouse can move onto a name without it vanishing (a11y BT-05): it takes clicks only
+                              // while its own tick is hovered, which is exactly when it shows. Hidden names (and names
+                              // hidden by Esc) let clicks through to the page, as before.
+                              className={`tick-name pointer-events-none absolute left-full top-1/2 z-10 -translate-y-1/2 whitespace-nowrap rounded bg-navy px-1 text-[15px] leading-5 group-hover/t:pointer-events-auto group-hover/t:opacity-100 group-focus-visible/t:opacity-100 ${touched ? "opacity-100" : "opacity-0"} ${
                                 on ? "text-accent" : "text-ink"
-                              }`}
+                              } ${hush ? "pointer-events-none! opacity-0!" : ""}`}
                             >
                               {s.label}
                             </span>
