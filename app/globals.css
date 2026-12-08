@@ -26,6 +26,14 @@ html {
   font-size: 106.25%; /* 17px base: everything (all rem sizes) reads a little bigger */
 }
 
+/* Below 1024px the section bar covers the bottom of the screen. A link reached with Tab scrolls up far enough to stay
+   above it (a11y BT-01, 2026-12-08). Section and outline jumps line up with the top, so they don't move. */
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
 body {
   background: #0b1324;
   color: #b9c4d6;
