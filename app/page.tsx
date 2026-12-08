@@ -42,6 +42,12 @@ for (const item of rail) {
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+// Screen readers only: says the link opens in a new tab (and that the resume is a PDF). Hidden text takes no room, so
+// nothing on screen moves (a11y X-b, 2026-12-08).
+function NewTab({ pdf = false }: { pdf?: boolean }) {
+  return <span className="sr-only">{pdf ? " (PDF, opens in new tab)" : " (opens in new tab)"}</span>;
+}
+
 function Icon({ name }: { name: "mail" | "github" | "linkedin" | "file" }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", "aria-hidden": true, className: "shrink-0" };
   if (name === "github")
@@ -107,6 +113,7 @@ function ProjectTitle({ p, size }: { p: Project; size: "lg" | "md" }) {
       {main ? (
         <a href={main.href} {...ext} className="relative -my-2 inline-block py-2 hover:text-accent">
           {p.title}{"\u00a0"}<Glyph name="external" className="text-lg text-accent" />
+          <NewTab />
         </a>
       ) : (
         p.title
@@ -128,6 +135,7 @@ function Links({ p }: { p: Project }) {
             className="relative -my-3 inline-flex items-center gap-1 py-3 font-semibold text-ink underline decoration-accent/50 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             {l.label} <Glyph name="external" />
+            <NewTab />
           </a>
           {l.note && <span className="text-sm text-muted">({l.note})</span>}
         </span>
@@ -342,16 +350,19 @@ export default function Home() {
             <li>
               <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="linkedin" /> LinkedIn
+                <NewTab />
               </a>
             </li>
             <li>
               <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="github" /> GitHub
+                <NewTab />
               </a>
             </li>
             <li>
               <a href={profile.resume} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="file" /> <span>Resume</span>
+                <NewTab pdf />
               </a>
             </li>
           </ul>
@@ -374,9 +385,10 @@ export default function Home() {
                 className="rounded-md border border-accent px-5 py-3 font-semibold text-accent transition-colors hover:bg-accent/10"
               >
                 Resume
+                <NewTab pdf />
               </a>
               <a href="#projects" className="rounded-md px-5 py-3 font-semibold text-ink transition-colors hover:text-accent">
-                See my projects ↓
+                See my projects <span aria-hidden>↓</span>
               </a>
             </div>
           </section>
@@ -421,6 +433,7 @@ export default function Home() {
                   className="relative -my-3 inline-block py-3 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 >
                   resume
+                  <NewTab pdf />
                 </a>{" "}
                 has the details.
               </p>
@@ -433,9 +446,11 @@ export default function Home() {
               <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:gap-8 land:flex-wrap land:gap-x-6 land:gap-y-4">
                 <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
                   <Icon name="linkedin" /> {profile.linkedinLabel} <Glyph name="external" />
+                  <NewTab />
                 </a>
                 <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
                   <Icon name="github" /> {profile.githubLabel} <Glyph name="external" />
+                  <NewTab />
                 </a>
               </div>
             </div>
@@ -445,6 +460,7 @@ export default function Home() {
             Built by Brian Tea with Next.js ·{" "}
             <a href="https://github.com/branmuffn/brian-portfolio" {...ext} className="relative -my-3 inline-block py-3 hover:text-accent">
               Source on GitHub <Glyph name="external" />
+              <NewTab />
             </a>
           </footer>
         </main>
