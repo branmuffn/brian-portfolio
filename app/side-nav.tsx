@@ -65,7 +65,8 @@ export function BottomNav({ items }: { items: NavItem[] }) {
               <a
                 href={n.href}
                 aria-current={on ? "location" : undefined}
-                className={`relative block px-1.5 py-4 font-mono text-[13px] font-semibold uppercase tracking-wide sm:text-sm ${on ? "text-accent" : "text-muted hover:text-ink"}`}
+                // 11px on phones 360px and narrower, so all four fit with a reader's text spacing (BT-11, V7-3 B, 2026-12-08)
+                className={`relative block px-1.5 py-4 font-mono text-[13px] font-semibold uppercase tracking-wide max-[361px]:text-[11px] sm:text-sm ${on ? "text-accent" : "text-muted hover:text-ink"}`}
               >
                 <span aria-hidden className={`absolute inset-x-1.5 top-0 h-0.5 rounded-full bg-accent transition-opacity ${on ? "opacity-100" : "opacity-0"}`} />
                 {n.short ?? n.label}
@@ -268,7 +269,8 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
                               glowOnLanding(s.id); // and the card or job lights up once you're there
                             }}
                             aria-current={on ? "location" : undefined}
-                            className="group/t relative flex h-2.5 w-8 items-center px-1.5 outline-none"
+                            // 24px rows: easy to hit with a mouse, the tick itself unchanged (a11y BT-02, Brian picked V7-1 A, 2026-12-08)
+                            className="group/t relative flex h-6 w-8 items-center px-1.5 outline-none"
                           >
                             <span
                               aria-hidden

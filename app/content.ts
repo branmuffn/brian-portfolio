@@ -24,6 +24,7 @@ export type Shot = { src: string; alt: string; width: number; height: number; ti
 
 export type Project = {
   title: string;
+  titleBreaks?: string; // the title with soft hyphens (\u00ad) where a long name may break on phones under 375px (browsers never hyphenate capitalized words)
   context: string;
   oneLine: string; // the card on the main page: one short sentence
   summary?: string; // the panel: about two lines
@@ -47,6 +48,7 @@ const desk = (src: string, alt: string, title: string, caption: string, height =
 export const projects: Project[] = [
   {
     title: "OnBoard",
+    titleBreaks: "On\u00adBoard",
     context: "Gloo AI Hackathon 2026 · Team project",
     award: "Winner, Best of the Ministry Track · $20,000 team prize",
     status: "Ongoing",
@@ -135,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     title: "Downstream",
+    titleBreaks: "Down\u00adstream",
     context: "Proposed OMSA capstone with Frontier Commons and IFI",
     status: "In progress",
     oneLine: "Shows IFI which U.S. cities to check on when a crisis hits international students' home countries.",

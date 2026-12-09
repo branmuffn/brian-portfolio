@@ -11,7 +11,7 @@
 @theme inline {
   --color-navy: #0b1324;
   --color-navy-raised: #111c33;
-  --color-line: #22304d;
+  --color-line: #536283; /* card borders 3:1 on navy (V7-4 B, 2026-12-08; was #22304d, 1.4:1) */
   --color-ink: #e8edf7;
   --color-body: #b9c4d6;
   --color-muted: #97a5bf;
