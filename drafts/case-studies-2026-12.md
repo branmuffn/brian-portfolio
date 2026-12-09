@@ -11,7 +11,7 @@ Anything a repo doesn't state is marked [NEEDS BRIAN]. Source notes for each sec
 hard part, and most tools that do it send your audio to someone else's cloud.
 
 **Who it's for.** I built it for my own conversations first. Anyone with a Mac that stays on and their own AI key can
-run it, and a public web demo with made-up meetings lets anyone click through it. Other target users: [NEEDS BRIAN].
+run it, and a public web demo with made-up meetings lets anyone click through it. It's a personal tool: I'm the user.
 
 **What I built.** A private, self-hosted app that turns recordings into searchable transcripts, tasks with owners
 and due dates ("you owe" and "they owe you"), decisions and notes about people. Recordings sync from a phone to a
@@ -36,21 +36,22 @@ installable on phone and desktop.
 Actions runs the suite and a gitleaks secret scan on every push; a pre-commit hook blocks commits that look like
 secrets. The repo holds 739 test functions in 54 files, including a page-speed budget (every main page under one
 second) and an every-button sweep. The last recorded run in the history was 412 passed, 18 skipped.
-Current pass count: [NEEDS BRIAN]. A deliberate failed deploy proved the rollback works.
+On December 8, 2026 the public repo's suite ran 970 passed, 18 skipped (with `uv sync --group full`); the private
+app it comes from runs 1,086. A deliberate failed deploy proved the rollback works.
 
-**What's next.** Tune output quality against a small rated benchmark set after real use. Accuracy figures for
-transcription and speaker matching, and real monthly AI spend: [NEEDS BRIAN]. Roadmap beyond that: [NEEDS BRIAN].
+**What's next.** Tune output quality against a small rated benchmark set after real use. The longer-term goal is
+running the AI on my own hardware too, once I have a machine that can handle it.
 
 ---
 
 ## Splitwise clone
 
 **Problem.** A clone of Splitwise: track shared costs in a group, work out who owes whom, and settle up. It started
-as a 3-feature brief in week 3 of the Frontier Commons build bootcamp and grew well past it. Problem statement in my
-own words: [NEEDS BRIAN].
+as a 3-feature brief in week 3 of the Frontier Commons build bootcamp and grew well past it. I wanted a free version
+for myself instead of paying for pricier apps: easier than a spreadsheet, cheaper than the paid alternatives. At the
+end of the day it's just math and accounting.
 
-**Who it's for.** Bootcamp reviewers, through a one-click demo with no sign-up. Intended users beyond reviewers:
-[NEEDS BRIAN].
+**Who it's for.** Me and friends on trips, mainly. Bootcamp reviewers get a one-click demo with no sign-up.
 
 **What I built.** A live Next.js, TypeScript and Supabase app on Vercel. Groups with invite links and 6-character
 join codes; expenses in multiple currencies with five split types (equal, exact, percent, shares and itemized, with tax
@@ -70,7 +71,8 @@ move real money.
   deleted by a daily job after 30 days.
 - **No extra libraries.** Charts are hand-built.
 - **Server next to the database.** Pages took 0.9 to 1.7 seconds while every query crossed the country, so the
-  server was pinned to the database's region. Load time after the move: [NEEDS BRIAN].
+  server was pinned to the database's region. Signed-in pages now load in 0.25 to 0.43 seconds (measured
+  December 8, 2026).
 
 **How it was tested.** 40 unit tests on Node's built-in runner for money, splits and balances, including randomized
 settle-up checks. 193 end-to-end checks across 6 files submit real forms as several fake users against the live
@@ -78,7 +80,7 @@ database. SQL permission tests run in an in-memory Postgres: 39 of 39 pass, and 
 type checks and a build run before commits. There is no CI yet.
 
 **What's next.** CI on every pull request, server-sent reminder emails, 1-on-1 expenses outside groups, avatars, and
-an undo for deleted expenses. Usage numbers: [NEEDS BRIAN].
+an undo for deleted expenses.
 
 ---
 
@@ -110,32 +112,22 @@ All data in the prototype is mock.
 **How it was tested.** No automated test suite is in the repo. A written deploy checklist covers eight checks on
 production, from the demo tour to saved settings, password reset, phones and a clean browser console. The latest
 fix was checked in a browser at 412 and 1280 pixels wide. Caching the map outline cut re-render time on a slider drag from
-about 31 ms to about 1 ms. Results of the full checklist run: [NEEDS BRIAN].
+about 31 ms to about 1 ms. The live site runs in demo-only mode for now (accounts are built but not switched on), so
+half the checklist applies: on December 8, 2026 the landing screen and demo, the one-click demo link, phones and a
+clean browser console all passed in Chrome and Firefox. The four account checks wait until sign-in is switched on.
 
 **What's next.** The proposed Spring 2027 scope: connect to Frontier Commons' Upstream country signals, build real
 student estimates by country for each metro from SEVIS, IPEDS and university data, shown as ranges, then validate
 with weekly staff ratings and report the hit rate. If Upstream data isn't available, GDELT stands in. Current status
-of the real dataset: [NEEDS BRIAN].
+of the real dataset: not in yet, so the prototype still runs on mock data.
 
 ---
 
-## Gaps to fill ([NEEDS BRIAN])
+## Gaps filled (December 8, 2026)
 
-Scribe Bot
-1. Target users beyond yourself.
-2. Current test pass count (last recorded: 412 passed, 18 skipped, before later updates).
-3. Transcription and speaker-matching accuracy, and real monthly AI spend.
-4. Roadmap beyond tuning against the benchmark set.
-
-Splitwise clone
-5. The problem in your own words.
-6. Intended users beyond bootcamp reviewers.
-7. Page load time after moving the server next to the database.
-8. Usage numbers, if any.
-
-Downstream
-9. Results of the eight-check deploy test.
-10. Current status of the real dataset for the practicum.
+Brian answered 1, 3 (no numbers), 4, 5, 6, 8 (none) and 10. Claude measured 2 (full test run of scribe-bot-demo at
+82b13b9), 7 (live site, 4 loads per page) and 9 (live site, Chrome and Firefox, computer and phone). No [NEEDS BRIAN]
+left.
 
 ## Sources
 
@@ -146,7 +138,8 @@ tests/unit/test_page_speed.py; test counts from `grep -rhE '^\s*(async )?def tes
 
 Splitwise clone (branmuffn/splitwise-clone): README.md (Features, How it works); CLAUDE.md (project summary, working
 rules, one-click demo, end-to-end tests, current status, what's next); src/lib/balances.test.ts; commits a654a7a
-(column grants, 39/39 SQL tests), 56800e8 (region move, 0.9 to 1.7 s), 80ec511 (demo cleanup).
+(column grants, 39/39 SQL tests), 56800e8 (region move, 0.9 to 1.7 s), 80ec511 (demo cleanup). Load time after the
+move: Playwright, signed-in demo account, median of 4 warm loads (December 8, 2026).
 
 Downstream (branmuffn/downstream-app): README.md; CLAUDE.md; DEPLOY.md section 5; index.html (landing text, score
 page, limits, proposed practicum scope); supabase/schema.sql (team_hit_rate); commits 53ca6b3 (vendored libraries,
