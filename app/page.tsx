@@ -7,6 +7,7 @@ import { Gallery, Features } from "./gallery";
 import { ClickableCard } from "./clickable-card";
 import { ScrollRail, type RailItem } from "./scroll-rail";
 import { Glyph } from "./glyph";
+import { LandFit } from "./land-fit";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -84,8 +85,9 @@ function SectionHeading({ id, index, title }: { id: string; index: string; title
     <div className="mb-10">
       <p className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-accent">{index}</p>
       <h2 id={`${id}-title`} className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        <a href={`#${id}`} className="group/h relative -my-1 inline-flex items-baseline gap-3 py-1 hover:text-accent">
-          {title}
+        <a href={`#${id}`} className="group/h relative -my-1 inline-flex max-w-full items-baseline gap-3 py-1 hover:text-accent">
+          {/* min-w-0: with very big phone text a long title wraps instead of pushing the "#" off the screen */}
+          <span className="min-w-0">{title}</span>
           <span aria-hidden className="text-2xl text-muted opacity-0 transition-opacity group-hover/h:opacity-100">
             #
           </span>
@@ -337,7 +339,7 @@ export default function Home() {
             <p className="mt-3 text-lg font-medium text-accent sm:text-xl land:mt-0.5 land:text-base land:leading-snug">{profile.tagline}</p>
             {/* Short landscape (laptop at 200% zoom, phone sideways): headline full width under the photo, Boston, MA under it on the
                 same left edge (a11y BT-07, Brian picked V7-2 B + "move Boston, MA left", 2026-12-08). */}
-            <p className="mt-4 max-w-sm text-lg leading-relaxed lg:max-xl:mt-3 lg:max-xl:text-base lg:[@media(max-height:760px)]:mt-2 land:col-span-2 land:mt-3 land:max-w-[420px] land:text-base land:leading-[1.4]">{profile.headline}</p>
+            <p className="hero-headline mt-4 max-w-sm text-lg leading-relaxed lg:max-xl:mt-3 lg:max-xl:text-base lg:[@media(max-height:760px)]:mt-2 land:col-span-2 land:mt-3 land:max-w-[420px] land:text-base land:leading-[1.4]">{profile.headline}</p>
             <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted land:col-span-2 land:mt-1.5 land:[@media(max-height:350px)]:hidden">
               <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-accent" />
               {profile.location}
@@ -350,7 +352,7 @@ export default function Home() {
               Below 1024px (2026-11-19, Brian: "3 and 1 doesn't look good"): equal buttons, 2x2 on phones, 4 across on tablets.
               2026-12-08: laptop windows 700px tall or less get the small gap at every width (1280x610 cut the links off), and the
               112px photo rule above has "!" because the 880px rule beat it from 1280px up, pushing these links below the screen. */}
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-6 font-medium lg:mt-12 lg:max-xl:mt-8 max-xl:gap-x-[10px] max-xl:text-[15px] lg:[@media(max-height:760px)]:mt-6 lg:[@media(max-height:700px)]:mt-3! max-lg:grid max-lg:grid-cols-4 max-lg:gap-3 max-sm:grid-cols-2 land:mt-2 land:grid-cols-4 land:gap-2" aria-label="Links">
+          <ul className="hero-links mt-10 flex flex-wrap gap-x-6 gap-y-6 font-medium lg:mt-12 lg:max-xl:mt-8 max-xl:gap-x-[10px] max-xl:text-[15px] lg:[@media(max-height:760px)]:mt-6 lg:[@media(max-height:700px)]:mt-3! max-lg:grid max-lg:grid-cols-4 max-lg:gap-3 max-sm:grid-cols-2 land:mt-2 land:grid-cols-4 land:gap-2" aria-label="Links">
             <li>
               <a href={`mailto:${profile.email}`} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="mail" /> Email
@@ -452,13 +454,16 @@ export default function Home() {
               >
                 {profile.email}
               </a>
-              <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:gap-8 land:flex-wrap land:gap-x-6 land:gap-y-4">
+              {/* Phones and tablets: labels can break and the pair can wrap, so bigger phone text never pushes them off the screen
+                  (2026-12-08). Laptops (lg) keep them unbroken on one row, exactly as before: wrapping there changed how
+                  the two page columns share the width. */}
+              <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:flex-wrap sm:gap-8 lg:flex-nowrap land:flex-wrap land:gap-x-6 land:gap-y-4">
                 <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="linkedin" /> {profile.linkedinLabel} <Glyph name="external" />
+                  <Icon name="linkedin" /> <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{profile.linkedinLabel}</span> <Glyph name="external" />
                   <NewTab />
                 </a>
                 <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="github" /> {profile.githubLabel} <Glyph name="external" />
+                  <Icon name="github" /> <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{profile.githubLabel}</span> <Glyph name="external" />
                   <NewTab />
                 </a>
               </div>
@@ -481,6 +486,7 @@ export default function Home() {
       <BottomNav items={nav} />
       {/* Phones only: scroll-spy rail on the right edge; tap it for an outline of every section, project and job */}
       <ScrollRail items={rail} />
+      <LandFit />
     </div>
   );
 }
