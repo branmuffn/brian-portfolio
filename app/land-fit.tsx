@@ -34,16 +34,21 @@ export function LandFit() {
     const mq = window.matchMedia(PINNED);
     let raf = 0;
     const fit = () => {
+      // "fitting" stops all animation in the column while it measures (globals.css), so each step is read as it ends up.
+      hd.classList.add("fitting");
       hd.classList.remove(...ALL);
-      if (!mq.matches) return;
-      if ([...hd.querySelectorAll(".hero-links a")].some(spills)) hd.classList.add("links-2");
-      // Each step adds to the ones before; stop at the first that fits. "Fits" = the content ends inside the column;
-      // its bottom padding may be used up (short laptops already do that), 1 px of rounding allowed.
-      const fits = () => hd.scrollHeight - parseFloat(getComputedStyle(hd).paddingBottom) <= hd.clientHeight + 1;
-      for (const lvl of LEVELS) {
-        if (fits()) break;
-        hd.classList.add(lvl);
+      if (mq.matches) {
+        if ([...hd.querySelectorAll(".hero-links a")].some(spills)) hd.classList.add("links-2");
+        // Each step adds to the ones before; stop at the first that fits. "Fits" = the content ends inside the column;
+        // its bottom padding may be used up (short laptops already do that), 1 px of rounding allowed.
+        const fits = () => hd.scrollHeight - parseFloat(getComputedStyle(hd).paddingBottom) <= hd.clientHeight + 1;
+        for (const lvl of LEVELS) {
+          if (fits()) break;
+          hd.classList.add(lvl);
+        }
       }
+      void hd.offsetHeight; // settle the final layout before animation comes back, so nothing animates into place
+      hd.classList.remove("fitting");
     };
     const later = () => {
       cancelAnimationFrame(raf);

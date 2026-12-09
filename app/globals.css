@@ -122,6 +122,12 @@ li.landed::after {
     display: none;
   }
 }
+/* While land-fit.tsx measures, nothing in the column animates, so it reads the finished layout. (Reduced-motion mode
+   gives every element a 0.01 ms transition, so it read the old spacing and sometimes took one step too many.) */
+#top.fitting,
+#top.fitting * {
+  transition: none !important;
+}
 /* 4: still too tall: the column scrolls away with the page, like on an upright phone (sideways phones, and laptops
    with enlarged text) */
 @media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) and (max-width: 1023.98px), (min-width: 1024px) {
