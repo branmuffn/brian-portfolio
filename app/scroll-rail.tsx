@@ -167,8 +167,9 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
               key={item.id}
               aria-hidden
               // Sub-ticks (projects, jobs) short, thin and faint; sections longer and brighter (Brian picked S1, 2026-11-15).
+              // Sub-ticks white/36 = 3.3:1, easier to see (V7-4 B, 2026-12-08; was 2:1).
               className={`block rounded-full transition-[width,background-color] duration-200 motion-reduce:transition-none ${
-                on ? "h-[3px] w-4 bg-accent" : item.sub ? "h-[2px] w-1.5 bg-white/[0.22]" : "h-[3px] w-3.5 bg-white/[0.62]"
+                on ? "h-[3px] w-4 bg-accent" : item.sub ? "h-[2px] w-1.5 bg-white/[0.36]" : "h-[3px] w-3.5 bg-white/[0.62]"
               }`}
             />
           );
