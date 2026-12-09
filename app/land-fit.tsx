@@ -32,6 +32,7 @@ export function LandFit() {
     const hd = document.getElementById("top");
     if (!hd) return;
     const mq = window.matchMedia(PINNED);
+    const land = window.matchMedia(LAND);
     let raf = 0;
     const fit = () => {
       // "fitting" stops all animation in the column while it measures (globals.css), so each step is read as it ends up.
@@ -39,9 +40,17 @@ export function LandFit() {
       hd.classList.remove(...ALL);
       if (mq.matches) {
         if ([...hd.querySelectorAll(".hero-links a")].some(spills)) hd.classList.add("links-2");
-        // Each step adds to the ones before; stop at the first that fits. "Fits" = the content ends inside the column;
-        // its bottom padding may be used up (short laptops already do that), 1 px of rounding allowed.
-        const fits = () => hd.scrollHeight - parseFloat(getComputedStyle(hd).paddingBottom) <= hd.clientHeight + 1;
+        // Each step adds to the ones before; stop at the first that fits. "Fits" = the content ends inside the column,
+        // 1 px of rounding allowed. Short laptops may use up the bottom padding (they always did); sideways phones keep
+        // it (K27, Brian 2026-12-09: the buttons sat on the bottom edge of his Pixel), measured from the last child's
+        // bottom so it doesn't depend on how each browser counts padding in scrollHeight.
+        const fits = () => {
+          if (!land.matches) return hd.scrollHeight - parseFloat(getComputedStyle(hd).paddingBottom) <= hd.clientHeight + 1;
+          const last = hd.lastElementChild;
+          if (!last) return true;
+          const box = hd.getBoundingClientRect(), pad = parseFloat(getComputedStyle(hd).paddingBottom);
+          return hd.scrollHeight <= hd.clientHeight + 1 && last.getBoundingClientRect().bottom <= box.bottom - pad + 1;
+        };
         for (const lvl of LEVELS) {
           if (fits()) break;
           hd.classList.add(lvl);

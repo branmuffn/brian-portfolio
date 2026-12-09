@@ -323,10 +323,10 @@ export default function Home() {
         Skip to content
       </a>
 
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:flex lg:justify-between lg:gap-16 lg:px-16 land:flex land:justify-between land:gap-8 land:px-[max(2rem,env(safe-area-inset-left))]">
+      <div className="relative mx-auto max-w-7xl px-7 sm:px-12 lg:flex lg:justify-between lg:gap-16 lg:px-[4.5rem] land:flex land:justify-between land:gap-8 land:px-[max(2.5rem,env(safe-area-inset-left))]">
         {/* Left column: sticky on desktop. Phones held sideways (land:): if enlarged text makes it taller than the
             screen, it scrolls instead of cutting the text off (a11y BT-09, 2026-12-08); sideways stays clipped as before. */}
-        <header id="top" className="pt-16 lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:pb-20 lg:pt-12 lg:[@media(max-height:880px)]:py-10 lg:[@media(max-height:760px)]:py-6 land:sticky land:top-0 land:flex land:h-dvh land:w-[42%] land:shrink-0 land:flex-col land:justify-between land:overflow-x-hidden land:overflow-y-auto land:py-3">
+        <header id="top" className="pt-16 lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:pb-20 lg:pt-12 lg:[@media(max-height:880px)]:py-10 lg:[@media(max-height:760px)]:py-6 land:sticky land:top-0 land:flex land:h-dvh land:w-[42%] land:shrink-0 land:flex-col land:justify-between land:overflow-x-hidden land:overflow-y-auto land:py-5 land:-ml-1.5 land:pl-1.5">
           <div className="land:grid land:grid-cols-[auto_minmax(0,1fr)] land:items-center land:gap-x-4">
             <Image
               src={headshot}
