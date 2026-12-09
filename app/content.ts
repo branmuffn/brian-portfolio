@@ -109,13 +109,16 @@ export const projects: Project[] = [
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
     summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes.",
     shots: [
-      desk("/projects/scribe-bot-today.jpg", "Scribe Bot's Today page in Demo mode: next tasks and late promises from made-up meetings", "Today (demo data)", "Your next tasks and the promises others made to you, pulled from recorded conversations.", 1612),
-      desk("/projects/scribe-bot-conversation.jpg", "A made-up Scribe Bot conversation with its summary, tasks and transcript", "A conversation", "Each conversation gets a summary, tasks both ways, decisions, and a transcript you can correct. Speech recognition runs on a home server.", 1612),
+      desk("/projects/scribe-bot-today-2026-12.jpg", "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
+      desk("/projects/scribe-bot-conversation-2026-12.jpg", "A made-up Scribe Bot conversation with its summary, tasks and transcript", "A conversation", "Each conversation gets a summary, tasks both ways, decisions, and a transcript you can correct. Speech recognition runs on a home server.", 1612),
       desk("/projects/scribe-bot-how-it-works.jpg", "Diagram of how Scribe Bot works: phone recording, speech to text on the home server, a privacy check, and the web app", "How it works", "Speech to text runs on the home server. Private conversations never reach a cloud AI; for the rest, Claude sees text only, within cost caps.", 1612),
-      desk("/projects/scribe-bot-tasks.jpg", "Scribe Bot's task list across all conversations (demo data)", "Tasks", "Every task from every conversation in one list, with due dates and who is waiting on whom.", 1612),
+      desk("/projects/scribe-bot-tasks-2026-12.jpg", "Scribe Bot's task list across all conversations (demo data)", "Tasks", "Every task from every conversation in one list, with due dates and who is waiting on whom.", 1612),
     ],
     tools: ["Python", "FastAPI", "sherpa-onnx", "Claude"],
-    links: [{ href: "https://github.com/branmuffn/scribe-bot-demo", label: "GitHub" }],
+    links: [
+      { href: "https://scribe-bot.vercel.app", label: "Try the demo" },
+      { href: "https://github.com/branmuffn/scribe-bot-demo", label: "GitHub" },
+    ],
   },
   {
     title: "To-do system",
