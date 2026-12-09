@@ -80,6 +80,53 @@ li.landed::after {
   }
 }
 
+/* Phones held sideways: when the pinned left column can't fit (short screen or bigger text), land-fit.tsx adds
+   fit-1..fit-4 to it, one step at a time, until it does (Brian's Pixel 7 in Firefox, 2026-12-08). */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) and (max-width: 1023.98px) {
+  #top.fit-1 {
+    padding-block: 0.5rem;
+  }
+  #top.fit-1 .hero-headline,
+  #top.fit-1 .hero-links {
+    margin-top: 0.375rem;
+  }
+  #top.fit-1 nav[aria-label="Sections"] {
+    margin-top: 0.25rem;
+  }
+  #top.fit-1 nav[aria-label="Sections"] li > a {
+    padding-block: 1px;
+  }
+  /* 2: the four section names side by side, two to a row (more rows if the column is narrow), without their lines
+     (the active one stays orange) */
+  #top.fit-2 nav[aria-label="Sections"] > ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: 0.125rem;
+  }
+  #top.fit-2 nav[aria-label="Sections"] > ul > li {
+    margin: 0;
+  }
+  #top.fit-2 nav[aria-label="Sections"] li > a {
+    letter-spacing: 0.08em;
+  }
+  #top.fit-2 nav[aria-label="Sections"] li > a > span[aria-hidden] {
+    display: none;
+  }
+  #top.fit-3 .hero-headline {
+    display: none;
+  }
+}
+/* 4: still too tall: the column scrolls away with the page, like on an upright phone (sideways phones, and laptops
+   with enlarged text) */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) and (max-width: 1023.98px), (min-width: 1024px) {
+  #top.fit-4 {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
