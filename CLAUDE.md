@@ -118,7 +118,8 @@ Experience & education timeline + skills → Contact (email, LinkedIn, GitHub, r
 under 760px); Experience entries are `app/timeline-item.tsx`: bullets fold behind a ▸ on all screen sizes (Brian trying it; was phones only).
 
 Projects, in order (2026-12-09, from `app/content.ts`; 8 cards): OnBoard (Winner · $20K prize), Frontline Squad (Live),
-Synthetic identity fraud analysis (TD), Scribe Bot (Open source, demo repo), To-do system (Ongoing; Google Sheets +
+Synthetic identity fraud analysis (TD), Scribe Bot (Open source; "Try the demo" scribe-bot.vercel.app + GitHub;
+shots of the new Today, a talk and Tasks from Demo mode, 2026-12-09, K17 A), To-do system (Ongoing; Google Sheets +
 Apps Script, sample-data shots incl. the Gmail "Add to To-Do" panel, PR #4 2026-12-08; the panel's code is never
 published), Downstream (In progress, "Try the demo"), Splitwise clone (Live demo), Pledge reconciliation dashboard.
 Numbers on cards, re-checked 2026-12-09: Frontline 68 = test scripts that open the game in a browser and fail on an
