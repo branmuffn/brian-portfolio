@@ -93,17 +93,37 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   characters. A project's first link `note` (e.g. the Streamlit "may take ~30 s to wake") also shows under the card title.
 - **Next.js 16.4.6** (2026-11-27 security update). A first local `npm run build` may stop once with an upgrade notice;
   rerunning continues. Check `npm audit --omit=dev` after upgrades.
+- **Accessibility picks V7** (Brian, 2026-12-08, PR #5): sidebar project ticks at least 24 px tall, bottom bar 11 px at
+  360 px and below (long names hyphenate under 375 px), rail sub-ticks 3.3:1 and card borders 3:1, the "In progress" dot
+  pulses 3 times then stops. In short landscape the headline sits under the photo with "Boston, MA" lined up under it.
+  Laptop windows 1280+ wide and 760 or less tall use the small photo so the contact buttons stay on screen.
+- **Phones held sideways** (2026-12-09, PR #6; the `land:` variant in `globals.css` = landscape, at most 540 px tall,
+  600 to 1023 px wide): the left column `#top` is pinned, so with a short screen or bigger phone text it could cut off
+  CONTACT and the buttons (Brian's Pixel 7 in Firefox). `app/land-fit.tsx` measures it and steps down until it fits:
+  `links-2` contact buttons 2x2 (only when a label spills past its button; the hidden "opens in a new tab" text is
+  ignored), then `fit-1` tighter spacing, `fit-2` section names 2x2 (never 3+1), `fit-3` headline hidden, `fit-4` the
+  column scrolls with the page (also on laptops, 1024 px+, if big text outgrows the window). It re-measures on resize,
+  rotation and font load. While measuring, `#top.fitting` turns animation off: the reduced-motion rules give every
+  element a tiny transition, and reading mid-change made the result random.
+- **Check after any header, hero or layout change:** `node ~/Projects/portfolio-notes/tools/portfolio-a11y-check.mjs [BASE]`
+  (BASE defaults to http://localhost:3123; works on the live URL too). 18 checks in Chromium and Firefox: narrow phones,
+  text spacing, ticks, contrast, laptop sizes, 14 sideways sizes x 3 text sizes, 6 upright widths at 150% text. Brian's
+  Pixel runs Firefox, so both engines matter.
 
-## Current site content (as of 2026-11-11)
+## Current site content (as of 2026-12-09)
 
 Hero (headshot, name, tagline "Engineer. Learner. Builder.", headline, intro, Resume button) → Projects →
 Experience & education timeline + skills → Contact (email, LinkedIn, GitHub, resume) → footer with "Source on GitHub".
 2026-11-15 (Brian): 7 projects (Azure vendor-risk card moved into the Dow job as a bullet; self-hosted automation card removed; Scribe Bot is open source with clean 2x demo shots); skills are short text lines (trimmed); TD job has its 3 resume bullets (the TD card keeps summary + metric). 2026-11-14: "How I build with AI" removed; headshot 224px laptop / 184px phone (160px under 880px tall, 112px
 under 760px); Experience entries are `app/timeline-item.tsx`: bullets fold behind a ▸ on all screen sizes (Brian trying it; was phones only).
 
-Projects, in order (2026-11-27, from `app/content.ts`): OnBoard (Winner · $20K prize), Frontline Squad (Live),
-Synthetic identity fraud analysis (TD), Scribe Bot (Open source, demo repo), Downstream (In progress), Splitwise clone
-(Live demo), Pledge reconciliation dashboard. Notes on the older items (items 5-6 were removed 2026-11-15):
+Projects, in order (2026-12-09, from `app/content.ts`; 8 cards): OnBoard (Winner · $20K prize), Frontline Squad (Live),
+Synthetic identity fraud analysis (TD), Scribe Bot (Open source, demo repo), To-do system (Ongoing; Google Sheets +
+Apps Script, sample-data shots incl. the Gmail "Add to To-Do" panel, PR #4 2026-12-08; the panel's code is never
+published), Downstream (In progress, "Try the demo"), Splitwise clone (Live demo), Pledge reconciliation dashboard.
+Numbers on cards, re-checked 2026-12-09: Frontline 68 = test scripts that open the game in a browser and fail on an
+error; pledge dashboard 24 = pytest cases incl. parametrized ones. Draft case studies (Scribe Bot, Splitwise,
+Downstream) wait on Brian in draft PR #1. Notes on the older items (items 5-6 were removed 2026-11-15):
 
 1. **OnBoard** (featured): Gloo AI Hackathon 2026, Best of the Ministry Track, $20,000 team prize,
    ongoing. Card shows the 5-of-7 tester stat, Brian's role, the team, the stack, and links.
