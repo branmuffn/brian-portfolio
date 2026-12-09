@@ -454,14 +454,16 @@ export default function Home() {
               >
                 {profile.email}
               </a>
-              {/* Labels can break and the pair can wrap, so bigger phone text never pushes them off the screen (2026-12-08). */}
-              <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:flex-wrap sm:gap-8 land:flex-wrap land:gap-x-6 land:gap-y-4">
+              {/* Phones and tablets: labels can break and the pair can wrap, so bigger phone text never pushes them off the screen
+                  (2026-12-08). Laptops (lg) keep them unbroken on one row, exactly as before: wrapping there changed how
+                  the two page columns share the width. */}
+              <div className="mt-6 flex flex-col gap-6 font-medium sm:flex-row sm:flex-wrap sm:gap-8 lg:flex-nowrap land:flex-wrap land:gap-x-6 land:gap-y-4">
                 <a href={profile.linkedin} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="linkedin" /> <span className="min-w-0 [overflow-wrap:anywhere]">{profile.linkedinLabel}</span> <Glyph name="external" />
+                  <Icon name="linkedin" /> <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{profile.linkedinLabel}</span> <Glyph name="external" />
                   <NewTab />
                 </a>
                 <a href={profile.github} {...ext} className="relative -my-3 flex items-center gap-2 py-3 text-muted hover:text-accent">
-                  <Icon name="github" /> <span className="min-w-0 [overflow-wrap:anywhere]">{profile.githubLabel}</span> <Glyph name="external" />
+                  <Icon name="github" /> <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{profile.githubLabel}</span> <Glyph name="external" />
                   <NewTab />
                 </a>
               </div>

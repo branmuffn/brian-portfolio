@@ -83,6 +83,9 @@ li.landed::after {
 /* Phones held sideways: when the pinned left column can't fit (short screen or bigger text), land-fit.tsx adds
    fit-1..fit-4 to it, one step at a time, until it does (Brian's Pixel 7 in Firefox, 2026-12-08). */
 @media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) and (max-width: 1023.98px) {
+  #top.links-2 .hero-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   #top.fit-1 {
     padding-block: 0.5rem;
   }
@@ -96,8 +99,8 @@ li.landed::after {
   #top.fit-1 nav[aria-label="Sections"] li > a {
     padding-block: 1px;
   }
-  /* 2: the four section names side by side, two to a row (more rows if the column is narrow), without their lines
-     (the active one stays orange) */
+  /* 2: the four section names two to a row (2x2, never 3+1; a name too wide for half the column gets its own row),
+     without their lines (the active one stays orange) */
   #top.fit-2 nav[aria-label="Sections"] > ul {
     display: flex;
     flex-wrap: wrap;
@@ -105,6 +108,8 @@ li.landed::after {
     row-gap: 0.125rem;
   }
   #top.fit-2 nav[aria-label="Sections"] > ul > li {
+    flex: 1 0 40%;
+    min-width: max-content;
     margin: 0;
   }
   #top.fit-2 nav[aria-label="Sections"] li > a {

@@ -10,6 +10,22 @@ const LAND = "(orientation: landscape) and (max-height: 540px) and (min-width: 6
 // Laptops pin the column too; with enlarged text it can outgrow the window. There only fit-4 has styles.
 const PINNED = `${LAND}, (min-width: 1024px)`;
 const LEVELS = ["fit-1", "fit-2", "fit-3", "fit-4"];
+// Before the height steps: if a contact button's label is wider than the button (narrow column, big text), the four
+// buttons go 2x2 ("links-2"), as on upright phones.
+const ALL = ["links-2", ...LEVELS];
+// A label may use the button's inner padding (it does on small phones today); it only "spills" past the border.
+// The hidden screen-reader text ("opens in a new tab", .sr-only) is skipped: it is laid out wide but never shown.
+const spills = (a: Element) => {
+  const b = a.getBoundingClientRect();
+  return [...a.childNodes].some((n) => {
+    if (n instanceof Element && n.classList.contains("sr-only")) return false;
+    if (n.nodeType === Node.TEXT_NODE && !n.textContent?.trim()) return false;
+    const r = document.createRange();
+    r.selectNodeContents(n);
+    const t = r.getBoundingClientRect();
+    return t.width > 0 && (t.left < b.left - 0.5 || t.right > b.right + 0.5);
+  });
+};
 
 export function LandFit() {
   useEffect(() => {
@@ -18,8 +34,9 @@ export function LandFit() {
     const mq = window.matchMedia(PINNED);
     let raf = 0;
     const fit = () => {
-      hd.classList.remove(...LEVELS);
+      hd.classList.remove(...ALL);
       if (!mq.matches) return;
+      if ([...hd.querySelectorAll(".hero-links a")].some(spills)) hd.classList.add("links-2");
       // Each step adds to the ones before; stop at the first that fits. "Fits" = the content ends inside the column;
       // its bottom padding may be used up (short laptops already do that), 1 px of rounding allowed.
       const fits = () => hd.scrollHeight - parseFloat(getComputedStyle(hd).paddingBottom) <= hd.clientHeight + 1;
@@ -37,12 +54,14 @@ export function LandFit() {
     window.addEventListener("resize", later);
     mq.addEventListener("change", later);
     document.fonts?.ready.then(later);
+    document.fonts?.addEventListener("loadingdone", later);
     const ro = new ResizeObserver(later);
     if (hd.firstElementChild) ro.observe(hd.firstElementChild);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", later);
       mq.removeEventListener("change", later);
+      document.fonts?.removeEventListener("loadingdone", later);
       ro.disconnect();
     };
   }, []);
