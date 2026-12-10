@@ -119,6 +119,10 @@ li.landed::after {
   #top.fit-3 .hero-headline {
     display: none;
   }
+  /* K27: two to a row with room to spare: more space between the rows (land-fit.tsx keeps it only if it fits) */
+  #top.roomy nav[aria-label="Sections"] > ul {
+    row-gap: 0.75rem;
+  }
 }
 /* While land-fit.tsx measures, nothing in the column animates, so it reads the finished layout. (Reduced-motion mode
    gives every element a 0.01 ms transition, so it read the old spacing and sometimes took one step too many.) */

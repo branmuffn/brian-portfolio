@@ -157,7 +157,7 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
         }}
         // A wide, tall tap target; the ticks themselves sit 5px from the edge. touch-none: a drag here moves the
         // highlight, not the page (like the A-Z strip in a phone's contacts).
-        className="fixed right-1.5 top-[30%] z-20 flex touch-none select-none flex-col items-end gap-[7px] py-2 pl-5 pr-[5px] [-webkit-touch-callout:none]"
+        className="fixed right-3 top-[30%] z-20 flex touch-none select-none flex-col items-end gap-[7px] py-2 pl-5 pr-[5px] [-webkit-touch-callout:none]"
         data-scroll-rail
       >
         {items.map((item) => {
