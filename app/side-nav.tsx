@@ -183,7 +183,7 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
   return (
     <nav
       aria-label="Sections"
-      className="mt-8 hidden lg:block land:col-span-2 land:mt-2 land:block land:touch-none land:select-none [@media(max-height:880px)]:mt-6 [@media(max-height:760px)]:mt-5"
+      className="mt-8 hidden lg:block land:mt-2 land:block land:touch-none land:select-none [@media(max-height:880px)]:mt-6 [@media(max-height:760px)]:mt-5"
       onPointerDown={(e) => {
         if (e.pointerType !== "touch") return;
         follow(e.clientX, e.clientY);

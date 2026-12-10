@@ -105,6 +105,13 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   column scrolls with the page (also on laptops, 1024 px+, if big text outgrows the window). It re-measures on resize,
   rotation and font load. While measuring, `#top.fitting` turns animation off: the reduced-motion rules give every
   element a tiny transition, and reading mid-change made the result random.
+- **Edge space (K27, Brian picked option B + "the 4 section names centred", 2026-12-09):** sides 24 px under 390 px
+  wide (long project titles need it), 32 px from 390, 56 px from 640, 80 px on laptops; sideways 48 px sides and 28 px
+  top and bottom, and land-fit keeps that bottom gap (measured from the last child). Sideways, the wrapper around
+  `.hero-top` + the section nav is `display: contents`, so the column's justify-between centres the names between the
+  intro and the contact buttons; `roomy` (more space between the 2x2 rows) is kept only if it still fits. The photo ring
+  has 6 px of room (`land:-ml-1.5 land:pl-1.5`); the right rail sits 12 px in. Bigger edges mean the smallest sideways
+  screens with big text reach `fit-3`/`fit-4` sooner (nothing is cut off).
 - **Check after any header, hero or layout change:** `node ~/Projects/portfolio-notes/tools/portfolio-a11y-check.mjs [BASE]`
   (BASE defaults to http://localhost:3123; works on the live URL too). 18 checks in Chromium and Firefox: narrow phones,
   text spacing, ticks, contrast, laptop sizes, 14 sideways sizes x 3 text sizes, 6 upright widths at 150% text. Brian's
