@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type TouchEvent } from "react";
 import { Glyph } from "./glyph";
 
 // A project card. Clicking anywhere on it (title included; only its outside link is skipped)
 // opens a panel with the whole project on one screen. The panel grows out of the card and
-// shrinks back into it on close. Esc, the Close button, or a click outside the panel closes it.
+// shrinks back into it on close. Esc, the Close button, or a click outside the panel closes it. On touch screens a
+// swipe down that starts with the panel scrolled to its top also closes it, like the Close button (Brian, 2026-12-16).
 //
 // No scrolling inside the panel on desktop: fit() shrinks the screenshot (via --fit-h) until the
 // whole panel fits the window. It runs on open and on every resize, so longer text can't bring the
@@ -29,6 +30,8 @@ export function ClickableCard({
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
+  // Swipe down to close: where the finger started, how far it has pulled, and when (for a quick flick).
+  const pull = useRef<{ x: number; y: number; t: number; dy: number; on: boolean | null } | null>(null);
 
   const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -145,6 +148,66 @@ export function ClickableCard({
     };
   };
 
+  // Touch only. The gesture counts only if the panel is at its top when the finger lands and the drag is mostly
+  // downward (a sideways swipe stays a screenshot swipe). The panel follows the finger; let go past 90px (or flick)
+  // and it slides away, otherwise it springs back.
+  const onTouchStart = (e: TouchEvent) => {
+    const el = sheet.current;
+    pull.current = null;
+    if (!el || e.touches.length !== 1 || el.scrollTop > 0 || closing.current) return;
+    if (el.querySelector('[aria-pressed="true"]')) return; // a zoomed screenshot keeps its own gestures
+    const t = e.touches[0];
+    pull.current = { x: t.clientX, y: t.clientY, t: performance.now(), dy: 0, on: null };
+  };
+  const onTouchMove = (e: TouchEvent) => {
+    const p = pull.current;
+    const el = sheet.current;
+    if (!p || !el) return;
+    const t = e.touches[0];
+    const dx = t.clientX - p.x;
+    const dy = t.clientY - p.y;
+    if (p.on === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      p.on = dy > 0 && Math.abs(dy) > Math.abs(dx) && el.scrollTop <= 0;
+      if (!p.on) return void (pull.current = null);
+    }
+    p.dy = Math.max(0, dy);
+    el.style.transform = `translateY(${p.dy}px)`;
+  };
+  const onTouchEnd = () => {
+    const p = pull.current;
+    const el = sheet.current;
+    pull.current = null;
+    if (!p?.on || !el) return;
+    const fast = p.dy > 40 && p.dy / Math.max(1, performance.now() - p.t) > 0.6;
+    if (p.dy > 90 || fast) {
+      const d = dialog.current;
+      if (!d?.open) return;
+      if (calm()) {
+        el.style.transform = "";
+        return d.close();
+      }
+      closing.current = true;
+      const from = `translateY(${p.dy}px)`;
+      el.style.transform = "";
+      const anim = el.animate([{ transform: from, opacity: 1 }, { transform: "translateY(100dvh)", opacity: 0.4 }], {
+        duration: 220,
+        easing: "cubic-bezier(0.4, 0, 1, 1)",
+        fill: "forwards",
+      });
+      d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, pseudoElement: "::backdrop", fill: "forwards" });
+      anim.onfinish = () => {
+        d.close();
+        d.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+        closing.current = false;
+      };
+      return;
+    }
+    if (calm()) return void (el.style.transform = "");
+    el.animate([{ transform: `translateY(${p.dy}px)` }, { transform: "none" }], { duration: 180, easing: "ease-out" });
+    el.style.transform = "";
+  };
+
   return (
     <article
       id={id}
@@ -216,6 +279,10 @@ export function ClickableCard({
               tabIndex={-1}
               // Re-fit when a screenshot finishes loading (or a new one is shown), since sizes can change then.
               onLoadCapture={() => dialog.current?.open && fit()}
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+              onTouchCancel={onTouchEnd}
               style={{ transformOrigin: "top left", outline: "none" }}
               className="group/sheet relative max-h-full w-full max-w-[1200px] overflow-auto overscroll-contain rounded-2xl border border-line bg-navy p-4 shadow-2xl sm:p-7"
             >
