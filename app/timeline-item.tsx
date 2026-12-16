@@ -12,12 +12,22 @@ export function openTimelineEntry(id: string) {
 }
 
 // One job or school on the Experience timeline (Brian, 2026-11-14): date, organization and title show; the bullets fold
-// behind a chevron on every screen size (click or tap the entry or the chevron to open). Brian is trying "folded everywhere" first.
+// behind a chevron on phones (click or tap the entry or the chevron to open). Laptops (lg, 1024 px and up) start open
+// (Brian, 2026-12-16, second look: the bullets hold the strongest proof). open = null means "not touched yet": CSS decides.
 export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
-  const [open, setOpen] = useState(false);
+  const [touched, setOpen] = useState<boolean | null>(null);
+  const [laptop, setLaptop] = useState(false);
   const id = useId();
   const points = t.points ?? [];
-  const toggle = () => setOpen((o) => !o);
+  const open = touched ?? laptop;
+  const toggle = () => setOpen(!open);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setLaptop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // Open when the outline jumps here, or when the page is opened with this job's link (/#job-...).
   const folds = points.length > 0;
@@ -60,7 +70,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
               }}
               className="-my-2.5 -mr-2 grid h-11 w-11 shrink-0 place-items-center text-lg text-accent"
             >
-              <span aria-hidden className={`inline-grid transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}>
+              <span aria-hidden className={`inline-grid transition-transform motion-reduce:transition-none ${touched === null ? "lg:rotate-90" : open ? "rotate-90" : ""}`}>
                 <Glyph name="right" />
               </span>
             </button>
@@ -72,7 +82,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
         </p>
       </div>
       {points.length > 0 && (
-        <ul id={id} className={`mt-3 space-y-2 leading-relaxed ${open ? "" : "hidden"}`}>
+        <ul id={id} className={`mt-3 space-y-2 leading-relaxed ${touched === null ? "hidden lg:block" : open ? "" : "hidden"}`}>
           {points.map((pt) => (
             <li key={pt} className="relative pl-5">
               <span aria-hidden className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rotate-45 bg-accent" />

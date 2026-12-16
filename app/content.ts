@@ -52,8 +52,8 @@ export const projects: Project[] = [
     titleBreaks: "On\u00adBoard",
     context: "Gloo AI Hackathon 2026 · Team project",
     award: "Winner, Best of the Ministry Track · $20,000 team prize",
-    status: "Ongoing",
-    cardBadge: "Winner · $20K prize",
+    status: "In progress",
+    cardBadge: "Winner",
     oneLine: "Turns moments from the field into prayer requests and newsletters, without exposing the people missionaries serve.",
     summary:
       "A mobile app that helps missionaries and small or understaffed ministries turn moments from the field into prayer requests and newsletters.",
@@ -78,6 +78,7 @@ export const projects: Project[] = [
     title: "Frontline Squad",
     context: "Browser game · Personal project",
     status: "Live",
+    cardLink: "Play it", // the game is fully live, not a demo (Brian, 2026-12-16)
     oneLine: "A browser shooter with 12 modes, 9 maps, and 12-player multiplayer. No install, no account, no server.",
     summary:
       "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls.",
@@ -107,7 +108,7 @@ export const projects: Project[] = [
   {
     title: "Scribe Bot",
     context: "Self-hosted app · Personal project",
-    status: "Open source",
+    status: "Live",
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
     summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes.",
     shots: [
@@ -126,7 +127,7 @@ export const projects: Project[] = [
     title: "To-do system",
     navLabel: "To-do",
     context: "Google Sheets + Apps Script · Personal project",
-    status: "Ongoing",
+    status: "In progress",
     oneLine: "One Google Sheet that shows what to start today, so important work begins before the deadline pressure.",
     summary:
       "My tasks were spread across a weekly Excel workbook, notes I sent myself, snoozed emails and calendar reminders, and unfinished items kept getting moved from week to week. I pulled them into one free Google Sheet: every task has a show-up date, so important work reaches the Today list early enough to start calmly.",
@@ -160,7 +161,7 @@ export const projects: Project[] = [
   {
     title: "Splitwise clone",
     context: "Frontier Commons Build Bootcamp",
-    status: "Live demo",
+    status: "Live",
     oneLine: "Share costs in a group, split them five ways, and settle up in the fewest payments.",
     summary:
       "A working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Or try the demo.",
