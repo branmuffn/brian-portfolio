@@ -106,10 +106,12 @@ function BuiltWith({ list }: { list: string[] }) {
   );
 }
 
-// Project title links to the project itself (first link) when there is one.
-function ProjectTitle({ p, size }: { p: Project; size: "lg" | "md" }) {
+// In the panel the title links to the project itself (first link) when there is one. On the card it is plain text, so
+// a tap on it opens the panel like the rest of the card (second look, point 1, 2026-12-16); the card shows the link
+// as its own line instead (CardLink).
+function ProjectTitle({ p, size, linked = true }: { p: Project; size: "lg" | "md"; linked?: boolean }) {
   const cls = size === "lg" ? "text-2xl" : "text-xl";
-  const main = p.links?.[0];
+  const main = linked ? p.links?.[0] : undefined;
   // Under 375px the title sits in a ~90px column: long words ("Downstream", "reconciliation") stuck out past the card and
   // made the whole page 7px wider than a 320px phone. There they break with a hyphen instead (V7-3, 2026-12-08):
   // lowercase words by the browser, capitalized names where titleBreaks marks them.
@@ -279,6 +281,28 @@ function Tile({ p }: { p: Project }) {
   );
 }
 
+// The card's own line for the project's first link: "Try the demo" (or p.cardLink), opening in a new tab. ClickableCard
+// makes sure a tap on it never also opens the panel (this file is a server component, so no click handler here). The hidden text
+// names the project, since several cards say "Try the demo". py-3 -my-3: a 44px-tall tap area without moving the layout.
+function CardLink({ p }: { p: Project }) {
+  const main = p.links?.[0];
+  if (!main) return null;
+  return (
+    <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+      <a
+        href={main.href}
+        {...ext}
+        className="relative -my-3 inline-flex items-center gap-1 py-3 text-sm font-semibold text-ink underline decoration-accent/50 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+      >
+        {p.cardLink ?? "Try the demo"}
+        <span className="sr-only">: {p.title}</span> <Glyph name="external" />
+        <NewTab />
+      </a>
+      {main.note && <span className="text-sm text-muted">({main.note})</span>}
+    </span>
+  );
+}
+
 // Main page: a short card in a two-column grid. Everything else lives in the panel it opens.
 // Phones: a compact row instead (small picture beside the title, the one-liner below) to cut scrolling.
 function ProjectCard({ p }: { p: Project }) {
@@ -287,6 +311,7 @@ function ProjectCard({ p }: { p: Project }) {
       id={projectAnchor(p)}
       title={p.title}
       panel={<ProjectPanel p={p} />}
+      footer={<CardLink p={p} />}
       className="scroll-mt-6 flex flex-col rounded-2xl border border-line bg-navy-raised/60 p-4 max-sm:grid max-sm:grid-cols-[8rem_minmax(0,1fr)] max-sm:grid-rows-[auto_1fr_auto] max-sm:gap-x-3.5 max-sm:p-3 transition duration-200 ease-out hover:border-accent/40 motion-safe:lg:hover:-translate-y-0.5 lg:hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.6)]"
     >
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
@@ -299,8 +324,7 @@ function ProjectCard({ p }: { p: Project }) {
       </div>
       <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:text-[0.68rem]">{p.context}</p>
       <div className="mt-1 max-sm:[&_h3]:text-lg">
-        <ProjectTitle p={p} size="md" />
-        {p.links?.[0]?.note && <p className="mt-0.5 text-sm text-muted">({p.links[0].note})</p>}
+        <ProjectTitle p={p} size="md" linked={false} />
       </div>
       <p className="mt-1.5 leading-relaxed max-sm:col-span-2 max-sm:mt-2.5 max-sm:text-[0.9rem] max-sm:leading-normal">{p.oneLine}</p>
     </ClickableCard>
