@@ -14,7 +14,7 @@ Frontier Commons Build Bootcamp, Week 1. A one-page personal portfolio for Brian
 | Page text | `app/content.ts` | Profile, projects, timeline, skills, contact. Edit here first |
 | Layout / styles | `app/page.tsx`, `app/side-nav.tsx`, `app/globals.css`, `app/layout.tsx` | Color tokens in `globals.css` (`--color-navy`, `--color-accent` #f2b45a) · project screenshots in `public/projects/` |
 | Headshot | `public/headshot.jpg` (resized 714×1000) | The full-size original `Headshot.jpg` is git- and Vercel-ignored; removed from git history 2026-11-15 (filter-repo + force push) |
-| Source facts | `resume.pdf`, `about-me.md` in `~/Projects/portfolio-notes/private/portfolio-private/` (moved 2026-11-15) | **Private: never commit or deploy them** (still git- and Vercel-ignored here in case a copy lands in this folder) |
+| Source facts | `resume.pdf`, `about-me.md` in Brian's private notes, outside this repo (moved 2026-11-15) | **Private: never commit or deploy them** (still git- and Vercel-ignored here in case a copy lands in this folder) |
 
 No database, no env vars, no API keys. Supabase belongs to the Splitwise clone, not this site.
 
@@ -55,7 +55,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
 
 - **Project panels must never scroll on desktop** (Brian, 2026-11-14). `fit()` in `app/clickable-card.tsx` shrinks the
   screenshot, picks where role/team/links go, and scales slightly as a last resort. After any panel or project-text
-  change, run `node ~/Projects/portfolio-notes/tools/check-panels.mjs /tmp` against the dev server on port 3123: every line must say "fits".
+  change, run the `check-panels.mjs` tool from Brian's private notes (with `/tmp`) against the dev server on port 3123: every line must say "fits".
 - Projects (2026-11-14 redesign, Brian chose A1/A2 + B1): main page is a 2-column grid of short cards (`oneLine`).
   Panels show big screenshots with one caption each (`shots[].caption`); all projects with screenshots, OnBoard included, use
   desktop shots (`phones`/`Features` is unused). Projects without screenshots use `details` (plain sentences, max 3). Work in progress goes in `next`.
@@ -69,7 +69,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   outline at once, the row at the finger's height turns solid amber, letting go jumps there (let go above/below the list
   = close, no move; a quick tap leaves it open). Touch events on the rail (`touch-none`, so swipes there don't scroll the
   page). The outline sits between the top and the bottom bar and fits without scrolling on a Pixel 7 (412x790); smaller
-  screens scroll it when the finger holds near its top/bottom edge. Drag checks: `tools/rail-drag-check.mjs` in portfolio-notes. Items come from `rail` in `app/page.tsx`: sections, project cards
+  screens scroll it when the finger holds near its top/bottom edge. Drag checks: `rail-drag-check.mjs` in Brian's private notes. Items come from `rail` in `app/page.tsx`: sections, project cards
   (`id="project-<slug>"`), jobs (`job-<slug>`) and the first school (`education`), so new projects/jobs get ticks
   automatically. Short outline labels: `navLabel` in `content.ts`. The current item is the last one past
   min(25% of the screen, 150px) from the top (phone cards are short). Desktop keeps the sidebar; no rail there (Brian
@@ -112,7 +112,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   intro and the contact buttons; `roomy` (more space between the 2x2 rows) is kept only if it still fits. The photo ring
   has 6 px of room (`land:-ml-1.5 land:pl-1.5`); the right rail sits 12 px in. Bigger edges mean the smallest sideways
   screens with big text reach `fit-3`/`fit-4` sooner (nothing is cut off).
-- **Check after any header, hero or layout change:** `node ~/Projects/portfolio-notes/tools/portfolio-a11y-check.mjs [BASE]`
+- **Check after any header, hero or layout change:** `portfolio-a11y-check.mjs [BASE]` from Brian's private notes
   (BASE defaults to http://localhost:3123; works on the live URL too). 18 checks in Chromium and Firefox: narrow phones,
   text spacing, ticks, contrast, laptop sizes, 14 sideways sizes x 3 text sizes, 6 upright widths at 150% text. Brian's
   Pixel runs Firefox, so both engines matter.
@@ -150,9 +150,7 @@ contradicts the resume and is ignored. The degree is "M.S. Analytics" (the resum
 ## Open items
 
 - **Resolved 2026-11-11: OnBoard GitHub link removed** (Brian shows the front end only, not the code). Was: `thanizmy/OnBoard` (team repo, linked on the card)
-  and the fork `branmuffn/OnBoard` are both **private** (404 when logged out). The user hasn't
-  decided yet: remove the link, or ask Thanh to make the team repo public. A private fork can't
-  be made public on its own.
+  and the fork `branmuffn/OnBoard` are both **private** (404 when logged out).
 - Optional: add the "two installable apps (worker + partner)" and "three privacy levels" details
   to the OnBoard card (both in the OnBoard README).
 - Optional: custom domain. (Social link-preview image: done, `app/opengraph-image.png` + `twitter-image.png`.)

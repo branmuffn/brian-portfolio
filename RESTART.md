@@ -8,8 +8,8 @@ A plain-language guide to stopping, restarting, and finding everything for your 
 
 | Part | What it is | Link / location | When you'll need it |
 |---|---|---|---|
-| **This folder** | All the code | `~/Projects/brian-portfolio` on the M14 | Every time. Always start Claude here. |
-| **Private source facts** | `resume.pdf` and `about-me.md` (never published) | `~/Projects/portfolio-notes/private/portfolio-private/` | When a card or the resume changes. |
+| **This folder** | All the code | `~/Projects/brian-portfolio` on your Mac | Every time. Always start Claude here. |
+| **Private source facts** | `resume.pdf` and `about-me.md` (never published) | Your private notes (kept outside this repo) | When a card or the resume changes. |
 | **GitHub** | Public copy of the code. Pushing to it publishes the site | https://github.com/branmuffn/brian-portfolio | Rarely. Claude pushes for you. |
 | **Vercel** | Hosts the live website | https://briantea.vercel.app (dashboard: https://vercel.com, project `brian-portfolio`) | Only if a deploy fails or you add a custom domain. |
 
@@ -28,7 +28,7 @@ The portfolio has no database. **Supabase** is only used by the Splitwise clone
 | Pledge dashboard | https://klrju2rpjcgffbf5yktsqp.streamlit.app/ | https://github.com/branmuffn/fc-dashboard | Streamlit apps sleep when nobody visits (waking takes ~35 s; the card says "may take ~30 s to wake"). Open it before a demo and click the wake-up button. |
 | Downstream | https://downstream-map.vercel.app (`?demo=1` for the demo) | https://github.com/branmuffn/downstream-app | Not connected to GitHub: publish with `npx vercel --prod` from its folder (needs `npx vercel login`). |
 | Frontline Squad | https://frontlinesquad.vercel.app | https://github.com/branmuffn/frontline-squad | Push to `main` publishes it. |
-| Scribe Bot | demo: GitHub only | https://github.com/branmuffn/scribe-bot-demo | The real app is private and runs on the M14. |
+| Scribe Bot | demo: GitHub only | https://github.com/branmuffn/scribe-bot-demo | The real app is private and runs on a home server. |
 | OnBoard | (no permanent live link) | team repo, private | The card links the hackathon winners page, not the code (decided 2026-11-11). |
 
 ---
@@ -96,7 +96,7 @@ then run `git push` to publish.
 | Claude can't push to GitHub | Run `gh auth status` in Terminal. If logged out, run `gh auth login`. |
 | Claude can't deploy / Vercel asks you to log in | Run `npx vercel login` in Terminal. |
 | The site shows errors after a change | Tell Claude what you saw. Vercel keeps old versions and can roll back. |
-| `gh` says "permission denied" on `~/.config` | In your own Terminal: `sudo chown -R briantea:staff ~/.config` |
+| `gh` says "permission denied" on `~/.config` | In your own Terminal: `sudo chown -R $(whoami):staff ~/.config` |
 
 ---
 
