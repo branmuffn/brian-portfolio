@@ -20,14 +20,14 @@ Parakeet). Only transcript text goes to Claude, and only for meetings I choose. 
 installable on phone and desktop.
 
 **Key design decisions.**
-- **Measure before choosing.** A first milestone benchmarked the hard parts on the actual server, a 2014 MacBook Pro.
+- **Measure before choosing.** A first milestone benchmarked the hard parts on the actual home server.
   Local language models caught about a third of the key items on a scored test call, against roughly 89% for
   Claude, and took 16 to 33 minutes per 23-minute call. Extraction moved to Claude; speech stayed local.
 - **Privacy as rules, not promises.** Each recording waits in an Inbox with its length and estimated AI cost before
   anything runs. "Transcript only" meetings never reach any AI. Every outbound AI call is logged in a Data Ledger, and
   spend has a $10 monthly hard cap with alerts at 50%, 80% and 100%.
 - **A boring stack on purpose.** SQLite for data, search and the job queue; no database server, no Redis, no
-  front-end build. One old laptop runs everything, so fewer moving parts means fewer failures.
+  front-end build. One home server runs everything, so fewer moving parts means fewer failures.
 - **Built to recover.** Jobs resume from their last finished step after a crash, backups get a monthly restore
   test, and deploys roll back on a failed health check.
 - **Pinned dependencies.** LiteLLM is pinned to an exact version after malicious PyPI releases in 2026.
