@@ -37,6 +37,7 @@ export type Project = {
   role?: string;
   team?: string;
   links?: { href: string; label: string; note?: string }[]; // note: short hint shown next to the link
+  cardLink?: string; // the card's own line for the first link (defaults to "Try the demo"); use it when the first link is not a demo
   shots?: Shot[]; // screenshots in public/projects/ (2x), each with a caption shown under it in the panel
   phones?: Shot[]; // phone screenshots: the panel shows these side by side instead of `shots`
   next?: string[]; // what's in progress now, shown as its own "In progress" note
@@ -70,6 +71,7 @@ export const projects: Project[] = [
     team: "Christopher Lee, Thanh Tran, Rita Dong, Javier Soto, Jedidiah Gabrielle Santos, and me",
     tools: ["React", "Gloo AI Studio", "Gemini", "Whisper"],
     links: [{ href: "https://gloo.com/ai/hackathon/2026-winners", label: "Hackathon winners" }],
+    cardLink: "See the winners", // the first link is the hackathon's winners page, not a demo
     next: ["Working on upgrades internally before releasing more broadly."],
   },
   {

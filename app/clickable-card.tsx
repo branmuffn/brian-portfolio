@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Glyph } from "./glyph";
 
-// A project card. Clicking anywhere on it (outside its links)
+// A project card. Clicking anywhere on it (title included; only its outside link is skipped)
 // opens a panel with the whole project on one screen. The panel grows out of the card and
 // shrinks back into it on close. Esc, the Close button, or a click outside the panel closes it.
 //
@@ -15,12 +15,14 @@ export function ClickableCard({
   className,
   title,
   panel,
+  footer,
   children,
 }: {
   id?: string; // anchor for the phone scroll rail
   className: string;
   title: string;
   panel?: ReactNode;
+  footer?: ReactNode; // the bottom row, left of the "Details" cue (the project's outside link, if any)
   children: ReactNode;
 }) {
   const card = useRef<HTMLElement>(null);
@@ -162,16 +164,26 @@ export function ClickableCard({
         open();
       }}
     >
-      {panel && (
-        <button
-          type="button"
-          data-open-details
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-3 focus-visible:top-3 focus-visible:z-20 focus-visible:rounded-lg focus-visible:bg-navy focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          View details: {title}
-        </button>
-      )}
       {children}
+      {(panel || footer) && (
+        // Bottom row: the outside link on the left (if any), a small visible "Details" cue on the right (second look,
+        // point 1, 2026-12-16; it replaced a "View details" button that showed only when tabbed to). The cue is the
+        // card's one keyboard control for the panel (Tab, then Enter); a click anywhere else on the card does the same.
+        // Phones: spans both grid columns. py-3 -my-3: 44px-tall tap areas without moving the layout.
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-6 pt-3 max-sm:col-span-2 max-sm:pt-2">
+          {footer}
+          {panel && (
+            <button
+              type="button"
+              data-open-details
+              className="relative -mx-1 -my-3 ml-auto inline-flex items-center gap-0.5 rounded-md px-1 py-3 text-sm font-semibold text-accent transition-colors hover:underline group-hover/card:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span className="sr-only">View </span>Details<span className="sr-only">: {title}</span>
+              <Glyph name="right" className="text-base" />
+            </button>
+          )}
+        </div>
+      )}
       {panel && (
         <dialog
           ref={dialog}
