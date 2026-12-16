@@ -281,8 +281,8 @@ function Tile({ p }: { p: Project }) {
   );
 }
 
-// The card's own line for the project's first link: "Try the demo" (or p.cardLink), opening in a new tab. The card's
-// click handler skips links, and stopPropagation makes sure a tap here never also opens the panel. The hidden text
+// The card's own line for the project's first link: "Try the demo" (or p.cardLink), opening in a new tab. ClickableCard
+// makes sure a tap on it never also opens the panel (this file is a server component, so no click handler here). The hidden text
 // names the project, since several cards say "Try the demo". py-3 -my-3: a 44px-tall tap area without moving the layout.
 function CardLink({ p }: { p: Project }) {
   const main = p.links?.[0];
@@ -292,7 +292,6 @@ function CardLink({ p }: { p: Project }) {
       <a
         href={main.href}
         {...ext}
-        onClick={(e) => e.stopPropagation()}
         className="relative -my-3 inline-flex items-center gap-1 py-3 text-sm font-semibold text-ink underline decoration-accent/50 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
       >
         {p.cardLink ?? "Try the demo"}

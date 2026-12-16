@@ -170,7 +170,13 @@ export function ClickableCard({
         // point 1, 2026-12-16; it replaced a "View details" button that showed only when tabbed to). The cue is the
         // card's one keyboard control for the panel (Tab, then Enter); a click anywhere else on the card does the same.
         // Phones: spans both grid columns. py-3 -my-3: 44px-tall tap areas without moving the layout.
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-6 pt-3 max-sm:col-span-2 max-sm:pt-2">
+        <div
+          className="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-6 pt-3 max-sm:col-span-2 max-sm:pt-2"
+          // A tap on the outside link opens it in a new tab and never also opens the panel.
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a")) e.stopPropagation();
+          }}
+        >
           {footer}
           {panel && (
             <button
