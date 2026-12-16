@@ -1,5 +1,5 @@
 ---
-title: Scribe Bot: My Conversations, Transcribed on a 2014 MacBook at Home
+title: Scribe Bot: My Conversations, Transcribed on a Home Server
 subtitle: A self-hosted app that turns recordings into transcripts, tasks, decisions and people notes, while the audio never leaves my home server.
 project: Scribe Bot
 date: 2026-12-10
@@ -8,7 +8,7 @@ hero: /projects/scribe-bot-today-2026-12.jpg | Scribe Bot's Today page in Demo m
 links: Try the demo=https://scribe-bot.vercel.app ; GitHub=https://github.com/branmuffn/scribe-bot-demo
 stack: Python 3.12, FastAPI, HTMX, SQLite FTS5, sherpa-onnx, Claude, Claude Code
 ---
-Scribe Bot is a private app that turns my recorded conversations into searchable transcripts, tasks with owners and due dates, decisions and notes about people. Speech recognition runs on an old 2014 MacBook Pro at home, so the audio never leaves the house. **[Try the demo](https://scribe-bot.vercel.app)** (made-up meetings, nothing is recorded or sent).
+Scribe Bot is a private app that turns my recorded conversations into searchable transcripts, tasks with owners and due dates, decisions and notes about people. Speech recognition runs on a home server, so the audio never leaves the house. **[Try the demo](https://scribe-bot.vercel.app)** (made-up meetings, nothing is recorded or sent).
 
 ## Where the idea came from
 
@@ -30,7 +30,7 @@ Nothing runs until I say so. Each new recording waits in the Inbox with its leng
 
 ![The Scribe Bot Inbox with a made-up recording open, showing Summarize at 34 minutes and $0.04, Transcribe at 34 minutes and free, and buttons for Process at, Remind me and Delete](/blog/scribe-bot/inbox.jpg "Before anything runs, each choice shows its time and cost. Here Summarize is about 34 minutes and $0.04, and Transcribe is free (demo data).")
 
-Anything still waiting at night gets handled anyway. From 1 to 7 AM the server works through the Inbox oldest first, transcribing only: speech to text and who spoke, no AI and no cost. The first night it cleared 30 recordings with zero failures and was done by 6:52 AM.
+Anything still waiting gets handled anyway. Overnight, the server works through the Inbox oldest first, transcribing only: speech to text and who spoke, no AI and no cost. The first night it cleared 30 recordings with zero failures and finished before morning.
 
 ### 3. A conversation page
 
@@ -66,7 +66,7 @@ The Costs page shows spend against the monthly cap and a ledger of every call th
 
 Syncthing moves the files (BasicSync on the phone). The phone folder is send-only and the server folder is receive-only, so deleting a file on the phone never deletes the server's copy. Discovery and relays are off, and everything travels over Tailscale, a private network between my own devices. The router has no open ports.
 
-### 2. Speech to text on a 2014 laptop
+### 2. Speech to text on the home server
 
 Before writing the app, I spent a whole milestone measuring the hard parts on the real server. Speech runs on **sherpa-onnx** with **Parakeet TDT 0.6B**, an English speech model, in a compressed int8 version. macOS's built-in `afconvert` turns the audio into 16 kHz mono first, so there's no ffmpeg.
 
