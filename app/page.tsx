@@ -347,7 +347,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <div className="relative mx-auto max-w-7xl px-6 min-[390px]:px-8 sm:px-14 lg:flex lg:justify-between lg:gap-16 lg:px-20 land:flex land:justify-between land:gap-8 land:pl-[max(3rem,env(safe-area-inset-left))] land:pr-12">
+      <div className="relative mx-auto max-w-7xl px-6 max-[389px]:pr-7 min-[390px]:px-8 sm:px-14 lg:flex lg:justify-between lg:gap-16 lg:px-20 land:flex land:justify-between land:gap-8 land:pl-[max(3rem,env(safe-area-inset-left))] land:pr-12">
         {/* Left column: sticky on desktop. Phones held sideways (land:): if enlarged text makes it taller than the
             screen, it scrolls instead of cutting the text off (a11y BT-09, 2026-12-08); sideways stays clipped as before. */}
         <header id="top" className="pt-16 lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:pb-20 lg:pt-12 lg:[@media(max-height:880px)]:py-10 lg:[@media(max-height:760px)]:py-6 land:sticky land:top-0 land:flex land:h-dvh land:w-[42%] land:shrink-0 land:flex-col land:justify-between land:overflow-x-hidden land:overflow-y-auto land:py-7 land:-ml-1.5 land:pl-1.5">

@@ -155,9 +155,10 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
           byTouch.current = false;
           if (!dialog.current?.open) dialog.current?.showModal();
         }}
-        // A wide, tall tap target; the ticks themselves sit 5px from the edge. touch-none: a drag here moves the
+        // A wide, tall tap target, flush with the screen's right edge (Brian, 2026-12-16: the rail sat 12px in and covered
+        // the cards' right border); the ticks sit 4px from the edge, inside the page's right margin, so nothing is under them. touch-none: a drag here moves the
         // highlight, not the page (like the A-Z strip in a phone's contacts).
-        className="fixed right-3 top-[30%] z-20 flex touch-none select-none flex-col items-end gap-[7px] py-2 pl-5 pr-[5px] [-webkit-touch-callout:none]"
+        className="fixed right-[env(safe-area-inset-right)] top-[30%] z-20 flex touch-none select-none flex-col items-end gap-[7px] py-2 pl-5 pr-1 [-webkit-touch-callout:none]"
         data-scroll-rail
       >
         {items.map((item) => {
