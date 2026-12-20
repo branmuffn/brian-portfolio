@@ -16,7 +16,7 @@ Frontier Commons Build Bootcamp, Week 1. A one-page personal portfolio for Brian
 | Headshot | `public/headshot.jpg` (resized 714×1000) | The full-size original `Headshot.jpg` is git- and Vercel-ignored; removed from git history 2026-11-15 (filter-repo + force push) |
 | Source facts | `resume.pdf`, `about-me.md` in Brian's private notes, outside this repo (moved 2026-11-15) | **Private: never commit or deploy them** (still git- and Vercel-ignored here in case a copy lands in this folder) |
 
-No database, no env vars, no API keys. Supabase belongs to the Splitwise clone, not this site.
+No database, no env vars, no API keys. Supabase belongs to Split Tea (the Splitwise clone), not this site.
 
 ## Working rules (the user's preferences)
 
@@ -132,7 +132,7 @@ Projects, in order (2026-12-09, from `app/content.ts`; 8 cards): OnBoard (Winner
 Synthetic identity fraud analysis (TD), Scribe Bot (Open source; "Try the demo" scribe-bot.vercel.app + GitHub;
 shots of the new Today, a talk and Tasks from Demo mode, 2026-12-09, K17 A), To-do system (Ongoing; Google Sheets +
 Apps Script, sample-data shots incl. the Gmail "Add to To-Do" panel, PR #4 2026-12-08; the panel's code is never
-published), Downstream (In progress, "Try the demo"), Splitwise clone (Live demo), Pledge reconciliation dashboard.
+published), Downstream (In progress, "Try the demo"), Split Tea (Live demo), Pledge reconciliation dashboard.
 Numbers on cards, re-checked 2026-12-09: Frontline 68 = test scripts that open the game in a browser and fail on an
 error; pledge dashboard 24 = pytest cases incl. parametrized ones. Draft case studies (Scribe Bot, Splitwise,
 Downstream) wait on Brian in draft PR #1. Notes on the older items (items 5-6 were removed 2026-11-15):

@@ -167,17 +167,17 @@ export const projects: Project[] = [
     next: ["Building the real dataset of students by country for every U.S. metro, from public government and university data. The prototype runs on mock data."],
   },
   {
-    title: "Splitwise clone",
+    title: "Split Tea",
     context: "Frontier Commons Build Bootcamp",
     status: "Live",
     oneLine: "Share costs in a group, split them five ways, and settle up in the fewest payments.",
     summary:
-      "A working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Or try the demo.",
+      "Split Tea is a working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Or try the demo.",
     clip: { src: "/projects/clips/split-tea.mp4", poster: "/projects/clips/split-tea.jpg", seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
     shots: [
-      desk("/projects/splitwise-group.jpg", "Splitwise clone group page with a Copy invite link button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in the fewest payments."),
-      desk("/projects/splitwise-itemized.jpg", "Splitwise clone itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
-      desk("/projects/splitwise-charts.jpg", "Splitwise clone spending charts by category and month (demo data)", "Spending charts", "Spending by category and by month, converted to one currency at today's rates."),
+      desk("/projects/split-tea-group.jpg", "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in the fewest payments."),
+      desk("/projects/split-tea-itemized.jpg", "Split Tea itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
+      desk("/projects/split-tea-charts.jpg", "Split Tea spending charts by category and month (demo data)", "Spending charts", "Spending by category and by month, converted to one currency at today's rates."),
     ],
     metric: { value: "5 ways", label: "to split a cost, with a live per-person preview" },
     tools: ["Next.js", "TypeScript", "Supabase"],

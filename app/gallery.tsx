@@ -60,8 +60,8 @@ function ClipView({ clip, label, autoplay }: { clip: Clip; label: string; autopl
   );
 }
 
-// "Screenshots · 3 | ▶ Video tour · 24 s": centered on phones, left-aligned with the panel's text on computers.
-function ViewSwitch({ n, clip, video, set }: { n: number; clip: Clip; video: boolean; set: (v: boolean) => void }) {
+// "Screenshots · 3 | ▶ Video tour" (no length on the button, Brian 12-20): centered on phones, left-aligned with the panel's text on computers.
+function ViewSwitch({ n, video, set }: { n: number; video: boolean; set: (v: boolean) => void }) {
   return (
     <div className="mb-2.5 flex max-sm:justify-center" role="tablist" aria-label="Screenshots or video tour">
       <div className="inline-flex rounded-full bg-navy p-1 text-sm font-semibold ring-1 ring-line">
@@ -76,7 +76,7 @@ function ViewSwitch({ n, clip, video, set }: { n: number; clip: Clip; video: boo
           >
             {v ? (
               <>
-                <Glyph name="play" className="fill-current" /> Video tour · {clip.seconds} s
+                <Glyph name="play" className="fill-current" /> Video tour
               </>
             ) : (
               `Screenshots · ${n}`
@@ -120,7 +120,7 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
       {cur.caption}
     </p>
   );
-  const tabs = clip && captions && <ViewSwitch n={n} clip={clip} video={video} set={setVideo} />;
+  const tabs = clip && captions && <ViewSwitch n={n} video={video} set={setVideo} />;
   if (video && clip)
     return (
       <div className={className} style={style}>
