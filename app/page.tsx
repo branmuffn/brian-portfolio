@@ -318,7 +318,7 @@ function ProjectCard({ p }: { p: Project }) {
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
         {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
         {(p.cardBadge ?? p.status) && (
-          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:static max-sm:mt-1.5 max-sm:inline-block max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
+          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:left-1.5 max-sm:top-1.5 max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
             {p.cardBadge ?? p.status}
           </span>
         )}
