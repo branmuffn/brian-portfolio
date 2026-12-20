@@ -21,6 +21,9 @@ export const profile = {
 
 // title: the screen's name; caption: what it shows and why it matters (one sentence)
 export type Shot = { src: string; alt: string; width: number; height: number; title?: string; caption?: string };
+// A narrated video tour with captions (public/projects/clips/, 1280x896 .mp4 with sound; Brian OK'd v5 on 2026-12-19).
+// The panel's "Screenshots | Video tour" switch opens it.
+export type Clip = { src: string; poster: string; seconds: number; caption: string };
 
 export type Project = {
   title: string;
@@ -39,6 +42,7 @@ export type Project = {
   links?: { href: string; label: string; note?: string }[]; // note: short hint shown next to the link
   cardLink?: string; // the card's own line for the first link (defaults to "Try the demo"); use it when the first link is not a demo
   shots?: Shot[]; // screenshots in public/projects/ (2x), each with a caption shown under it in the panel
+  clip?: Clip;
   phones?: Shot[]; // phone screenshots: the panel shows these side by side instead of `shots`
   next?: string[]; // what's in progress now, shown as its own "In progress" note
   navLabel?: string; // short name for the phone scroll rail's outline (defaults to the title)
@@ -57,6 +61,7 @@ export const projects: Project[] = [
     oneLine: "Turns moments from the field into prayer requests and newsletters, without exposing the people missionaries serve.",
     summary:
       "A mobile app that helps missionaries and small or understaffed ministries turn moments from the field into prayer requests and newsletters.",
+    clip: { src: "/projects/clips/onboard.mp4", poster: "/projects/clips/onboard.jpg", seconds: 70, caption: "One note through the app: AI tags, a privacy check that swaps a full name for an initial, then a supporter taps I prayed (sample data)." },
     shots: [
       { src: "/projects/onboard.jpg", alt: "OnBoard worker home screen with recent moments and prayer requests (sample data)", width: 2400, height: 1500, title: "Home", caption: "Capture a moment in seconds, see today's prayers, and get AI suggestions for who to check in on." },
       { src: "/projects/onboard-letter.jpg", alt: "OnBoard letter editor with related notes from the notebook alongside (sample data)", width: 2400, height: 1500, title: "Letter editor", caption: "AI drafts prayer requests and newsletters only from your own notes, shown alongside. No added facts or verses." },
@@ -82,6 +87,7 @@ export const projects: Project[] = [
     oneLine: "A browser shooter with 12 modes, 9 maps, and 12-player multiplayer. No install, no account, no server.",
     summary:
       "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls.",
+    clip: { src: "/projects/clips/frontline.mp4", poster: "/projects/clips/frontline.jpg", seconds: 36, caption: "Pick a mode, a map and the bots, choose a loadout, then a team match on Steel Yard." },
     shots: [
       { src: "/projects/frontline.jpg", alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 9 maps, with bots, vehicles, and up to 12 players peer to peer." },
       desk("/projects/frontline-editor.jpg", "Frontline Squad map editor with blocks, walls and team spawns placed on an empty map", "Map editor", "Build a map from blocks, walls, ramps, and spawns, then test-play it with bots.", 1350),
@@ -111,6 +117,7 @@ export const projects: Project[] = [
     status: "Live",
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
     summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes.",
+    clip: { src: "/projects/clips/scribe-bot.mp4", poster: "/projects/clips/scribe-bot.jpg", seconds: 54, caption: "Today, a made-up 1:1 with its summary and promises, then Tasks: mark one done and see what others owe you." },
     shots: [
       desk("/projects/scribe-bot-today-2026-12.jpg", "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
       desk("/projects/scribe-bot-conversation-2026-12.jpg", "A made-up Scribe Bot conversation with its summary, tasks and transcript", "A conversation", "Each conversation gets a summary, tasks both ways, decisions, and a transcript you can correct. Speech recognition runs on a home server.", 1612),
@@ -149,6 +156,7 @@ export const projects: Project[] = [
     oneLine: "Shows IFI which U.S. cities to check on when a crisis hits international students' home countries.",
     summary:
       "A tool I'm building for IFI, which serves international students. When a crisis hits a country, it shows which U.S. cities have the most students from there, so staff know where to check in first.",
+    clip: { src: "/projects/clips/downstream.mp4", poster: "/projects/clips/downstream.jpg", seconds: 56, caption: "A rising country signal, the places with its students ranked by priority, and why Houston ranks first (mock data)." },
     shots: [
       desk("/projects/downstream.jpg", "Downstream map of U.S. metros ranked by priority score for a rising country signal (mock data)", "Map", "Pick a country with rising instability to see which U.S. metros have the most of its students, ranked."),
       desk("/projects/downstream-digest.jpg", "Downstream weekly digest preview: a short Monday email listing places to check in on (mock data)", "Weekly digest", "A short Monday email lists the top places to check in on, and staff mark each flag useful or not."),
@@ -165,6 +173,7 @@ export const projects: Project[] = [
     oneLine: "Share costs in a group, split them five ways, and settle up in the fewest payments.",
     summary:
       "A working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Or try the demo.",
+    clip: { src: "/projects/clips/split-tea.mp4", poster: "/projects/clips/split-tea.jpg", seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
     shots: [
       desk("/projects/splitwise-group.jpg", "Splitwise clone group page with a Copy invite link button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in the fewest payments."),
       desk("/projects/splitwise-itemized.jpg", "Splitwise clone itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
@@ -184,6 +193,7 @@ export const projects: Project[] = [
     oneLine: "Checks donors' pledges against their actual gifts to show how much support is really committed.",
     summary:
       "A Streamlit dashboard that checks donors' stated pledges against their actual gift history, from a deliberately messy ledger with four currencies and mixed formats.",
+    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 58, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges have no recent gift, and where all 50 went." },
     shots: [
       desk("/projects/pledge-dashboard.jpg", "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
       desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: excluded pledges broken down by reason and lost monthly value", "Unrealized support", "Excluded pledges grouped by reason, with the monthly value each one represents."),

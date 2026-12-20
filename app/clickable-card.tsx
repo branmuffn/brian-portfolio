@@ -133,6 +133,7 @@ export function ClickableCard({
   const close = () => {
     const d = dialog.current;
     if (!d?.open || closing.current) return;
+    sheet.current?.querySelectorAll("video").forEach((v) => v.pause());
     if (calm()) return d.close(); // onClose unlocks the page
     closing.current = true;
     const anim = sheet.current!.animate([{ transform: "none", opacity: 1 }, { transform: fromCard(), opacity: 0 }], {

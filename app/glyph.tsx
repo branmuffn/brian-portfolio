@@ -5,6 +5,7 @@ const PATHS = {
   right: "M9 5l7 7-7 7",
   close: "M6 6l12 12M18 6L6 18",
   external: "M7 17L17 7M9 7h8v8",
+  play: "M8 5.5v13l10.5-6.5z",
 } as const;
 
 export function Glyph({ name, className = "" }: { name: keyof typeof PATHS; className?: string }) {

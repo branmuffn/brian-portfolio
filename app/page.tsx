@@ -242,6 +242,7 @@ function ProjectPanel({ p }: { p: Project }) {
               label={p.title}
               sizes="(min-width: 1024px) 52rem, 100vw"
               captions
+              clip={p.clip}
               // Desktop: the panel sets --fit-h so everything fits on screen (see ClickableCard's fit()).
               className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-[var(--fit-w)] lg:group-data-[meta=left]/sheet:row-span-1"
               style={{ "--fit-w": `calc(var(--fit-h, 60dvh) * ${first.width / first.height})` } as React.CSSProperties}

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import type { Shot } from "./content";
+import { useEffect, useRef, useState } from "react";
+import type { Clip, Shot } from "./content";
 import { ZoomImage } from "./zoom-image";
 import { Glyph } from "./glyph";
 
@@ -14,7 +14,79 @@ type Props = {
   style?: React.CSSProperties;
   plain?: boolean; // project cards: no zoom (a click on the image opens the panel), smaller arrows
   captions?: boolean; // project panels: show each screenshot's caption under it
+  clip?: Clip; // project panels: a short video tour, opened with the "Screenshots | Video tour" switch above the viewer
 };
+
+// The video tour (Brian picked B3, 2026-12-16): a still picture with one big play button until it's played, then the
+// browser's own controls (pause, full screen). Loads nothing until played (preload none). Opened from the switch, it plays.
+function ClipView({ clip, label, autoplay }: { clip: Clip; label: string; autoplay: boolean }) {
+  const v = useRef<HTMLVideoElement>(null);
+  const [clicked, setClicked] = useState(false);
+  const started = clicked || autoplay;
+  const play = () => {
+    setClicked(true);
+    v.current?.play().catch(() => {});
+  };
+  useEffect(() => {
+    if (autoplay) v.current?.play().catch(() => {}); // if the browser refuses, the poster and its play button stay
+  }, [autoplay]);
+  return (
+    <div className="relative">
+      <video
+        ref={v}
+        src={clip.src}
+        poster={clip.poster}
+        controls={started}
+        playsInline
+        preload="none"
+        width={1280}
+        height={896}
+        aria-label={`${label}: video tour, ${clip.seconds} seconds`}
+        className="block aspect-[16/10] w-full rounded-md border border-line bg-navy-raised object-contain"
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={play}
+          className="group/play absolute inset-0 grid place-items-center rounded-md bg-navy/35 transition-colors hover:bg-navy/20"
+          aria-label={`Play the video tour: ${label} (${clip.seconds} seconds)`}
+        >
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-navy shadow-xl ring-4 ring-navy/40 transition group-hover/play:scale-105 max-sm:h-11 max-sm:w-11 max-sm:text-lg">
+            <Glyph name="play" className="fill-current" />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+// "Screenshots · 3 | ▶ Video tour · 24 s": centered on phones, left-aligned with the panel's text on computers.
+function ViewSwitch({ n, clip, video, set }: { n: number; clip: Clip; video: boolean; set: (v: boolean) => void }) {
+  return (
+    <div className="mb-2.5 flex max-sm:justify-center" role="tablist" aria-label="Screenshots or video tour">
+      <div className="inline-flex rounded-full bg-navy p-1 text-sm font-semibold ring-1 ring-line">
+        {[false, true].map((v) => (
+          <button
+            key={String(v)}
+            type="button"
+            role="tab"
+            aria-selected={video === v}
+            onClick={() => set(v)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${video === v ? "bg-accent text-navy" : "text-muted hover:text-ink"}`}
+          >
+            {v ? (
+              <>
+                <Glyph name="play" className="fill-current" /> Video tour · {clip.seconds} s
+              </>
+            ) : (
+              `Screenshots · ${n}`
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // A card screenshot without zoom.
 function Plain({ src, alt, width, height, sizes }: Shot & { sizes: string }) {
@@ -34,21 +106,33 @@ function Plain({ src, alt, width, height, sizes }: Shot & { sizes: string }) {
 
 // A few screenshots with arrows, dots and swipe, like a product or Instagram carousel.
 // Each one still zooms in place (see ZoomImage). One screenshot = no arrows.
-export function Gallery({ shots, label, sizes, className = "", style, plain = false, captions = false }: Props) {
+export function Gallery({ shots, label, sizes, className = "", style, plain = false, captions = false, clip }: Props) {
   const [i, setI] = useState(0);
+  const [video, setVideo] = useState(false); // the video tour is showing instead of the screenshots
   const touch = useRef<{ x: number; y: number } | null>(null);
   const n = shots.length;
   const Shot = plain ? Plain : ZoomImage;
-  const caption = captions && shots[i].caption && (
+  const cur = video && clip ? { title: "Video tour", caption: clip.caption } : shots[i];
+  const caption = captions && cur.caption && (
     // min-h: room for two lines, so switching pictures doesn't make the panel jump
     <p className="mt-3 min-h-[3.4em] text-lg leading-snug max-sm:mt-1.5 max-sm:min-h-0 max-sm:text-base">
-      {shots[i].title && <span className="font-semibold text-ink">{shots[i].title}. </span>}
-      {shots[i].caption}
+      {cur.title && <span className="font-semibold text-ink">{cur.title}. </span>}
+      {cur.caption}
     </p>
   );
+  const tabs = clip && captions && <ViewSwitch n={n} clip={clip} video={video} set={setVideo} />;
+  if (video && clip)
+    return (
+      <div className={className} style={style}>
+        {tabs}
+        <ClipView clip={clip} label={label} autoplay />
+        {caption}
+      </div>
+    );
   if (n === 1)
     return (
       <div className={className} style={style}>
+        {tabs}
         <Shot {...shots[0]} sizes={sizes} />
         {caption}
       </div>
@@ -57,10 +141,11 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
   const go = (d: number) => setI((x) => (x + d + n) % n);
   const zoomedIn = (t: EventTarget) => Boolean((t as HTMLElement).closest('[aria-pressed="true"]'));
   const arrow =
-    `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
+    `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl max-sm:h-9 max-sm:w-9 max-sm:text-xl"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
 
   return (
     <div className={className} style={style} role="group" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
+      {tabs}
       <div
         className="group/gal relative"
         onKeyDown={(e) => {
@@ -93,7 +178,7 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
         </span>
       </div>
       {caption}
-      <div className={`flex ${captions ? "justify-start" : "justify-center"} mt-1 max-sm:mt-0`}>
+      <div className={`flex ${captions ? "justify-start max-sm:hidden" : "justify-center"} mt-1 max-sm:mt-0`}>
         {shots.map((s, k) => (
           <button
             key={s.src}
