@@ -86,7 +86,7 @@ export const projects: Project[] = [
     cardLink: "Play it", // the game is fully live, not a demo (Brian, 2026-12-16)
     oneLine: "A browser shooter with 12 modes, 9 maps, and 12-player multiplayer. No install, no account, no server.",
     summary:
-      "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls.",
+      "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls, and installs to the home screen so solo matches work offline.",
     clip: { src: "/projects/clips/frontline.mp4", poster: "/projects/clips/frontline.jpg", seconds: 36, caption: "Pick a mode, a map and the bots, choose a loadout, then a team match on Steel Yard." },
     shots: [
       { src: "/projects/frontline.jpg", alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 9 maps, with bots, vehicles, and up to 12 players peer to peer." },
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     context: "Self-hosted app · Personal project",
     status: "Live",
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
-    summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes.",
+    summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes. On a phone it installs to the home screen, and the last 30 days of talks and open tasks stay readable offline.",
     clip: { src: "/projects/clips/scribe-bot.mp4", poster: "/projects/clips/scribe-bot.jpg", seconds: 54, caption: "Today, a made-up 1:1 with its summary and promises, then Tasks: mark one done and see what others owe you." },
     shots: [
       desk("/projects/scribe-bot-today-2026-12.jpg", "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     status: "Live",
     oneLine: "Share costs in a group, split them five ways, and settle up in the fewest payments.",
     summary:
-      "Split Tea is a working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Or try the demo.",
+      "Split Tea is a working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Works offline too: expenses added with no signal are sent when you're back online. Or try the demo.",
     clip: { src: "/projects/clips/split-tea.mp4", poster: "/projects/clips/split-tea.jpg", seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
     shots: [
       desk("/projects/split-tea-group.jpg", "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in the fewest payments."),
