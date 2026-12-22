@@ -131,7 +131,10 @@ export function ClickableCard({
   };
 
   // Every way out of the panel (Close, Esc, the dark margin, a swipe down) stops its video tour, sound included.
-  const quiet = () => sheet.current?.querySelectorAll("video").forEach((v) => v.pause());
+  const quiet = () => sheet.current?.querySelectorAll("video").forEach((v) => {
+      v.pause();
+      if (document.fullscreenElement === v) document.exitFullscreen().catch(() => {});
+    });
 
   const close = () => {
     const d = dialog.current;
@@ -262,6 +265,14 @@ export function ClickableCard({
         <dialog
           ref={dialog}
           aria-label={title}
+          // Nothing may start again once the panel is closing or closed: a video still loading on a slow connection, or the
+          // phone's own controls resuming it after a swipe that began on the time bar (Brian's Pixel, 2026-12-22).
+          onPlayCapture={(e) => {
+            if (closing.current || !dialog.current?.open) (e.target as HTMLVideoElement).pause();
+          }}
+          onPlayingCapture={(e) => {
+            if (closing.current || !dialog.current?.open) (e.target as HTMLVideoElement).pause();
+          }}
           onClose={() => {
             quiet(); // the last safety net, whichever way the panel closed
             document.documentElement.style.overflow = "";
