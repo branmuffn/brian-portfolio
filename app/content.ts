@@ -196,7 +196,7 @@ export const projects: Project[] = [
     clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 59, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
     shots: [
       desk("/projects/pledge-dashboard.jpg", "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
-      desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: excluded pledges broken down by reason and lost monthly value", "Unrealized support", "Excluded pledges grouped by reason, with the monthly value each one represents."),
+      desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: every pledge by result, with the monthly value it represents", "Where the pledges went", "Every pledge gets one result, with the monthly value it represents."),
       desk("/projects/pledge-lapsed.jpg", "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40 tests."),
     ],
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
