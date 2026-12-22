@@ -193,7 +193,7 @@ export const projects: Project[] = [
     oneLine: "Checks donors' pledges against their actual gifts to show how much support is really committed.",
     summary:
       "A Streamlit dashboard that checks donors' stated pledges against their actual gift history, from a deliberately messy ledger with four currencies and mixed formats.",
-    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 58, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
+    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 59, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
     shots: [
       desk("/projects/pledge-dashboard.jpg", "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
       desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: excluded pledges broken down by reason and lost monthly value", "Unrealized support", "Excluded pledges grouped by reason, with the monthly value each one represents."),
