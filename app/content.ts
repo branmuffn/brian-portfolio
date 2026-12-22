@@ -84,17 +84,17 @@ export const projects: Project[] = [
     context: "Browser game · Personal project",
     status: "Live",
     cardLink: "Play it", // the game is fully live, not a demo (Brian, 2026-12-16)
-    oneLine: "A browser shooter with 12 modes, 9 maps, and 12-player multiplayer. No install, no account, no server.",
+    oneLine: "A browser shooter with 12 modes, 7 maps, a map editor, and 12-player multiplayer. No install, no account, no game server.",
     summary:
       "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls, and installs to the home screen so solo matches work offline.",
     clip: { src: "/projects/clips/frontline.mp4", poster: "/projects/clips/frontline.jpg", seconds: 36, caption: "Pick a mode, a map and the bots, choose a loadout, then a team match on Steel Yard." },
     shots: [
-      { src: "/projects/frontline.jpg", alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 9 maps, with bots, vehicles, and up to 12 players peer to peer." },
+      { src: "/projects/frontline.jpg", alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 7 maps, with bots, vehicles, and up to 12 players peer to peer." },
       desk("/projects/frontline-editor.jpg", "Frontline Squad map editor with blocks, walls and team spawns placed on an empty map", "Map editor", "Build a map from blocks, walls, ramps, and spawns, then test-play it with bots.", 1350),
-      desk("/projects/frontline-vehicles.jpg", "Frontline Squad vehicles on Cascade Gorge: a jeep with a gunner turret, an ATV and a helicopter", "Vehicles", "Optional vehicles: a jeep with a gunner turret, an ATV, and a helicopter.", 1350),
+      desk("/projects/frontline-vehicles.jpg", "Frontline Squad vehicles on Cascade Gorge: a jeep with a gunner turret, an ATV and a helicopter", "Vehicles", "Optional vehicles: a jeep with a gunner turret, an ATV, a helicopter, and an attack flyer.", 1350),
       desk("/projects/frontline-menu.jpg", "Frontline Squad main menu with game modes, maps, bot skill and the map editor", "Main menu", "Pick a mode, map, and bot skill. The whole game is one HTML file, with art and sound generated in code.", 1350),
     ],
-    metric: { value: "68", label: "automated tests play the game in a real browser before every update goes live" },
+    metric: { value: "80+", label: "automated test scripts, most of them playing the game in a real browser" },
     role: "Set the vision, play-tested every build, and decided what to keep, cut, and fix. Claude wrote most of the code.",
     tools: ["three.js", "WebRTC", "Playwright", "Claude Code"],
     links: [
@@ -170,12 +170,12 @@ export const projects: Project[] = [
     title: "Split Tea",
     context: "Frontier Commons Build Bootcamp",
     status: "Live",
-    oneLine: "Share costs in a group, split them five ways, and settle up in the fewest payments.",
+    oneLine: "Share costs in a group, split them five ways, and settle up in just a few payments.",
     summary:
       "Split Tea is a working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Works offline too: expenses added with no signal are sent when you're back online. Or try the demo.",
     clip: { src: "/projects/clips/split-tea.mp4", poster: "/projects/clips/split-tea.jpg", seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
     shots: [
-      desk("/projects/split-tea-group.jpg", "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in the fewest payments."),
+      desk("/projects/split-tea-group.jpg", "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in just a few payments."),
       desk("/projects/split-tea-itemized.jpg", "Split Tea itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
       desk("/projects/split-tea-charts.jpg", "Split Tea spending charts by category and month (demo data)", "Spending charts", "Spending by category and by month, converted to one currency at today's rates."),
     ],
@@ -193,11 +193,11 @@ export const projects: Project[] = [
     oneLine: "Checks donors' pledges against their actual gifts to show how much support is really committed.",
     summary:
       "A Streamlit dashboard that checks donors' stated pledges against their actual gift history, from a deliberately messy ledger with four currencies and mixed formats.",
-    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 58, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges have no recent gift, and where all 50 went." },
+    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 58, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
     shots: [
       desk("/projects/pledge-dashboard.jpg", "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
       desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: excluded pledges broken down by reason and lost monthly value", "Unrealized support", "Excluded pledges grouped by reason, with the monthly value each one represents."),
-      desk("/projects/pledge-lapsed.jpg", "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Logic covered by 24 tests."),
+      desk("/projects/pledge-lapsed.jpg", "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40 tests."),
     ],
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
     tools: ["Python", "pandas", "Streamlit"],

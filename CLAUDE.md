@@ -16,7 +16,7 @@ Frontier Commons Build Bootcamp, Week 1. A one-page personal portfolio for Brian
 | Headshot | `public/headshot.jpg` (resized 714×1000) | The full-size original `Headshot.jpg` is git- and Vercel-ignored; removed from git history 2026-11-15 (filter-repo + force push) |
 | Source facts | `resume.pdf`, `about-me.md` in Brian's private notes, outside this repo (moved 2026-11-15) | **Private: never commit or deploy them** (still git- and Vercel-ignored here in case a copy lands in this folder) |
 
-No database, no env vars, no API keys. Supabase belongs to Split Tea (the Splitwise clone), not this site.
+No database, no env vars, no API keys. Supabase belongs to Split Tea (repo `splitwise-clone`), not this site.
 
 ## Working rules (the user's preferences)
 
@@ -133,28 +133,27 @@ Synthetic identity fraud analysis (TD), Scribe Bot (Open source; "Try the demo" 
 shots of the new Today, a talk and Tasks from Demo mode, 2026-12-09, K17 A), To-do system (Ongoing; Google Sheets +
 Apps Script, sample-data shots incl. the Gmail "Add to To-Do" panel, PR #4 2026-12-08; the panel's code is never
 published), Downstream (In progress, "Try the demo"), Split Tea (Live demo), Pledge reconciliation dashboard.
-Numbers on cards, re-checked 2026-12-09: Frontline 68 = test scripts that open the game in a browser and fail on an
-error; pledge dashboard 24 = pytest cases incl. parametrized ones. Draft case studies (Scribe Bot, Splitwise,
+Numbers on cards, re-checked 2026-12-21: Frontline 80+ = its README's count of test scripts (111 in `tests/`, 94 of them
+open the game in a browser; a push runs none of them by itself); maps 7 = `MAP_LIST` without the empty custom map;
+pledge dashboard 40 = pytest cases incl. parametrized ones. Draft case studies (Scribe Bot, Splitwise,
 Downstream) wait on Brian in draft PR #1. Notes on the older items (items 5-6 were removed 2026-11-15):
 
 1. **OnBoard** (featured): Gloo AI Hackathon 2026, Best of the Ministry Track, $20,000 team prize,
    ongoing. Card shows the 5-of-7 tester stat, Brian's role, the team, the stack, and links.
    Use **7 survey responses**, not "8 testers" (the user chose the survey numbers).
 2. **TD Bank synthetic identity fraud analysis** (featured): ~0.25% of accounts, ~7% of loss dollars.
-3. **Splitwise clone** (Live): https://split-tea.vercel.app, GitHub
+3. **Split Tea** (Live): https://split-tea.vercel.app, GitHub
    `branmuffn/splitwise-clone`. Code is in `~/Projects/splitwise-clone` (has its own CLAUDE.md).
 4. **Pledge reconciliation dashboard**: Streamlit https://klrju2rpjcgffbf5yktsqp.streamlit.app/,
    GitHub `branmuffn/fc-dashboard`.
 5. **Cloud-based AI vendor risk assessment** (Azure, from resume; no link).
 6. **Self-hosted automation and local AI** (n8n, Docker, Ollama, MLX, llama.cpp; no link).
 
-Decisions: `about-me.md` contains three AI-written profiles; the third ("aspiring entrepreneur")
-contradicts the resume and is ignored. The degree is "M.S. Analytics" (the resume's education section).
+Decisions: the degree is "M.S. Analytics" (the resume's education section).
 
 ## Open items
 
-- **Resolved 2026-11-11: OnBoard GitHub link removed** (Brian shows the front end only, not the code). Was: `thanizmy/OnBoard` (team repo, linked on the card)
-  and the fork `branmuffn/OnBoard` are both **private** (404 when logged out).
+- **Resolved 2026-11-11: OnBoard GitHub link removed** (Brian shows the front end only, not the code).
 - Optional: add the "two installable apps (worker + partner)" and "three privacy levels" details
   to the OnBoard card (both in the OnBoard README).
 - Optional: custom domain. (Social link-preview image: done, `app/opengraph-image.png` + `twitter-image.png`.)

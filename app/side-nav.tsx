@@ -176,7 +176,8 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
       openTimelineEntry(id);
       glowOnLanding(id);
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
     history.replaceState(null, "", href);
   };
 

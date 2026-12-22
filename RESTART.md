@@ -15,7 +15,7 @@ A plain-language guide to stopping, restarting, and finding everything for your 
 
 How they connect: **code in this folder → pushed to GitHub → Vercel builds and publishes it automatically.**
 
-The portfolio has no database. **Supabase** is only used by Split Tea (the Splitwise clone)
+The portfolio has no database. **Supabase** is only used by Split Tea
 (`~/Projects/splitwise-clone`, see its own `RESUME.md`).
 
 ---
@@ -24,11 +24,11 @@ The portfolio has no database. **Supabase** is only used by Split Tea (the Split
 
 | Project | Live | Code | Keep in mind |
 |---|---|---|---|
-| Split Tea (Splitwise clone) | https://split-tea.vercel.app | https://github.com/branmuffn/splitwise-clone (local: `~/Projects/splitwise-clone`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
+| Split Tea | https://split-tea.vercel.app | https://github.com/branmuffn/splitwise-clone (local: `~/Projects/splitwise-clone`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
 | Pledge dashboard | https://klrju2rpjcgffbf5yktsqp.streamlit.app/ | https://github.com/branmuffn/fc-dashboard | Streamlit apps sleep when nobody visits (waking takes ~35 s; the card says "may take ~30 s to wake"). Open it before a demo and click the wake-up button. |
-| Downstream | https://downstream-map.vercel.app (`?demo=1` for the demo) | https://github.com/branmuffn/downstream-app | Not connected to GitHub: publish with `npx vercel --prod` from its folder (needs `npx vercel login`). |
+| Downstream | https://downstream-map.vercel.app (`?demo=1` for the demo) | https://github.com/branmuffn/downstream-app | Push to `main` publishes it (since 2026-12-08). |
 | Frontline Squad | https://frontlinesquad.vercel.app | https://github.com/branmuffn/frontline-squad | Push to `main` publishes it. |
-| Scribe Bot | demo: GitHub only | https://github.com/branmuffn/scribe-bot-demo | The real app is private and runs on a home server. |
+| Scribe Bot | demo: https://scribe-bot.vercel.app | https://github.com/branmuffn/scribe-bot-demo | The real app is private and runs on a home server. |
 | OnBoard | (no permanent live link) | team repo, private | The card links the hackathon winners page, not the code (decided 2026-11-11). |
 
 ---

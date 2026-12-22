@@ -63,14 +63,14 @@ function ClipView({ clip, label, autoplay }: { clip: Clip; label: string; autopl
 // "Screenshots · 3 | ▶ Video tour" (no length on the button, Brian 12-20): centered on phones, left-aligned with the panel's text on computers.
 function ViewSwitch({ n, video, set }: { n: number; video: boolean; set: (v: boolean) => void }) {
   return (
-    <div className="mb-2.5 flex max-sm:justify-center" role="tablist" aria-label="Screenshots or video tour">
+    <div className="mb-2.5 flex max-sm:justify-center" role="group" aria-label="Screenshots or video tour">
       <div className="inline-flex rounded-full bg-navy p-1 text-sm font-semibold ring-1 ring-line">
         {[false, true].map((v) => (
           <button
             key={String(v)}
             type="button"
-            role="tab"
-            aria-selected={video === v}
+            // aria-current, not aria-pressed: the panel reads aria-pressed="true" as "a screenshot is zoomed" (Esc, swipe down)
+            aria-current={video === v}
             onClick={() => set(v)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${video === v ? "bg-accent text-navy" : "text-muted hover:text-ink"}`}
           >

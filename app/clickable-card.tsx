@@ -130,10 +130,13 @@ export function ClickableCard({
     d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: "::backdrop" });
   };
 
+  // Every way out of the panel (Close, Esc, the dark margin, a swipe down) stops its video tour, sound included.
+  const quiet = () => sheet.current?.querySelectorAll("video").forEach((v) => v.pause());
+
   const close = () => {
     const d = dialog.current;
     if (!d?.open || closing.current) return;
-    sheet.current?.querySelectorAll("video").forEach((v) => v.pause());
+    quiet();
     if (calm()) return d.close(); // onClose unlocks the page
     closing.current = true;
     const anim = sheet.current!.animate([{ transform: "none", opacity: 1 }, { transform: fromCard(), opacity: 0 }], {
@@ -184,6 +187,7 @@ export function ClickableCard({
     if (p.dy > 90 || fast) {
       const d = dialog.current;
       if (!d?.open) return;
+      quiet();
       if (calm()) {
         el.style.transform = "";
         return d.close();
@@ -258,7 +262,10 @@ export function ClickableCard({
         <dialog
           ref={dialog}
           aria-label={title}
-          onClose={() => (document.documentElement.style.overflow = "")}
+          onClose={() => {
+            quiet(); // the last safety net, whichever way the panel closed
+            document.documentElement.style.overflow = "";
+          }}
           onCancel={(e) => {
             e.preventDefault(); // Esc: animate out instead of vanishing
             const zoomed = sheet.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
