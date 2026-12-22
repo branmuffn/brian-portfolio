@@ -116,7 +116,7 @@ export const projects: Project[] = [
     context: "Self-hosted app · Personal project",
     status: "Live",
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
-    summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes. On a phone it installs to the home screen, and the last 30 days of talks and open tasks stay readable offline.",
+    summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes. On a phone it installs to the home screen, and your talks with their transcripts, your people and your open tasks stay readable offline.",
     clip: { src: "/projects/clips/scribe-bot.mp4", poster: "/projects/clips/scribe-bot.jpg", seconds: 54, caption: "Today, a made-up 1:1 with its summary and promises, then Tasks: mark one done and see what others owe you." },
     shots: [
       desk("/projects/scribe-bot-today-2026-12.jpg", "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
