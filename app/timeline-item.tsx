@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import type { TimelineItem as Entry } from "./content";
 import { Glyph } from "./glyph";
+import { keepDots } from "./keep-dots";
 
 // The desktop sidebar's ticks and the phone outline call this when they jump to a job, so its details open
 // (Brian, 2026-11-15: jumping to a job opens it; a project stays a card). Ids that aren't jobs are ignored.
@@ -52,7 +53,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
       />
       <div onClick={points.length ? toggle : undefined} className={points.length ? "cursor-pointer" : undefined}>
         <p className="font-mono text-sm uppercase tracking-wider text-muted">
-          {t.dates} · {t.kind === "work" ? "Work" : "Education"}
+          {t.dates}&nbsp;· {t.kind === "work" ? "Work" : "Education"}
         </p>
         {/* The chevron button sits beside the heading, not inside it, so the heading's name is just the organization
             (a11y BT-04, 2026-12-08). Same flex row and classes as before, so nothing moves. */}
@@ -77,8 +78,8 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
           )}
         </div>
         <p className="mt-1">
-          {t.title}
-          {t.place && <span className="text-muted"> · {t.place}</span>}
+          {keepDots(t.title)}
+          {t.place && <span className="text-muted">&nbsp;· {t.place}</span>}
         </p>
       </div>
       {points.length > 0 && (

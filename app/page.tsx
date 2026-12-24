@@ -7,6 +7,7 @@ import { Gallery, Features } from "./gallery";
 import { ClickableCard } from "./clickable-card";
 import { ScrollRail, type RailItem } from "./scroll-rail";
 import { Glyph } from "./glyph";
+import { keepDots } from "./keep-dots";
 import { LandFit } from "./land-fit";
 
 const nav = [
@@ -223,11 +224,11 @@ function ProjectPanel({ p }: { p: Project }) {
   return (
     <div>
       <div className="pr-32 max-sm:pr-14">
-        <p className="font-mono text-sm uppercase tracking-wider text-muted max-sm:text-xs">{p.context}</p>
+        <p className="font-mono text-sm uppercase tracking-wider text-muted max-sm:text-xs">{keepDots(p.context)}</p>
         <div className="mt-1">
           <ProjectTitle p={p} size="lg" />
         </div>
-        {p.award && <p className="font-medium text-accent max-sm:mt-0.5 max-sm:text-[0.9rem] max-sm:leading-snug">{p.award}</p>}
+        {p.award && <p className="font-medium text-accent max-sm:mt-0.5 max-sm:text-[0.9rem] max-sm:leading-snug">{keepDots(p.award)}</p>}
       </div>
 
       <div className={`mt-5 grid gap-x-8 gap-y-5 max-sm:mt-3.5 max-sm:gap-y-3 ${visual ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:group-data-[wide=1]/sheet:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:content-start" : "max-w-3xl"}`}>
@@ -276,7 +277,7 @@ function Tile({ p }: { p: Project }) {
           <p className="mt-2 text-sm font-medium text-muted max-sm:mt-0.5 max-sm:text-[0.6rem] max-sm:leading-tight">{p.metric.label}</p>
         </div>
       ) : (
-        <p className="font-mono text-lg font-semibold uppercase tracking-wider text-accent max-sm:text-[0.6rem] max-sm:leading-tight">{p.tools?.join(" · ")}</p>
+        <p className="font-mono text-lg font-semibold uppercase tracking-wider text-accent max-sm:text-[0.6rem] max-sm:leading-tight">{keepDots(p.tools?.join(" · ") ?? "")}</p>
       )}
     </div>
   );
@@ -323,7 +324,7 @@ function ProjectCard({ p }: { p: Project }) {
           </span>
         )}
       </div>
-      <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:text-[0.68rem]">{p.context}</p>
+      <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:text-[0.68rem]">{keepDots(p.context)}</p>
       <div className="mt-1 max-sm:[&_h3]:text-lg">
         <ProjectTitle p={p} size="md" linked={false} />
       </div>
@@ -457,7 +458,7 @@ export default function Home() {
               {Object.entries(skills).map(([group, list]) => (
                 <div key={group}>
                   <dt className="font-semibold text-ink">{group}</dt>
-                  <dd className="mt-1 leading-relaxed">{list.join(" · ")}</dd>
+                  <dd className="mt-1 leading-relaxed">{keepDots(list.join(" · "))}</dd>
                 </div>
               ))}
             </dl>
@@ -501,7 +502,7 @@ export default function Home() {
           </section>
 
           <footer className="border-t border-line pb-16 pt-8 text-sm text-muted">
-            Built by Brian Tea with Next.js ·{" "}
+            Built by Brian Tea with Next.js&nbsp;·{" "}
             <a href="https://github.com/branmuffn/brian-portfolio" {...ext} className="relative -my-3 inline-block py-3 hover:text-accent">
               Source on GitHub <Glyph name="external" />
               <NewTab />

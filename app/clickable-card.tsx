@@ -240,9 +240,10 @@ export function ClickableCard({
         // Bottom row: the outside link on the left (if any), a small visible "Details" cue on the right (second look,
         // point 1, 2026-12-16; it replaced a "View details" button that showed only when tabbed to). The cue is the
         // card's one keyboard control for the panel (Tab, then Enter); a click anywhere else on the card does the same.
+        // One line at every width: a long note beside the link goes under the link, never "Details" alone on a second line.
         // Phones: spans both grid columns. py-3 -my-3: 44px-tall tap areas without moving the layout.
         <div
-          className="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-6 pt-3 max-sm:col-span-2 max-sm:pt-2"
+          className="mt-auto flex items-baseline gap-x-4 pt-3 max-sm:col-span-2 max-sm:pt-2"
           // A tap on the outside link opens it in a new tab and never also opens the panel.
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) e.stopPropagation();
@@ -253,7 +254,7 @@ export function ClickableCard({
             <button
               type="button"
               data-open-details
-              className="relative -mx-1 -my-3 ml-auto inline-flex items-center gap-0.5 rounded-md px-1 py-3 text-sm font-semibold text-accent transition-colors hover:underline group-hover/card:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="relative -mx-1 -my-3 ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-md px-1 py-3 text-sm font-semibold text-accent transition-colors hover:underline group-hover/card:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span className="sr-only">View </span>Details<span className="sr-only">: {title}</span>
               <Glyph name="right" className="text-base" />

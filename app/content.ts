@@ -208,7 +208,7 @@ export const projects: Project[] = [
   },
 ];
 
-// How I build with AI (shown under Projects)
+// Work and school, newest first (the timeline under "Experience & education")
 export type TimelineItem = {
   dates: string;
   title: string;
