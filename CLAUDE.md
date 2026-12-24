@@ -58,7 +58,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   change, run the `check-panels.mjs` tool from Brian's private notes (with `/tmp`) against the dev server on port 3123: every line must say "fits".
 - Projects (2026-11-14 redesign, Brian chose A1/A2 + B1): main page is a 2-column grid of short cards (`oneLine`).
   Panels show big screenshots with one caption each (`shots[].caption`); all projects with screenshots, OnBoard included, use
-  desktop shots (`phones`/`Features` is unused). Projects without screenshots use `details` (plain sentences, max 3). Work in progress goes in `next`.
+  desktop shots. Projects without screenshots use `details` (plain sentences, max 3). Work in progress goes in `next`.
 - **Phones (below 640px, `max-sm:` classes; 2026-11-14):** project cards are compact rows (8rem thumbnail beside the title, one-liner
   below, badge under the thumbnail, no arrows/dots); panels use a square Close button (drawn ✕) and tighter type. Target: every panel but
   OnBoard fits one 390x844 screen. Tablet/desktop styles must stay unchanged.
@@ -116,6 +116,12 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   intro and the contact buttons; `roomy` (more space between the 2x2 rows) is kept only if it still fits. The photo ring
   has 6 px of room (`land:-ml-1.5 land:pl-1.5`); the right rail sits 12 px in. Bigger edges mean the smallest sideways
   screens with big text reach `fit-3`/`fit-4` sooner (nothing is cut off).
+- **Speed (2026-12-24; Brian is often on a slow line):** pictures are imported in `content.ts` (never typed as "/projects/..."), so
+  browsers keep them for good. A card on screen for a second fetches its panel's first picture quietly; an open panel fetches the
+  next screenshot and the video's still picture (`app/warm.ts`); until the big picture is here the card's small one stands in
+  (`--thumb`). Zooming asks for the full-size picture. `app/early-taps.ts` is a tiny script inside the page that opens and closes
+  panels before the main script has arrived; a card says it is ready with `data-ready`. `app/back-closes.ts`: the phone's Back closes
+  an open panel instead of leaving the site. A finger on a link or button shows at once (`:active` in `globals.css`).
 - **Check after any header, hero or layout change:** `portfolio-a11y-check.mjs [BASE]` from Brian's private notes
   (BASE defaults to http://localhost:3123; works on the live URL too). 18 checks in Chromium and Firefox: narrow phones,
   text spacing, ticks, contrast, laptop sizes, 14 sideways sizes x 3 text sizes, 6 upright widths at 150% text. Brian's

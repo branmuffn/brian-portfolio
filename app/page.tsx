@@ -3,8 +3,9 @@ import headshot from "../public/headshot.jpg";
 import { profile, projects, timeline, skills, type Project } from "./content";
 import { TimelineItem } from "./timeline-item";
 import { SideNav, BottomNav } from "./side-nav";
-import { Gallery, Features } from "./gallery";
+import { Gallery } from "./gallery";
 import { ClickableCard } from "./clickable-card";
+import { earlyTaps } from "./early-taps";
 import { ScrollRail, type RailItem } from "./scroll-rail";
 import { Glyph } from "./glyph";
 import { keepDots } from "./keep-dots";
@@ -218,10 +219,10 @@ function RoleTeam({ p }: { p: Project }) {
   );
 }
 
-// The panel: big screenshots with a caption each (or phone screenshots side by side) and a short text column.
+// The panel: big screenshots with a caption each and a short text column.
 // Projects without screenshots get a single readable text column. fit() in ClickableCard keeps it on one screen.
 function ProjectPanel({ p }: { p: Project }) {
-  const visual = Boolean(p.phones || p.shots);
+  const visual = Boolean(p.shots);
   const first = p.shots?.[0];
   return (
     <div>
@@ -234,23 +235,18 @@ function ProjectPanel({ p }: { p: Project }) {
       </div>
 
       <div className={`mt-5 grid gap-x-8 gap-y-5 max-sm:mt-3.5 max-sm:gap-y-3 ${visual ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:group-data-[wide=1]/sheet:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:content-start" : "max-w-3xl"}`}>
-        {p.phones ? (
-          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:group-data-[meta=left]/sheet:row-span-1">
-            <Features shots={p.phones} />
-          </div>
-        ) : (
-          first && (
-            <Gallery
-              shots={p.shots!}
-              label={p.title}
-              sizes="(min-width: 1024px) 52rem, 100vw"
-              captions
-              clip={p.clip}
-              // Desktop: the panel sets --fit-h so everything fits on screen (see ClickableCard's fit()).
-              className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-[var(--fit-w)] lg:group-data-[meta=left]/sheet:row-span-1"
-              style={{ "--fit-w": `calc(var(--fit-h, 60dvh) * ${first.width / first.height})` } as React.CSSProperties}
-            />
-          )
+        {first && (
+          <Gallery
+            shots={p.shots!}
+            label={p.title}
+            // Phones: the panel's edges take 50px, so a Pixel gets the 1080px file, not the 1200px one.
+            sizes="(min-width: 1024px) 52rem, calc(-3.125rem + 100vw)"
+            captions
+            clip={p.clip}
+            // Desktop: the panel sets --fit-h so everything fits on screen (see ClickableCard's fit()).
+            className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-[var(--fit-w)] lg:group-data-[meta=left]/sheet:row-span-1"
+            style={{ "--fit-w": `calc(var(--fit-h, 60dvh) * ${first.width / first.height})` } as React.CSSProperties}
+          />
         )}
         <div className={`min-w-0 ${visual ? "lg:col-start-2 lg:row-start-1 lg:group-data-[meta=left]/sheet:row-span-2" : ""}`}>
           {p.summary && <p className={visual ? "leading-relaxed max-sm:leading-normal" : "text-lg leading-relaxed max-sm:leading-normal"}>{p.summary}</p>}
@@ -319,7 +315,7 @@ function ProjectCard({ p }: { p: Project }) {
       className="scroll-mt-6 flex flex-col rounded-2xl border border-line bg-navy-raised/60 p-4 max-sm:grid max-sm:grid-cols-[8rem_minmax(0,1fr)] max-sm:grid-rows-[auto_1fr_auto] max-sm:gap-x-3.5 max-sm:p-3 transition duration-200 ease-out hover:border-accent/40 motion-safe:lg:hover:-translate-y-0.5 lg:hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.6)]"
     >
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
-        {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
+        {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
         {(p.cardBadge ?? p.status) && (
           <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:left-1.5 max-sm:top-1.5 max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
             {p.cardBadge ?? p.status}
@@ -439,6 +435,7 @@ export default function Home() {
 
           <section id="projects" aria-labelledby="projects-title" className="border-t border-line pb-13 pt-10">
             <SectionHeading id="projects" index="02" title="Projects" />
+            <script dangerouslySetInnerHTML={{ __html: earlyTaps }} />
             <div className="grid gap-5 max-sm:gap-3 sm:grid-cols-2 land:grid-cols-1">
               {projects.map((p) => (
                 <ProjectCard key={p.title} p={p} />

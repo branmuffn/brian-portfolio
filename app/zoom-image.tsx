@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-type Props = { src: string; alt: string; width: number; height: number; sizes: string; className?: string; style?: React.CSSProperties };
+type Props = { src: string; alt: string; width: number; height: number; sizes: string; className?: string; style?: React.CSSProperties; first?: boolean };
 
 const ZOOM = 2.5; // screenshots are 2x, so this stays sharp
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
@@ -15,9 +15,10 @@ const PAN: Record<string, [number, number]> = { ArrowLeft: [-10, 0], ArrowRight:
 // Touch: tap to zoom in, drag to look around, tap again to zoom out.
 // Keyboard: Enter or Space toggles zoom; while zoomed, the arrow keys look around (a11y BT-08, 2026-12-08) instead of
 // changing the picture. No libraries.
-export function ZoomImage({ src, alt, width, height, sizes, className = "", style }: Props) {
+export function ZoomImage({ src, alt, width, height, sizes, className = "", style, first = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [zoomed, setZoomed] = useState(false);
+  const [sharp, setSharp] = useState(false); // zoomed at least once: the full-size picture
   const [origin, setOrigin] = useState({ x: 50, y: 50 }); // the point that stays put, in % of the image
   const touch = useRef({ active: false, moved: false, x: 0, y: 0, ox: 50, oy: 50 });
 
@@ -34,7 +35,7 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
       // One fixed name; aria-pressed alone says whether it's zoomed (a11y X-d, 2026-12-08).
       aria-label={`Zoom: ${alt}`}
       aria-pressed={zoomed}
-      className={`group/zoom relative select-none overflow-hidden rounded-md border border-line ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"} ${className}`}
+      className={`group/zoom relative select-none overflow-hidden rounded-md border border-line bg-navy-raised ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"} ${className}`}
       style={{ touchAction: zoomed ? "none" : "manipulation", ...style }}
       onPointerDown={(e) => {
         if (e.pointerType === "mouse") return;
@@ -59,6 +60,7 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
         if (touch.current.moved) return void (touch.current.moved = false); // a drag is not a tap
         if (zoomed) return setZoomed(false);
         setOrigin(pointAt(e.clientX, e.clientY));
+        setSharp(true);
         setZoomed(true);
       }}
       onKeyDown={(e) => {
@@ -72,6 +74,7 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         setOrigin({ x: 50, y: 50 });
+        setSharp(true);
         setZoomed((z) => !z);
       }}
     >
@@ -80,9 +83,12 @@ export function ZoomImage({ src, alt, width, height, sizes, className = "", styl
         alt={alt}
         width={width}
         height={height}
-        sizes={sizes}
+        // Zoomed, the picture is 2.5 times as wide as its place: ask for one that size (it shows the smaller one until then).
+        // The size made for the panel was blurry when zoomed, on phones most of all.
+        sizes={sharp ? "calc(2.5 * 100vw)" : sizes}
         draggable={false}
-        style={{ transform: zoomed ? `scale(${ZOOM})` : "none", transformOrigin: `${origin.x}% ${origin.y}%` }}
+        // The first picture: the card's small copy stands behind it until it arrives (--thumb, set by ClickableCard).
+        style={{ ...(first && { background: "var(--thumb, none) center / 100% 100% no-repeat" }), transform: zoomed ? `scale(${ZOOM})` : "none", transformOrigin: `${origin.x}% ${origin.y}%` }}
         className="block h-auto w-full transition-transform duration-300 ease-out motion-reduce:transition-none"
       />
       <span

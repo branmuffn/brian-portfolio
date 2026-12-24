@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import type { Clip, Shot } from "./content";
+import { PanelOpen } from "./clickable-card";
+import { posterFor, warm, warmPoster } from "./warm";
 import { ZoomImage } from "./zoom-image";
 import { Glyph } from "./glyph";
 
@@ -35,7 +37,7 @@ function ClipView({ clip, label, autoplay }: { clip: Clip; label: string; autopl
       <video
         ref={v}
         src={clip.src}
-        poster={clip.poster}
+        poster={posterFor(clip.poster)}
         controls={started}
         playsInline
         preload="none"
@@ -72,7 +74,8 @@ function ViewSwitch({ n, video, set }: { n: number; video: boolean; set: (v: boo
             // aria-current, not aria-pressed: the panel reads aria-pressed="true" as "a screenshot is zoomed" (Esc, swipe down)
             aria-current={video === v}
             onClick={() => set(v)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${video === v ? "bg-accent text-navy" : "text-muted hover:text-ink"}`}
+            // after: a taller tap area (44px) than the pill you see
+            className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 ${video === v ? "bg-accent text-navy" : "text-muted hover:text-ink"}`}
           >
             {v ? (
               <>
@@ -89,7 +92,7 @@ function ViewSwitch({ n, video, set }: { n: number; video: boolean; set: (v: boo
 }
 
 // A card screenshot without zoom.
-function Plain({ src, alt, width, height, sizes }: Shot & { sizes: string }) {
+function Plain({ src, alt, width, height, sizes, first }: Shot & { sizes: string; first: boolean }) {
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-navy-raised">
       <Image
@@ -98,6 +101,7 @@ function Plain({ src, alt, width, height, sizes }: Shot & { sizes: string }) {
         width={width}
         height={height}
         sizes={sizes}
+        data-first={first || undefined}
         className="absolute inset-0 h-full w-full object-contain transition-transform duration-300 ease-out motion-safe:group-hover/card:scale-[1.02]"
       />
     </div>
@@ -112,6 +116,22 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
   const touch = useRef<{ x: number; y: number } | null>(null);
   const n = shots.length;
   const Shot = plain ? Plain : ZoomImage;
+  // An open panel fetches the next screenshot (and the video's still picture) as soon as the current one is here, so an
+  // arrow or a swipe shows it at once.
+  const view = useRef<HTMLDivElement>(null);
+  const opened = useContext(PanelOpen);
+  const next = shots[(i + 1) % n];
+  useEffect(() => {
+    if (!opened) return;
+    const now = view.current?.querySelector("img");
+    const ahead = () => {
+      if (n > 1) warm(next, sizes);
+      if (clip) warmPoster(clip.poster);
+    };
+    if (!now || now.complete) return ahead();
+    now.addEventListener("load", ahead, { once: true });
+    return () => now.removeEventListener("load", ahead);
+  }, [opened, next, sizes, clip, n]);
   const cur = video && clip ? { title: "Video tour", caption: clip.caption } : shots[i];
   const caption = captions && cur.caption && (
     // min-h: room for two lines, so switching pictures doesn't make the panel jump
@@ -131,17 +151,20 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
     );
   if (n === 1)
     return (
-      <div className={className} style={style}>
+      <div ref={view} className={className} style={style}>
         {tabs}
-        <Shot {...shots[0]} sizes={sizes} />
+        <Shot {...shots[0]} sizes={sizes} first />
         {caption}
       </div>
     );
 
-  const go = (d: number) => setI((x) => (x + d + n) % n);
+  const go = (d: number) => {
+    setI((x) => (x + d + n) % n);
+    if (plain) warm(shots[(i + 2 * d + 2 * n) % n], sizes); // cards: the one after it, ready for the next tap
+  };
   const zoomedIn = (t: EventTarget) => Boolean((t as HTMLElement).closest('[aria-pressed="true"]'));
   const arrow =
-    `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl max-sm:h-9 max-sm:w-9 max-sm:text-xl"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
+    `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl max-sm:h-9 max-sm:w-9 max-sm:text-xl after:absolute after:-inset-1"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
 
   // Cards: the dots sit on the picture in a small dark pill, so the card needs no row for them (F3, Brian picked it 2026-12-24).
   // They are small to hit there; the arrows do the same.
@@ -172,10 +195,11 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
   );
 
   return (
-    <div className={className} style={style} role="group" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
+    <div ref={view} className={className} style={style} role="group" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
       {tabs}
       <div
         className="group/gal relative"
+        onPointerEnter={(e) => plain && e.pointerType === "mouse" && warm(next, sizes)}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1);
           if (e.key === "ArrowRight") go(1);
@@ -191,7 +215,7 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
         }}
       >
-        <Shot key={shots[i].src} {...shots[i]} sizes={sizes} />
+        <Shot key={shots[i].src} {...shots[i]} sizes={sizes} first={i === 0} />
         <button type="button" onClick={() => go(-1)} className={`${arrow} left-2`} aria-label={`Previous screenshot: ${label}`}>
           <Glyph name="left" />
         </button>
@@ -208,67 +232,6 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
       </div>
       {caption}
       {!plain && dots}
-    </div>
-  );
-}
-
-// Phone app features: one big phone screen next to a numbered list of what each screen shows.
-// Clicking a feature (or the arrows, or a swipe) swaps the screen, so every point is tied to its picture.
-export function Features({ shots }: { shots: Shot[] }) {
-  const [i, setI] = useState(0);
-  const touch = useRef<number | null>(null);
-  const n = shots.length;
-  const go = (d: number) => setI((x) => (x + d + n) % n);
-  const s = shots[i];
-  const arrow =
-    "absolute top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-navy/90 text-2xl leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent";
-  return (
-    <div className="grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)]" role="group" aria-roledescription="carousel" aria-label="App screens">
-      <div
-        className="relative mx-auto"
-        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          const x = touch.current;
-          touch.current = null;
-          if (x === null || (e.target as HTMLElement).closest('[aria-pressed="true"]')) return;
-          const dx = e.changedTouches[0].clientX - x;
-          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-        }}
-      >
-        <ZoomImage
-          key={s.src}
-          {...s}
-          sizes="(min-width: 1024px) 20rem, 75vw"
-          className="w-[min(75vw,20rem)] rounded-[1.75rem] border-[6px] border-[#1c2741] shadow-2xl lg:w-[var(--phone-w)]"
-          style={{ "--phone-w": `calc(var(--fit-h, 60dvh) * ${s.width / s.height})` } as React.CSSProperties}
-        />
-        <button type="button" onClick={() => go(-1)} className={`${arrow} -left-6`} aria-label="Previous screen">
-          <Glyph name="left" />
-        </button>
-        <button type="button" onClick={() => go(1)} className={`${arrow} -right-6`} aria-label="Next screen">
-          <Glyph name="right" />
-        </button>
-      </div>
-      <ol className="space-y-2">
-        {shots.map((x, k) => (
-          <li key={x.src}>
-            <button
-              type="button"
-              onClick={() => setI(k)}
-              aria-current={k === i}
-              className={`w-full rounded-xl border px-4 py-3 text-left transition-colors ${
-                k === i ? "border-accent/70 bg-accent/10" : "border-line/0 hover:border-line hover:bg-navy-raised"
-              }`}
-            >
-              <span className="flex items-baseline gap-2">
-                <span className={`font-mono text-xs ${k === i ? "text-accent" : "text-muted"}`}>0{k + 1}</span>
-                <span className="font-semibold text-ink">{x.title}</span>
-              </span>
-              <span className="mt-0.5 block leading-snug">{x.caption}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

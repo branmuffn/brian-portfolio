@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode, type TouchEvent } from "react";
+import { createContext, useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { backCloses } from "./back-closes";
 import { Glyph } from "./glyph";
+import { mayWarm } from "./warm";
+
+// Tells what is inside a panel (the Gallery) that the panel is open, so it can fetch its next picture ahead of time.
+export const PanelOpen = createContext(false);
 
 // A project card. Clicking anywhere on it (title included; only its outside link is skipped)
 // opens a panel with the whole project on one screen. The panel grows out of the card and
@@ -30,14 +35,25 @@ export function ClickableCard({
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
+  const unBack = useRef<(() => void) | null>(null); // takes Back's extra step out again (back-closes.ts)
+  const [isOpen, setIsOpen] = useState(false);
   // Swipe down to close: where the finger started, how far it has pulled, and when (for a quick flick).
   const pull = useRef<{ x: number; y: number; t: number; dy: number; on: boolean | null } | null>(null);
 
   const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // "fitting" stops all transitions while it measures (globals.css), so each step is read as it ends up. With reduce motion on,
+  // every element has a tiny transition: the old size was read each time, and panels came out too tall (2026-12-24).
   const fit = () => {
     const el = sheet.current;
     if (!el) return;
+    el.classList.add("fitting");
+    measure(el);
+    void el.offsetHeight; // settle the final sizes before transitions come back
+    el.classList.remove("fitting");
+  };
+
+  const measure = (el: HTMLDivElement) => {
     el.style.removeProperty("--fit-h");
     el.style.zoom = "";
     delete el.dataset.wide;
@@ -101,33 +117,49 @@ export function ClickableCard({
     }
   };
 
-
   useEffect(() => {
     const onResize = () => dialog.current?.open && fit();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fit only reads refs: the first one is as good as any later one
   }, []);
+
+  // The panel's first picture. It waits for the panel to open (loading="lazy" in a closed panel); "eager" fetches it now.
+  const fetchPicture = (hurry: boolean) => {
+    const img = sheet.current?.querySelector<HTMLImageElement>('img[loading="lazy"]');
+    if (!img || (!hurry && !mayWarm())) return;
+    img.fetchPriority = hurry ? "high" : "low";
+    img.loading = "eager";
+  };
+
+  // Ahead of time: once a card has stayed on screen for a second, its panel's picture is fetched quietly, so the panel opens
+  // with it. Scrolling past fetches nothing.
+  useEffect(() => {
+    const el = card.current;
+    if (!el || !panel) return;
+    let wait = 0;
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        window.clearTimeout(wait);
+        if (e.isIntersecting) wait = window.setTimeout(() => {
+            fetchPicture(false);
+            seen.disconnect();
+          }, 1000);
+      },
+      { threshold: 0.6 },
+    );
+    seen.observe(el);
+    return () => {
+      window.clearTimeout(wait);
+      seen.disconnect();
+    };
+  }, [panel]);
 
   // Where the card sits, as a transform of the panel: same left edge, top and width.
   const fromCard = () => {
     const a = card.current!.getBoundingClientRect();
     const p = sheet.current!.getBoundingClientRect();
     return `translate(${a.left - p.left}px, ${a.top - p.top}px) scale(${a.width / p.width})`;
-  };
-
-  const open = () => {
-    const d = dialog.current;
-    if (!d || d.open) return;
-    d.showModal();
-    document.documentElement.style.overflow = "hidden"; // the page behind stays put
-    fit();
-    sheet.current!.focus({ preventScroll: true }); // keyboard focus starts on the panel, not the Close button
-    if (calm()) return;
-    sheet.current!.animate(
-      [{ transform: fromCard(), opacity: 0.3 }, { transform: "none", opacity: 1 }],
-      { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-    );
-    d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: "::backdrop" });
   };
 
   // Every way out of the panel (Close, Esc, the dark margin, a swipe down) stops its video tour, sound included.
@@ -153,6 +185,39 @@ export function ClickableCard({
       d.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       closing.current = false;
     };
+  };
+
+  // Everything an open panel needs besides being on screen.
+  const settle = () => {
+    document.documentElement.style.overflow = "hidden"; // the page behind stays put
+    fetchPicture(true);
+    // Until the big picture is here, the card's own small one stands in for it (blurry for a moment, never empty).
+    const small = card.current?.querySelector<HTMLImageElement>('img[data-first]');
+    if (small?.naturalWidth) sheet.current?.style.setProperty("--thumb", `url("${small.currentSrc}")`);
+    unBack.current = backCloses(close);
+    setIsOpen(true);
+    fit();
+  };
+
+  // Opened by early-taps.ts before this script was ready: take it over. From here on the card answers by itself.
+  useEffect(() => {
+    if (card.current) card.current.dataset.ready = "";
+    if (dialog.current?.open) settle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the card becomes ready
+  }, []);
+
+  const open = () => {
+    const d = dialog.current;
+    if (!d || d.open) return;
+    d.showModal();
+    settle();
+    sheet.current!.focus({ preventScroll: true }); // keyboard focus starts on the panel, not the Close button
+    if (calm()) return;
+    sheet.current!.animate(
+      [{ transform: fromCard(), opacity: 0.3 }, { transform: "none", opacity: 1 }],
+      { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    );
+    d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: "::backdrop" });
   };
 
   // Touch only. The gesture counts only if the panel is at its top when the finger lands and the drag is mostly
@@ -221,6 +286,8 @@ export function ClickableCard({
       id={id}
       ref={card}
       className={`group/card relative ${className} ${panel ? "cursor-pointer" : ""}`}
+      // A finger or mouse button going down on the card: its picture is on the way before the tap is over.
+      onPointerDown={panel ? () => fetchPicture(true) : undefined}
       // A quick second click would otherwise select a word.
       onMouseDown={(e) => {
         if (e.detail > 1 && !(e.target as HTMLElement).closest("a, button, dialog")) e.preventDefault();
@@ -277,6 +344,9 @@ export function ClickableCard({
           onClose={() => {
             quiet(); // the last safety net, whichever way the panel closed
             document.documentElement.style.overflow = "";
+            setIsOpen(false);
+            unBack.current?.();
+            unBack.current = null;
           }}
           onCancel={(e) => {
             e.preventDefault(); // Esc: animate out instead of vanishing
@@ -297,8 +367,9 @@ export function ClickableCard({
             <div
               ref={sheet}
               tabIndex={-1}
-              // Re-fit when a screenshot finishes loading (or a new one is shown), since sizes can change then.
-              onLoadCapture={() => dialog.current?.open && fit()}
+              // Another screenshot can have a longer caption: re-fit only when the panel no longer fits. (Doing it for every
+              // picture that arrived froze the panel for a moment right after it opened, and could change the picture's size.)
+              onLoadCapture={() => dialog.current?.open && sheet.current!.scrollHeight > sheet.current!.clientHeight + 1 && fit()}
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
@@ -308,13 +379,14 @@ export function ClickableCard({
             >
               <button
                 type="button"
+                data-close
                 onClick={close}
                 // Phones: a square ✕ of the same height, so the header keeps its width.
                 className="absolute right-3 top-3 z-10 inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-navy-raised px-5 text-base font-semibold text-ink transition-colors hover:border-accent hover:text-accent max-sm:right-2 max-sm:top-2 max-sm:w-12 max-sm:justify-center max-sm:px-0"
               >
                 <span className="max-sm:sr-only">Close</span> <Glyph name="close" className="text-lg leading-none max-sm:text-[1.35rem]" />
               </button>
-              {panel}
+              <PanelOpen value={isOpen}>{panel}</PanelOpen>
             </div>
           </div>
         </dialog>

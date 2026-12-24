@@ -39,6 +39,23 @@ body {
   color: #b9c4d6;
 }
 
+/* Touch: a finger on a button or link shows at once (computers have the hover look), and a quick second tap is never taken for
+   "zoom the page" (2026-12-24: Firefox on Android showed nothing between the tap and the result). In the base layer, so the
+   rail's own touch rules still win. */
+@layer base {
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+@media (hover: none) {
+  a:active,
+  button:active {
+    opacity: 0.6;
+  }
+}
+
 ::selection {
   background: #f2b45a;
   color: #0b1324;
@@ -124,10 +141,10 @@ li.landed::after {
     row-gap: 0.75rem;
   }
 }
-/* While land-fit.tsx measures, nothing in the column animates, so it reads the finished layout. (Reduced-motion mode
-   gives every element a 0.01 ms transition, so it read the old spacing and sometimes took one step too many.) */
-#top.fitting,
-#top.fitting * {
+/* While land-fit.tsx (the column) or fit() in clickable-card.tsx (a panel) measures, nothing in it animates, so it reads the
+   finished layout. (Reduced-motion mode gives every element a 0.01 ms transition, so it read the old spacing.) */
+.fitting,
+.fitting * {
   transition: none !important;
 }
 /* 4: still too tall: the column scrolls away with the page, like on an upright phone (sideways phones, and laptops

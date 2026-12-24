@@ -1,5 +1,44 @@
 // All site copy lives here. Edit this file to update the page.
 
+// Pictures are imported, not typed as paths: the browser may then keep each one for good (its name changes when the picture
+// does), so a second visit asks the server for none of them (2026-12-24).
+import onboardPoster from "../public/projects/clips/onboard.jpg";
+import onboard from "../public/projects/onboard.jpg";
+import onboardLetter from "../public/projects/onboard-letter.jpg";
+import onboardPrivacy from "../public/projects/onboard-privacy.jpg";
+import onboardNotebook from "../public/projects/onboard-notebook.jpg";
+import onboardJourney from "../public/projects/onboard-journey.jpg";
+import onboardPrayer from "../public/projects/onboard-prayer.jpg";
+import onboardPartner from "../public/projects/onboard-partner.jpg";
+import frontlinePoster from "../public/projects/clips/frontline.jpg";
+import frontline from "../public/projects/frontline.jpg";
+import frontlineEditor from "../public/projects/frontline-editor.jpg";
+import frontlineVehicles from "../public/projects/frontline-vehicles.jpg";
+import frontlineMenu from "../public/projects/frontline-menu.jpg";
+import scribeBotPoster from "../public/projects/clips/scribe-bot.jpg";
+import scribeBotToday from "../public/projects/scribe-bot-today-2026-12.jpg";
+import scribeBotConversation from "../public/projects/scribe-bot-conversation-2026-12.jpg";
+import scribeBotHowItWorks from "../public/projects/scribe-bot-how-it-works.jpg";
+import scribeBotTasks from "../public/projects/scribe-bot-tasks-2026-12.jpg";
+import todoToday from "../public/projects/todo-today.jpg";
+import todoBacklog from "../public/projects/todo-backlog.jpg";
+import todoRecurring from "../public/projects/todo-recurring.jpg";
+import todoGmail from "../public/projects/todo-gmail.jpg";
+import todoGmailAdded from "../public/projects/todo-gmail-added.jpg";
+import todoDay from "../public/projects/todo-day.jpg";
+import downstreamPoster from "../public/projects/clips/downstream.jpg";
+import downstream from "../public/projects/downstream.jpg";
+import downstreamDigest from "../public/projects/downstream-digest.jpg";
+import downstreamScore from "../public/projects/downstream-score.jpg";
+import splitTeaPoster from "../public/projects/clips/split-tea.jpg";
+import splitTeaGroup from "../public/projects/split-tea-group.jpg";
+import splitTeaItemized from "../public/projects/split-tea-itemized.jpg";
+import splitTeaCharts from "../public/projects/split-tea-charts.jpg";
+import pledgePoster from "../public/projects/clips/pledge.jpg";
+import pledgeDashboard from "../public/projects/pledge-dashboard.jpg";
+import pledgeBreakdown from "../public/projects/pledge-breakdown.jpg";
+import pledgeLapsed from "../public/projects/pledge-lapsed.jpg";
+
 export const profile = {
   name: "Brian Tea, P.E.",
   tagline: "Engineer. Learner. Builder.",
@@ -43,7 +82,6 @@ export type Project = {
   cardLink?: string; // the card's own line for the first link (defaults to "Try the demo"); use it when the first link is not a demo
   shots?: Shot[]; // screenshots in public/projects/ (2x), each with a caption shown under it in the panel
   clip?: Clip;
-  phones?: Shot[]; // phone screenshots: the panel shows these side by side instead of `shots`
   next?: string[]; // what's in progress now, shown as its own "In progress" note
   navLabel?: string; // short name for the phone scroll rail's outline (defaults to the title)
 };
@@ -61,15 +99,15 @@ export const projects: Project[] = [
     oneLine: "Turns moments from the field into prayer requests and newsletters, without exposing the people missionaries serve.",
     summary:
       "A mobile app that helps missionaries and small or understaffed ministries turn moments from the field into prayer requests and newsletters.",
-    clip: { src: "/projects/clips/onboard.mp4", poster: "/projects/clips/onboard.jpg", seconds: 70, caption: "One note through the app: AI tags, a privacy check that swaps a full name for an initial, then a supporter taps I prayed (sample data)." },
+    clip: { src: "/projects/clips/onboard.mp4", poster: onboardPoster.src, seconds: 70, caption: "One note through the app: AI tags, a privacy check that swaps a full name for an initial, then a supporter taps I prayed (sample data)." },
     shots: [
-      { src: "/projects/onboard.jpg", alt: "OnBoard worker home screen with recent moments and prayer requests (sample data)", width: 2400, height: 1500, title: "Home", caption: "Capture a moment in seconds, see today's prayers, and get AI suggestions for who to check in on." },
-      { src: "/projects/onboard-letter.jpg", alt: "OnBoard letter editor with related notes from the notebook alongside (sample data)", width: 2400, height: 1500, title: "Letter editor", caption: "AI drafts prayer requests and newsletters only from your own notes, shown alongside. No added facts or verses." },
-      { src: "/projects/onboard-privacy.jpg", alt: "OnBoard privacy check flagging a student's full name before a letter is sent (sample data)", width: 2400, height: 1500, title: "Privacy check", caption: "Flags a student's full name and suggests \"A.\" instead. Nothing is sent until you approve each flag." },
-      { src: "/projects/onboard-notebook.jpg", alt: "OnBoard notebook of captured moments with tags and search (sample data)", width: 2400, height: 1500, title: "Notebook", caption: "Every moment you captured, tagged and searchable by words, tags, or a student's name." },
-      { src: "/projects/onboard-journey.jpg", alt: "OnBoard student journey timeline with updates and praises (sample data)", width: 2400, height: 1500, title: "Student journey", caption: "Each student's story as a timeline of updates and praises, which supporters can follow." },
-      { src: "/projects/onboard-prayer.jpg", alt: "OnBoard prayer board with a request, its prayer thread, and Update and Answered buttons (sample data)", width: 2400, height: 1500, title: "Prayer board", caption: "Prayer requests on one board. Post updates and mark them answered." },
-      { src: "/projects/onboard-partner.jpg", alt: "OnBoard partner home with the latest update and today's prayer requests (sample data)", width: 2400, height: 1500, title: "Supporter app", caption: "Supporters see the latest update and today's prayer requests, pray along, and reply." },
+      { src: onboard.src, alt: "OnBoard worker home screen with recent moments and prayer requests (sample data)", width: 2400, height: 1500, title: "Home", caption: "Capture a moment in seconds, see today's prayers, and get AI suggestions for who to check in on." },
+      { src: onboardLetter.src, alt: "OnBoard letter editor with related notes from the notebook alongside (sample data)", width: 2400, height: 1500, title: "Letter editor", caption: "AI drafts prayer requests and newsletters only from your own notes, shown alongside. No added facts or verses." },
+      { src: onboardPrivacy.src, alt: "OnBoard privacy check flagging a student's full name before a letter is sent (sample data)", width: 2400, height: 1500, title: "Privacy check", caption: "Flags a student's full name and suggests \"A.\" instead. Nothing is sent until you approve each flag." },
+      { src: onboardNotebook.src, alt: "OnBoard notebook of captured moments with tags and search (sample data)", width: 2400, height: 1500, title: "Notebook", caption: "Every moment you captured, tagged and searchable by words, tags, or a student's name." },
+      { src: onboardJourney.src, alt: "OnBoard student journey timeline with updates and praises (sample data)", width: 2400, height: 1500, title: "Student journey", caption: "Each student's story as a timeline of updates and praises, which supporters can follow." },
+      { src: onboardPrayer.src, alt: "OnBoard prayer board with a request, its prayer thread, and Update and Answered buttons (sample data)", width: 2400, height: 1500, title: "Prayer board", caption: "Prayer requests on one board. Post updates and mark them answered." },
+      { src: onboardPartner.src, alt: "OnBoard partner home with the latest update and today's prayer requests (sample data)", width: 2400, height: 1500, title: "Supporter app", caption: "Supporters see the latest update and today's prayer requests, pray along, and reply." },
     ],
     metric: { value: "5 of 7", label: "testers said sending an update felt faster than what they do now" },
     role: "Led the team, contributed ideas, built the prototype, and helped with the initial pitch.",
@@ -87,12 +125,12 @@ export const projects: Project[] = [
     oneLine: "A browser shooter with 12 modes, 7 maps, a map editor, and 12-player multiplayer. No install, no account, no game server.",
     summary:
       "A first-person shooter that runs in the browser with no install, no account, and no game server. Inspired by Combat Arms, with some Halo and Call of Duty mixed in. Plays on phones too, with touch controls, and installs to the home screen so solo matches work offline.",
-    clip: { src: "/projects/clips/frontline.mp4", poster: "/projects/clips/frontline.jpg", seconds: 36, caption: "Pick a mode, a map and the bots, choose a loadout, then a team match on Steel Yard." },
+    clip: { src: "/projects/clips/frontline.mp4", poster: frontlinePoster.src, seconds: 36, caption: "Pick a mode, a map and the bots, choose a loadout, then a team match on Steel Yard." },
     shots: [
-      { src: "/projects/frontline.jpg", alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 7 maps, with bots, vehicles, and up to 12 players peer to peer." },
-      desk("/projects/frontline-editor.jpg", "Frontline Squad map editor with blocks, walls and team spawns placed on an empty map", "Map editor", "Build a map from blocks, walls, ramps, and spawns, then test-play it with bots.", 1350),
-      desk("/projects/frontline-vehicles.jpg", "Frontline Squad vehicles on Cascade Gorge: a jeep with a gunner turret, an ATV and a helicopter", "Vehicles", "Optional vehicles: a jeep with a gunner turret, an ATV, a helicopter, and an attack flyer.", 1350),
-      desk("/projects/frontline-menu.jpg", "Frontline Squad main menu with game modes, maps, bot skill and the map editor", "Main menu", "Pick a mode, map, and bot skill. The whole game is one HTML file, with art and sound generated in code.", 1350),
+      { src: frontline.src, alt: "Frontline Squad gameplay: a team deathmatch on the Gorge map", width: 2400, height: 1350, title: "Team deathmatch", caption: "One of 12 modes on 7 maps, with bots, vehicles, and up to 12 players peer to peer." },
+      desk(frontlineEditor.src, "Frontline Squad map editor with blocks, walls and team spawns placed on an empty map", "Map editor", "Build a map from blocks, walls, ramps, and spawns, then test-play it with bots.", 1350),
+      desk(frontlineVehicles.src, "Frontline Squad vehicles on Cascade Gorge: a jeep with a gunner turret, an ATV and a helicopter", "Vehicles", "Optional vehicles: a jeep with a gunner turret, an ATV, a helicopter, and an attack flyer.", 1350),
+      desk(frontlineMenu.src, "Frontline Squad main menu with game modes, maps, bot skill and the map editor", "Main menu", "Pick a mode, map, and bot skill. The whole game is one HTML file, with art and sound generated in code.", 1350),
     ],
     metric: { value: "80+", label: "automated test scripts, most of them playing the game in a real browser" },
     role: "Set the vision, play-tested every build, and decided what to keep, cut, and fix. Claude wrote most of the code.",
@@ -117,12 +155,12 @@ export const projects: Project[] = [
     status: "Live",
     oneLine: "A private app that turns recorded conversations into searchable transcripts, tasks, and decisions.",
     summary: "A private, self-hosted app that turns recorded conversations into searchable transcripts, tasks, decisions, and people notes. On a phone it installs to the home screen, and your talks with their transcripts, your people and your open tasks stay readable offline.",
-    clip: { src: "/projects/clips/scribe-bot.mp4", poster: "/projects/clips/scribe-bot.jpg", seconds: 54, caption: "Today, a made-up 1:1 with its summary and promises, then Tasks: mark one done and see what others owe you." },
+    clip: { src: "/projects/clips/scribe-bot.mp4", poster: scribeBotPoster.src, seconds: 54, caption: "Today, a made-up 1:1 with its summary and promises, then Tasks: mark one done and see what others owe you." },
     shots: [
-      desk("/projects/scribe-bot-today-2026-12.jpg", "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
-      desk("/projects/scribe-bot-conversation-2026-12.jpg", "A made-up Scribe Bot conversation with its summary, tasks and transcript", "A conversation", "Each conversation gets a summary, tasks both ways, decisions, and a transcript you can correct. Speech recognition runs on a home server.", 1612),
-      desk("/projects/scribe-bot-how-it-works.jpg", "Diagram of how Scribe Bot works: phone recording, speech to text on the home server, a privacy check, and the web app", "How it works", "Speech to text runs on the home server. Private conversations never reach a cloud AI; for the rest, Claude sees text only, within cost caps.", 1612),
-      desk("/projects/scribe-bot-tasks-2026-12.jpg", "Scribe Bot's task list across all conversations (demo data)", "Tasks", "Every task from every conversation in one list, with due dates and who is waiting on whom.", 1612),
+      desk(scribeBotToday.src, "Scribe Bot's Today page in Demo mode: counts of what is waiting, the day's tasks in time order, and folds for late promises and recent talks, from made-up meetings", "Today (demo data)", "Only what needs you: counts on top, your day in time order, and the promises others made to you, pulled from recorded conversations.", 1612),
+      desk(scribeBotConversation.src, "A made-up Scribe Bot conversation with its summary, tasks and transcript", "A conversation", "Each conversation gets a summary, tasks both ways, decisions, and a transcript you can correct. Speech recognition runs on a home server.", 1612),
+      desk(scribeBotHowItWorks.src, "Diagram of how Scribe Bot works: phone recording, speech to text on the home server, a privacy check, and the web app", "How it works", "Speech to text runs on the home server. Private conversations never reach a cloud AI; for the rest, Claude sees text only, within cost caps.", 1612),
+      desk(scribeBotTasks.src, "Scribe Bot's task list across all conversations (demo data)", "Tasks", "Every task from every conversation in one list, with due dates and who is waiting on whom.", 1612),
     ],
     tools: ["Python", "FastAPI", "sherpa-onnx", "Claude"],
     links: [
@@ -139,12 +177,12 @@ export const projects: Project[] = [
     summary:
       "My tasks were spread across a weekly Excel workbook, notes I sent myself, snoozed emails and calendar reminders, and unfinished items kept getting moved from week to week. I pulled them into one free Google Sheet: every task has a show-up date, so important work reaches the Today list early enough to start calmly.",
     shots: [
-      desk("/projects/todo-today.jpg", "To-do system Today tab: top 3 focus items, then tasks that need attention now, repeating ones included (sample data)", "Today (sample data)", "My top 3 focus items sit at the top. Below them, formulas list what needs attention now (repeating tasks included) and count what is coming up in the next 2 weeks. Tick a box to finish a task; one more box undoes the last tick."),
-      desk("/projects/todo-backlog.jpg", "To-do system Master Backlog with status, start-by dates and deadlines (sample data)", "Master Backlog", "Every task in one list. Start By decides when a task shows up; Deadline is for real due dates only. Status fills itself."),
-      desk("/projects/todo-recurring.jpg", "To-do system Recurring tab with repeat rules and next due dates (sample data)", "Recurring", "Repeating tasks, either every so often from the last time or a set number of times per week or month."),
-      desk("/projects/todo-gmail.jpg", "Add to To-Do panel beside an email in Gmail, with Task, Category, Start by and Deadline filled in (sample data)", "Add from Gmail (sample data)", "Open an email, type the task and a start day in plain words like \"Thu 5pm\", and it lands in the sheet with a link back to the email, so emails stop doubling as reminders."),
-      desk("/projects/todo-gmail-added.jpg", "The Add to To-Do panel before and after pressing Add: the saved task, category, start time and deadline, with Undo (sample data)", "Added, with Undo", "After Add, the panel shows exactly what was saved, with a link to the sheet and an Undo."),
-      desk("/projects/todo-day.jpg", "Diagram of a day with the to-do system: morning check, focus blocks, two short sorts, evening check-in", "How a day works", "A 2-minute morning check, focus blocks for hard work, two short sorts for new items, and a 2-minute evening check-in. A script tidies the sheet every night."),
+      desk(todoToday.src, "To-do system Today tab: top 3 focus items, then tasks that need attention now, repeating ones included (sample data)", "Today (sample data)", "My top 3 focus items sit at the top. Below them, formulas list what needs attention now (repeating tasks included) and count what is coming up in the next 2 weeks. Tick a box to finish a task; one more box undoes the last tick."),
+      desk(todoBacklog.src, "To-do system Master Backlog with status, start-by dates and deadlines (sample data)", "Master Backlog", "Every task in one list. Start By decides when a task shows up; Deadline is for real due dates only. Status fills itself."),
+      desk(todoRecurring.src, "To-do system Recurring tab with repeat rules and next due dates (sample data)", "Recurring", "Repeating tasks, either every so often from the last time or a set number of times per week or month."),
+      desk(todoGmail.src, "Add to To-Do panel beside an email in Gmail, with Task, Category, Start by and Deadline filled in (sample data)", "Add from Gmail (sample data)", "Open an email, type the task and a start day in plain words like \"Thu 5pm\", and it lands in the sheet with a link back to the email, so emails stop doubling as reminders."),
+      desk(todoGmailAdded.src, "The Add to To-Do panel before and after pressing Add: the saved task, category, start time and deadline, with Undo (sample data)", "Added, with Undo", "After Add, the panel shows exactly what was saved, with a link to the sheet and an Undo."),
+      desk(todoDay.src, "Diagram of a day with the to-do system: morning check, focus blocks, two short sorts, evening check-in", "How a day works", "A 2-minute morning check, focus blocks for hard work, two short sorts for new items, and a 2-minute evening check-in. A script tidies the sheet every night."),
     ],
     tools: ["Google Sheets", "Apps Script", "Gmail add-on"],
   },
@@ -156,11 +194,11 @@ export const projects: Project[] = [
     oneLine: "Shows IFI which U.S. cities to check on when a crisis hits international students' home countries.",
     summary:
       "A tool I'm building for IFI, which serves international students. When a crisis hits a country, it shows which U.S. cities have the most students from there, so staff know where to check in first.",
-    clip: { src: "/projects/clips/downstream.mp4", poster: "/projects/clips/downstream.jpg", seconds: 56, caption: "A rising country signal, the places with its students ranked by priority, and why Houston ranks first (mock data)." },
+    clip: { src: "/projects/clips/downstream.mp4", poster: downstreamPoster.src, seconds: 56, caption: "A rising country signal, the places with its students ranked by priority, and why Houston ranks first (mock data)." },
     shots: [
-      desk("/projects/downstream.jpg", "Downstream map of U.S. metros ranked by priority score for a rising country signal (mock data)", "Map", "Pick a country with rising instability to see which U.S. metros have the most of its students, ranked."),
-      desk("/projects/downstream-digest.jpg", "Downstream weekly digest preview: a short Monday email listing places to check in on (mock data)", "Weekly digest", "A short Monday email lists the top places to check in on, and staff mark each flag useful or not."),
-      desk("/projects/downstream-score.jpg", "How the Downstream priority score works, with adjustable assumptions and a worked example (mock data)", "How the score works", "Every ranking is explained: how unstable the country is this week, times how many of its students are there."),
+      desk(downstream.src, "Downstream map of U.S. metros ranked by priority score for a rising country signal (mock data)", "Map", "Pick a country with rising instability to see which U.S. metros have the most of its students, ranked."),
+      desk(downstreamDigest.src, "Downstream weekly digest preview: a short Monday email listing places to check in on (mock data)", "Weekly digest", "A short Monday email lists the top places to check in on, and staff mark each flag useful or not."),
+      desk(downstreamScore.src, "How the Downstream priority score works, with adjustable assumptions and a worked example (mock data)", "How the score works", "Every ranking is explained: how unstable the country is this week, times how many of its students are there."),
     ],
     tools: ["JavaScript", "D3", "Supabase"],
     links: [{ href: "https://downstream-map.vercel.app/?demo=1", label: "Try the demo" }],
@@ -173,11 +211,11 @@ export const projects: Project[] = [
     oneLine: "Share costs in a group, split them five ways, and settle up in just a few payments.",
     summary:
       "Split Tea is a working clone of Splitwise, the app for sharing costs. Free to use, and no money moves through it: it only keeps track of who owes whom. Start with just your name, add friends before they join, and invite them with a link. Works offline too: expenses added with no signal are sent when you're back online. Or try the demo.",
-    clip: { src: "/projects/clips/split-tea.mp4", poster: "/projects/clips/split-tea.jpg", seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
+    clip: { src: "/projects/clips/split-tea.mp4", poster: splitTeaPoster.src, seconds: 54, caption: "Add a $60 pizza night split three ways, settle a two-currency balance in USD, and mark the payment." },
     shots: [
-      desk("/projects/split-tea-group.jpg", "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in just a few payments."),
-      desk("/projects/split-tea-itemized.jpg", "Split Tea itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
-      desk("/projects/split-tea-charts.jpg", "Split Tea spending charts by category and month (demo data)", "Spending charts", "Spending by category and by month, converted to one currency at today's rates."),
+      desk(splitTeaGroup.src, "Split Tea group page with an Invite button, balances in two currencies and suggested payments (demo data)", "Group page", "Invite friends with a link, see balances in two currencies, and settle up in just a few payments."),
+      desk(splitTeaItemized.src, "Split Tea itemized grocery expense with each person's share (demo data)", "Itemized expense", "Split a bill item by item, with tax shared in proportion. Equal, exact, percent, and shares work too."),
+      desk(splitTeaCharts.src, "Split Tea spending charts by category and month (demo data)", "Spending charts", "Spending by category and by month, converted to one currency at today's rates."),
     ],
     metric: { value: "5 ways", label: "to split a cost, with a live per-person preview" },
     tools: ["Next.js", "TypeScript", "Supabase"],
@@ -193,11 +231,11 @@ export const projects: Project[] = [
     oneLine: "Checks donors' pledges against their actual gifts to show how much support is really committed.",
     summary:
       "A Streamlit dashboard that checks donors' stated pledges against their actual gift history, from a deliberately messy ledger with four currencies and mixed formats.",
-    clip: { src: "/projects/clips/pledge.mp4", poster: "/projects/clips/pledge.jpg", seconds: 59, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
+    clip: { src: "/projects/clips/pledge.mp4", poster: pledgePoster.src, seconds: 59, caption: "From the messy ledger to clean US dollars, why 22 \"active\" pledges don't count, and where all 50 went." },
     shots: [
-      desk("/projects/pledge-dashboard.jpg", "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
-      desk("/projects/pledge-breakdown.jpg", "Pledge dashboard: every pledge by result, with the monthly value it represents", "Where the pledges went", "Every pledge gets one result, with the monthly value it represents."),
-      desk("/projects/pledge-lapsed.jpg", "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40 tests."),
+      desk(pledgeDashboard.src, "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
+      desk(pledgeBreakdown.src, "Pledge dashboard: every pledge by result, with the monthly value it represents", "Where the pledges went", "Every pledge gets one result, with the monthly value it represents."),
+      desk(pledgeLapsed.src, "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40 tests."),
     ],
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
     tools: ["Python", "pandas", "Streamlit"],
