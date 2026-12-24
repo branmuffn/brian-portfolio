@@ -143,6 +143,34 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
   const arrow =
     `absolute top-1/2 z-10 grid ${plain ? "h-9 w-9 text-xl" : "h-11 w-11 text-2xl max-sm:h-9 max-sm:w-9 max-sm:text-xl"} -translate-y-1/2 place-items-center rounded-full bg-navy/85 leading-none text-ink shadow-lg ring-1 ring-white/25 transition hover:bg-navy hover:text-accent ${plain ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 focus-visible:opacity-100" : ""}`;
 
+  // Cards: the dots sit on the picture in a small dark pill, so the card needs no row for them (F3, Brian picked it 2026-12-24).
+  // They are small to hit there; the arrows do the same.
+  const dots = (
+    <div
+      className={
+        plain
+          ? "absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 rounded-full bg-navy/85 px-1"
+          : `flex ${captions ? "justify-start max-sm:hidden" : "justify-center"} mt-1 max-sm:mt-0`
+      }
+    >
+      {shots.map((s, k) => (
+        <button
+          key={s.src}
+          type="button"
+          onClick={() => setI(k)}
+          aria-label={`Screenshot ${k + 1} of ${n}`}
+          aria-current={k === i}
+          tabIndex={-1}
+          className={`grid place-items-center ${plain ? "h-6 min-w-4 px-1" : "h-8 w-8"}`}
+        >
+          <span
+            className={`block rounded-full transition-all ${plain ? "h-1.5" : "h-2"} ${k === i ? `${plain ? "w-4" : "w-5"} bg-accent` : `${plain ? "w-1.5 bg-ink/60" : "w-2 bg-muted/60"} hover:bg-ink`}`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className={className} style={style} role="group" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
       {tabs}
@@ -176,23 +204,10 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
         >
           {i + 1} / {n}
         </span>
+        {plain && dots}
       </div>
       {caption}
-      <div className={`flex ${captions ? "justify-start max-sm:hidden" : "justify-center"} mt-1 max-sm:mt-0`}>
-        {shots.map((s, k) => (
-          <button
-            key={s.src}
-            type="button"
-            onClick={() => setI(k)}
-            aria-label={`Screenshot ${k + 1} of ${n}`}
-            aria-current={k === i}
-            tabIndex={-1}
-            className="grid h-8 w-8 place-items-center"
-          >
-            <span className={`block h-2 rounded-full transition-all ${k === i ? "w-5 bg-accent" : "w-2 bg-muted/60 hover:bg-ink"}`} />
-          </button>
-        ))}
-      </div>
+      {!plain && dots}
     </div>
   );
 }

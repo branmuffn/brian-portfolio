@@ -16,7 +16,7 @@ Frontier Commons Build Bootcamp, Week 1. A one-page personal portfolio for Brian
 | Headshot | `public/headshot.jpg` (resized 714×1000) | The full-size original `Headshot.jpg` is git- and Vercel-ignored; removed from git history 2026-11-15 (filter-repo + force push) |
 | Source facts | `resume.pdf`, `about-me.md` in Brian's private notes, outside this repo (moved 2026-11-15) | **Private: never commit or deploy them** (still git- and Vercel-ignored here in case a copy lands in this folder) |
 
-No database, no env vars, no API keys. Supabase belongs to Split Tea (repo `splitwise-clone`), not this site.
+No database, no env vars, no API keys. Supabase belongs to Split Tea (repo `split-tea`), not this site.
 
 ## Working rules (the user's preferences)
 
@@ -143,7 +143,7 @@ Downstream) wait on Brian in draft PR #1. Notes on the older items (items 5-6 we
    Use **7 survey responses**, not "8 testers" (the user chose the survey numbers).
 2. **TD Bank synthetic identity fraud analysis** (featured): ~0.25% of accounts, ~7% of loss dollars.
 3. **Split Tea** (Live): https://split-tea.vercel.app, GitHub
-   `branmuffn/splitwise-clone`. Code is in `~/Projects/splitwise-clone` (has its own CLAUDE.md).
+   `branmuffn/split-tea`. Code is in `~/Projects/splitwise-clone` (has its own CLAUDE.md).
 4. **Pledge reconciliation dashboard**: Streamlit https://klrju2rpjcgffbf5yktsqp.streamlit.app/,
    GitHub `branmuffn/fc-dashboard`.
 5. **Cloud-based AI vendor risk assessment** (Azure, from resume; no link).

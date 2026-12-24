@@ -183,7 +183,7 @@ export const projects: Project[] = [
     tools: ["Next.js", "TypeScript", "Supabase"],
     links: [
       { href: "https://split-tea.vercel.app", label: "Try the demo", note: "no sign-up" },
-      { href: "https://github.com/branmuffn/splitwise-clone", label: "GitHub" },
+      { href: "https://github.com/branmuffn/split-tea", label: "GitHub" },
     ],
   },
   {
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
     tools: ["Python", "pandas", "Streamlit"],
     links: [
-      { href: "https://klrju2rpjcgffbf5yktsqp.streamlit.app/", label: "Live app", note: "may take ~30 s to wake" },
+      { href: "https://klrju2rpjcgffbf5yktsqp.streamlit.app/", label: "Try the demo", note: "may take ~30 s to wake" },
       { href: "https://github.com/branmuffn/fc-dashboard", label: "GitHub" },
     ],
   },

@@ -80,16 +80,18 @@ function Icon({ name }: { name: "mail" | "github" | "linkedin" | "file" }) {
 }
 
 // Section heading: a small numbered label plus a real heading. The heading links to its own
-// section (shareable URL like /#projects); a "#" appears on hover.
+// section (shareable URL like /#projects); a "#" appears on hover (computers only: on a small screen it took room the title needs). Number and heading share a line, and the gaps between
+// sections are about half of what they were, so a visitor meets real work sooner (F1, Brian picked it 2026-12-24).
 function SectionHeading({ id, index, title }: { id: string; index: string; title: string }) {
   return (
-    <div className="mb-10">
+    <div className="mb-5.5 flex flex-wrap items-baseline gap-x-3">
       <p className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-accent">{index}</p>
-      <h2 id={`${id}-title`} className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <h2 id={`${id}-title`} className="min-w-min flex-1 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         <a href={`#${id}`} className="group/h relative -my-1 inline-flex max-w-full items-baseline gap-3 py-1 hover:text-accent">
-          {/* min-w-0: with very big phone text a long title wraps instead of pushing the "#" off the screen */}
+          {/* min-w-0 here and min-w-min above: with very big phone text a long title wraps, and goes under its number when even its
+              longest word has no room beside it. Nothing runs off the screen. */}
           <span className="min-w-0">{title}</span>
-          <span aria-hidden className="text-2xl text-muted opacity-0 transition-opacity group-hover/h:opacity-100">
+          <span aria-hidden className="text-2xl text-muted opacity-0 transition-opacity group-hover/h:opacity-100 max-lg:hidden">
             #
           </span>
         </a>
@@ -383,7 +385,7 @@ export default function Home() {
               Below 1024px (2026-11-19, Brian: "3 and 1 doesn't look good"): equal buttons, 2x2 on phones, 4 across on tablets.
               2026-12-08: laptop windows 700px tall or less get the small gap at every width (1280x610 cut the links off), and the
               112px photo rule above has "!" because the 880px rule beat it from 1280px up, pushing these links below the screen. */}
-          <ul className="hero-links mt-10 flex flex-wrap gap-x-6 gap-y-6 font-medium lg:mt-12 lg:max-xl:mt-8 max-xl:gap-x-[10px] max-xl:text-[15px] lg:[@media(max-height:760px)]:mt-6 lg:[@media(max-height:700px)]:mt-3! max-lg:grid max-lg:grid-cols-4 max-lg:gap-3 max-sm:grid-cols-2 land:mt-2 land:grid-cols-4 land:gap-2" aria-label="Links">
+          <ul className="hero-links mt-10 flex flex-wrap gap-x-6 gap-y-6 font-medium lg:mt-12 lg:max-xl:mt-8 max-xl:gap-x-[9px] max-xl:text-[14px] lg:[@media(max-height:760px)]:mt-6 lg:[@media(max-height:700px)]:mt-3! max-lg:grid max-lg:grid-cols-4 max-lg:gap-3 max-sm:grid-cols-2 land:mt-2 land:grid-cols-4 land:gap-2" aria-label="Links">
             <li>
               <a href={`mailto:${profile.email}`} className="relative -my-3 flex items-center gap-2 py-3 text-muted transition-colors hover:text-accent max-xl:gap-1.5 max-lg:my-0 max-lg:justify-center max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-navy-raised/60 max-lg:px-3 max-lg:text-ink max-lg:hover:border-accent/60 land:flex-col land:gap-0.5! land:px-1 land:py-1.5 land:text-[13px]">
                 <Icon name="mail" /> Email
@@ -411,9 +413,9 @@ export default function Home() {
         </header>
 
         {/* Right column: scrolls */}
-        <main id="content" className="pb-20 pt-6 lg:w-[54%] lg:py-20 land:min-w-0 land:flex-1 land:pb-10 land:pt-8 land:pr-[max(2.25rem,env(safe-area-inset-right))]">
+        <main id="content" className="pb-20 pt-6 lg:w-[54%] lg:pb-20 lg:pt-12 land:min-w-0 land:flex-1 land:pb-10 land:pt-8 land:pr-[max(2.25rem,env(safe-area-inset-right))]">
 
-          <section id="about" aria-labelledby="about-title" className="scroll-mt-16 pb-24 lg:scroll-mt-20">
+          <section id="about" aria-labelledby="about-title" className="scroll-mt-12 pb-13">
             <SectionHeading id="about" index="01" title="About" />
             <div className="space-y-5 text-lg leading-relaxed sm:text-xl">
               {profile.intro.map((s) => (
@@ -435,7 +437,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="projects" aria-labelledby="projects-title" className="scroll-mt-16 border-t border-line pb-24 pt-20 lg:scroll-mt-20">
+          <section id="projects" aria-labelledby="projects-title" className="border-t border-line pb-13 pt-10">
             <SectionHeading id="projects" index="02" title="Projects" />
             <div className="grid gap-5 max-sm:gap-3 sm:grid-cols-2 land:grid-cols-1">
               {projects.map((p) => (
@@ -444,7 +446,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="experience" aria-labelledby="experience-title" className="scroll-mt-16 border-t border-line pb-24 pt-20 lg:scroll-mt-20">
+          <section id="experience" aria-labelledby="experience-title" className="border-t border-line pb-13 pt-10">
             <SectionHeading id="experience" index="03" title="Experience & education" />
             <ol className="relative space-y-10 border-l border-line pl-8">
               {timeline.map((t) => (
@@ -452,19 +454,20 @@ export default function Home() {
               ))}
             </ol>
 
-            <h3 className="mt-20 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-ink">Skills</h3>
-            {/* Short text lines instead of tags (Brian, 2026-11-15): same facts, about half a phone screen shorter */}
-            <dl className="mt-6 space-y-4 rounded-xl border border-line p-5">
+            <h3 className="mt-12 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-ink">Skills</h3>
+            {/* Short text lines instead of tags (Brian, 2026-11-15): same facts, about half a phone screen shorter.
+                Tablets and computers: the group names stand beside their skills (F4, 2026-12-24); a phone held sideways has no room for that. */}
+            <dl className="mt-6 space-y-4 rounded-xl border border-line p-5 sm:mt-4 sm:space-y-2.5">
               {Object.entries(skills).map(([group, list]) => (
-                <div key={group}>
+                <div key={group} className="sm:grid sm:grid-cols-[8.6rem_minmax(0,1fr)] sm:items-baseline sm:gap-2.5 land:block!">
                   <dt className="font-semibold text-ink">{group}</dt>
-                  <dd className="mt-1 leading-relaxed">{keepDots(list.join(" · "))}</dd>
+                  <dd className="mt-1 leading-relaxed sm:mt-0 land:mt-1!">{keepDots(list.join(" · "))}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 pb-16 lg:scroll-mt-20">
+          <section id="contact" aria-labelledby="contact-title" className="scroll-mt-8 pb-13 pt-2">
             <div className="rounded-2xl border border-accent/40 bg-[linear-gradient(135deg,rgba(242,180,90,0.10),rgba(17,28,51,0.9)_55%)] p-6 sm:p-10">
               <SectionHeading id="contact" index="04" title="Let's talk" />
               <p className="max-w-xl text-lg leading-relaxed">
