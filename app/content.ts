@@ -170,7 +170,6 @@ export const projects: Project[] = [
   },
   {
     title: "To-do system",
-    navLabel: "To-do",
     context: "Google Sheets + Apps Script · Personal project",
     status: "In progress",
     oneLine: "One Google Sheet that shows what to start today, so important work begins before the deadline pressure.",
