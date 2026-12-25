@@ -149,7 +149,7 @@ Downstream) wait on Brian in draft PR #1. Notes on the older items (items 5-6 we
    Use **7 survey responses**, not "8 testers" (the user chose the survey numbers).
 2. **TD Bank synthetic identity fraud analysis** (featured): ~0.25% of accounts, ~7% of loss dollars.
 3. **Split Tea** (Live): https://split-tea.vercel.app, GitHub
-   `branmuffn/split-tea`. Code is in `~/Projects/splitwise-clone` (has its own CLAUDE.md).
+   `branmuffn/split-tea`. Code is in `~/Projects/split-tea` (has its own CLAUDE.md).
 4. **Pledge reconciliation dashboard**: Streamlit https://klrju2rpjcgffbf5yktsqp.streamlit.app/,
    GitHub `branmuffn/fc-dashboard`.
 5. **Cloud-based AI vendor risk assessment** (Azure, from resume; no link).

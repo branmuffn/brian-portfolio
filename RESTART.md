@@ -16,7 +16,7 @@ A plain-language guide to stopping, restarting, and finding everything for your 
 How they connect: **code in this folder → pushed to GitHub → Vercel builds and publishes it automatically.**
 
 The portfolio has no database. **Supabase** is only used by Split Tea
-(`~/Projects/splitwise-clone`, see its own `RESUME.md`).
+(`~/Projects/split-tea`, see its own `RESUME.md`).
 
 ---
 
@@ -24,7 +24,7 @@ The portfolio has no database. **Supabase** is only used by Split Tea
 
 | Project | Live | Code | Keep in mind |
 |---|---|---|---|
-| Split Tea | https://split-tea.vercel.app | https://github.com/branmuffn/split-tea (local: `~/Projects/splitwise-clone`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
+| Split Tea | https://split-tea.vercel.app | https://github.com/branmuffn/split-tea (local: `~/Projects/split-tea`) | Supabase pauses free projects after ~1 week of no use. Before a demo, open the site; if it errors, go to supabase.com and click **Restore project**. |
 | Pledge dashboard | https://klrju2rpjcgffbf5yktsqp.streamlit.app/ | https://github.com/branmuffn/fc-dashboard | Streamlit apps sleep when nobody visits (waking takes ~35 s; the card says "may take ~30 s to wake"). Open it before a demo and click the wake-up button. |
 | Downstream | https://downstream-map.vercel.app (`?demo=1` for the demo) | https://github.com/branmuffn/downstream-app | Push to `main` publishes it (since 2026-12-08). |
 | Frontline Squad | https://frontlinesquad.vercel.app | https://github.com/branmuffn/frontline-squad | Push to `main` publishes it. |
