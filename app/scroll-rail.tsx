@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { openTimelineEntry } from "./timeline-item";
 import { glowOnLanding } from "./land-glow";
+import { backCloses } from "./back-closes";
+import { useCurrent } from "./use-current";
 
 export type RailItem = { id: string; label: string; sub?: boolean };
 
@@ -13,8 +15,9 @@ const HOLD_MS = 400; // a press at least this long counts as a hold: letting go 
 const MOVE_PX = 8; // moving more than this also counts as a drag
 const EDGE_PX = 36; // small screens: holding this close to the list's top or bottom edge scrolls it
 
-function jumpTo(dialog: HTMLDialogElement | null, id: string) {
-  dialog?.close();
+// `closed` closes the outline. The jump waits for it: taking its step out of the history puts the old scroll place back.
+async function jumpTo(closed: Promise<void>, id: string) {
+  await closed;
   openTimelineEntry(id); // a job: its details open (they unfold below its top, so the scroll target doesn't move)
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   if (id === "top") window.scrollTo({ top: 0, behavior }); // the name row: the very top of the page, above About
@@ -26,40 +29,26 @@ function jumpTo(dialog: HTMLDialogElement | null, id: string) {
 // edge, one per section (longer) and per project / job (shorter); the one you're reading turns amber. The bottom bar
 // stays; desktop and tablets don't show it (the desktop sidebar already highlights the current section).
 export function ScrollRail({ items }: { items: RailItem[] }) {
-  const [active, setActive] = useState(items[0]?.id ?? "");
+  // A quarter of the height, at most 150px: phone project cards are short, so a lower line would light up the next card.
+  const [active] = useCurrent(items.map((i) => i.id), 0.25, 150);
   const [pointed, setPointed] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const byTouch = useRef(false); // opened with a finger: on close, don't put focus back on the rail (it drew an amber box)
 
-  // Scroll-spy: the current item is the last one whose top has passed a line near the top of the screen (a quarter of
-  // the height, at most 150px). Phone project cards are short, so a lower line would light up the next card instead.
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = Math.min(window.innerHeight * 0.25, 150);
-      let current = items[0]?.id ?? "";
-      for (const item of items) {
-        const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top <= line) current = item.id;
-      }
-      // At the very bottom the last section may never reach the line.
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items.at(-1)?.id ?? current;
-      setActive(current);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [items]);
+  // The phone's Back closes the outline, as it does a project window (2026-12-31: in Firefox it left the page).
+  const unBack = useRef<(() => Promise<void>) | null>(null);
+  const show = () => {
+    if (dialog.current?.open) return;
+    dialog.current?.showModal();
+    unBack.current = backCloses(() => dialog.current?.close());
+  };
+  const hide = () => {
+    const undo = unBack.current;
+    unBack.current = null;
+    dialog.current?.close();
+    return undo?.() ?? Promise.resolve();
+  };
 
   // Press and drag. Touch events keep going to the rail for the whole press, even once the outline covers it.
   useEffect(() => {
@@ -106,7 +95,7 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
       const y = e.touches[0].clientY;
       if (!dlg.open) {
         byTouch.current = true;
-        dlg.showModal();
+        show();
         dlg.focus({ preventScroll: true }); // focus the card, not the first row (which would show a focus ring)
       }
       drag = { y0: y, t0: performance.now(), y, moved: false, index: null, frame: 0 };
@@ -124,8 +113,8 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
       const { moved, t0, index } = drag;
       stop();
       if (!moved && performance.now() - t0 < HOLD_MS) return; // a quick tap: leave the outline open
-      if (index !== null && items[index]) jumpTo(dlg, items[index].id);
-      else dlg.close(); // let go above or below the list: close without moving
+      if (index !== null && items[index]) void jumpTo(hide(), items[index].id);
+      else void hide(); // let go above or below the list: close without moving
     };
 
     btn.addEventListener("touchstart", start, { passive: false });
@@ -141,8 +130,6 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
     };
   }, [items]);
 
-  const close = () => dialog.current?.close();
-
   return (
     <div className="sm:hidden land:block! print:hidden">
       <button
@@ -153,7 +140,7 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
         // Keyboard and mouse; touches are handled above.
         onClick={() => {
           byTouch.current = false;
-          if (!dialog.current?.open) dialog.current?.showModal();
+          show();
         }}
         // A wide, tall tap target, flush with the screen's right edge (Brian, 2026-12-16: the rail sat 12px in and covered
         // the cards' right border); the ticks sit 4px from the edge, inside the page's right margin, so nothing is under them. touch-none: a drag here moves the
@@ -182,9 +169,12 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
         tabIndex={-1}
         aria-label="Page outline"
         // Keyboard: focus goes back to the rail. Finger: nowhere, so no focus box is left on the rail.
-        onClose={() => (byTouch.current ? button.current?.blur() : button.current?.focus({ preventScroll: true }))}
+        onClose={() => {
+          void hide(); // closed with Esc: its step in the history goes too
+          return (byTouch.current ? button.current?.blur() : button.current?.focus({ preventScroll: true }));
+        }}
         // Clicks on the dim area outside the card land on the <dialog> itself: close.
-        onClick={(e) => e.target === e.currentTarget && close()}
+        onClick={(e) => e.target === e.currentTarget && void hide()}
         // Centred between the top of the screen and the bottom bar, as tall as it needs (compact rows, ~420px), so the
         // whole list fits on phones without scrolling and stays near the thumb.
         className="fixed inset-auto bottom-[calc(64px_+_env(safe-area-inset-bottom))] right-2.5 top-2.5 mx-0 my-auto h-fit max-h-[calc(100dvh_-_74px_-_env(safe-area-inset-bottom))] w-56 overflow-y-auto overscroll-contain rounded-2xl border outline-none! border-white/10 bg-navy-raised p-0 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop:bg-black/45"
@@ -198,7 +188,7 @@ export function ScrollRail({ items }: { items: RailItem[] }) {
                 <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => jumpTo(dialog.current, item.id)}
+                    onClick={() => void jumpTo(hide(), item.id)}
                     aria-current={on ? "location" : undefined}
                     // Compact rows (Brian, 2026-11-15): the whole list sits near the middle, within thumb reach.
                     className={`flex w-full items-center gap-2.5 rounded-lg text-left leading-5 ${

@@ -3,36 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { openTimelineEntry } from "./timeline-item";
 import { glowOnLanding } from "./land-glow";
+import { useCurrent } from "./use-current";
 
 type NavItem = { href: string; label: string; short?: string };
 
 // Which section is in view. Works without JS too (plain anchor links).
 function useActive(items: NavItem[]) {
-  const [active, setActive] = useState<string>(items[0]?.href ?? "");
-
-  useEffect(() => {
-    const sections = items
-      .map((i) => document.querySelector<HTMLElement>(i.href))
-      .filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(`#${visible[0].target.id}`);
-      },
-      { rootMargin: "-20% 0px -60% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, [items]);
-
-  return active;
+  const [current, pick] = useCurrent(items.map((i) => i.href.slice(1)), 0.25, 200);
+  return [`#${current}`, (href: string) => pick(href.slice(1))] as const;
 }
 
 // Phones and tablets: a bar fixed to the bottom of the screen, like an app's tab bar.
 export function BottomNav({ items }: { items: NavItem[] }) {
-  const active = useActive(items);
+  const [active, light] = useActive(items);
   const bar = useRef<HTMLElement>(null);
   // Firefox leaves a link that is already partly on screen where it is, so Tab could stop on one half hidden under
   // this bar (a11y BT-01 follow-up, 2026-12-08). Keyboard focus only; the bar, the rail and pop-ups are left alone.
@@ -65,6 +48,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
             <li key={n.href}>
               <a
                 href={n.href}
+                onClick={() => light(n.href)}
                 aria-current={on ? "location" : undefined}
                 // 11px on phones 360px and narrower, so all four fit with a reader's text spacing (BT-11, V7-3 B, 2026-12-08)
                 className={`relative block px-1.5 py-4 font-mono text-[13px] font-semibold uppercase tracking-wide max-[361px]:text-[11px] sm:text-sm ${on ? "text-accent" : "text-muted hover:text-ink"}`}
@@ -138,7 +122,7 @@ function useCurrentSub(subs: Record<string, SubItem[]>) {
 // Pointing at (or tabbing to) another section with ticks shows that section's column instead (Brian, 2026-11-15), so a
 // job can be picked straight from the Projects section; leaving the menu brings back the current section's column.
 export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<string, SubItem[]> }) {
-  const active = useActive(items);
+  const [active, light] = useActive(items);
   const [currentSub, pick] = useCurrentSub(subs);
   const [peek, setPeek] = useState<string | null>(null);
   const shown = peek && subs[peek]?.length ? peek : active;
@@ -233,6 +217,7 @@ export function SideNav({ items, subs = {} }: { items: NavItem[]; subs?: Record<
             >
               <a
                 href={item.href}
+                onClick={() => light(item.href)}
                 // Only the name and line switch columns (not the empty row beside them), so moving the mouse slantwise
                 // to a far tick of a tall column (Projects) can't switch to the next section on the way.
                 onMouseEnter={() => setPeek(item.href)}
