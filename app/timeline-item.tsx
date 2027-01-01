@@ -22,6 +22,9 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
   const points = t.points ?? [];
   const open = touched ?? laptop;
   const toggle = () => setOpen(!open);
+  const onEntry = () => {
+    if (!window.getSelection()?.toString()) toggle(); // don't fold while selecting text
+  };
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const on = () => setLaptop(mq.matches);
@@ -51,7 +54,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
         aria-hidden
         className={`absolute -left-[2.4rem] top-1.5 h-3 w-3 rounded-full ring-4 ring-navy ${t.kind === "work" ? "bg-accent" : "bg-ink"}`}
       />
-      <div onClick={points.length ? toggle : undefined} className={points.length ? "cursor-pointer" : undefined}>
+      <div onClick={points.length ? onEntry : undefined} className={points.length ? "cursor-pointer" : undefined}>
         <p className="font-mono text-sm uppercase tracking-wider text-muted">
           {t.dates}&nbsp;· {t.kind === "work" ? "Work" : "Education"}
         </p>
@@ -83,7 +86,7 @@ export function TimelineItem({ t, anchor }: { t: Entry; anchor?: string }) {
         </p>
       </div>
       {points.length > 0 && (
-        <ul id={id} className={`mt-3 space-y-2 leading-relaxed ${touched === null ? "hidden lg:block" : open ? "" : "hidden"}`}>
+        <ul id={id} className={`mt-3 space-y-2 leading-relaxed ${touched === null ? "hidden lg:block print:block" : open ? "" : "hidden"}`}>
           {points.map((pt) => (
             <li key={pt} className="relative pl-5">
               <span aria-hidden className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rotate-45 bg-accent" />

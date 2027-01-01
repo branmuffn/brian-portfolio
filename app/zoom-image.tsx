@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { PanelOpen } from "./clickable-card";
 
 type Props = { src: string; alt: string; width: number; height: number; sizes: string; className?: string; style?: React.CSSProperties; first?: boolean };
 
@@ -18,6 +19,8 @@ const PAN: Record<string, [number, number]> = { ArrowLeft: [-10, 0], ArrowRight:
 export function ZoomImage({ src, alt, width, height, sizes, className = "", style, first = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [zoomed, setZoomed] = useState(false);
+  const opened = useContext(PanelOpen);
+  if (zoomed && !opened) setZoomed(false); // the panel closed while zoomed: it opens again with the whole picture
   const [sharp, setSharp] = useState(false); // zoomed at least once: the full-size picture
   const [origin, setOrigin] = useState({ x: 50, y: 50 }); // the point that stays put, in % of the image
   const touch = useRef({ active: false, moved: false, x: 0, y: 0, ox: 50, oy: 50 });

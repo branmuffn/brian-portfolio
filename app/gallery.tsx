@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useContext, useEffect, useRef, useState } from "react";
 import type { Clip, Shot } from "./content";
-import { PanelOpen } from "./clickable-card";
+import { PanelOpen, pinched } from "./clickable-card";
 import { posterFor, warm, warmPoster } from "./warm";
 import { ZoomImage } from "./zoom-image";
 import { Glyph } from "./glyph";
@@ -114,6 +114,7 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
   const [i, setI] = useState(0);
   const [video, setVideo] = useState(false); // the video tour is showing instead of the screenshots
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const keyed = useRef(false); // an arrow key was pressed on the picture itself
   const n = shots.length;
   const Shot = plain ? Plain : ZoomImage;
   // An open panel fetches the next screenshot (and the video's still picture) as soon as the current one is here, so an
@@ -132,6 +133,13 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
     now.addEventListener("load", ahead, { once: true });
     return () => now.removeEventListener("load", ahead);
   }, [opened, next, sizes, clip, n]);
+  // Each screenshot is its own button, so the one with the keyboard's focus is gone once an arrow key changes it: the new one
+  // takes the focus, and the next arrow key works too.
+  useEffect(() => {
+    if (!keyed.current) return;
+    keyed.current = false;
+    view.current?.querySelector<HTMLElement>("[aria-pressed]")?.focus({ preventScroll: true });
+  }, [i]);
   const cur = video && clip ? { title: "Video tour", caption: clip.caption } : shots[i];
   const caption = captions && cur.caption && (
     // min-h: room for two lines, so switching pictures doesn't make the panel jump
@@ -201,11 +209,14 @@ export function Gallery({ shots, label, sizes, className = "", style, plain = fa
         className="group/gal relative"
         onPointerEnter={(e) => plain && e.pointerType === "mouse" && warm(next, sizes)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") go(-1);
-          if (e.key === "ArrowRight") go(1);
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          keyed.current = (e.target as HTMLElement).hasAttribute("aria-pressed");
+          go(e.key === "ArrowLeft" ? -1 : 1);
         }}
         onTouchStart={(e) => {
-          if (!zoomedIn(e.target)) touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          // One finger only: two are making the page bigger, not swiping.
+          const one = e.touches.length === 1 && !zoomedIn(e.target) && !pinched();
+          touch.current = one ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
         }}
         onTouchEnd={(e) => {
           const s = touch.current;

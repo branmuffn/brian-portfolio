@@ -64,7 +64,12 @@ body {
 :focus-visible {
   outline: 2px solid #f2b45a;
   outline-offset: 3px;
-  border-radius: 4px;
+}
+/* In the base layer, so a part with its own corners keeps them (a round arrow turned square once Tab reached it). */
+@layer base {
+  :focus-visible {
+    border-radius: 4px;
+  }
 }
 
 /* Landing glow (Brian picked G1, 2026-11-16): the project card or job you jump to gets an amber ring that fades.
