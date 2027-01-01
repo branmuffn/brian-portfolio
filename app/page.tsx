@@ -272,10 +272,12 @@ function Tile({ p }: { p: Project }) {
       {p.metric ? (
         <div>
           <p className="text-5xl font-bold tracking-tight text-accent max-sm:text-[1.7rem]">{p.metric.value}</p>
-          <p className="mt-2 text-sm font-medium text-muted max-sm:mt-0.5 max-sm:text-[0.6rem] max-sm:leading-tight">{p.metric.label}</p>
+          <p className="mt-2 text-sm font-medium text-muted max-sm:mt-0.5 max-sm:text-xs max-sm:leading-tight">
+            {p.metric.short ? <><span className="sm:hidden">{p.metric.short}</span><span className="max-sm:hidden">{p.metric.label}</span></> : p.metric.label}
+          </p>
         </div>
       ) : (
-        <p className="font-mono text-lg font-semibold uppercase tracking-wider text-accent max-sm:text-[0.6rem] max-sm:leading-tight">{keepDots(p.tools?.join(" · ") ?? "")}</p>
+        <p className="font-mono text-lg font-semibold uppercase tracking-wider text-accent max-sm:text-xs max-sm:leading-tight">{keepDots(p.tools?.join(" · ") ?? "")}</p>
       )}
     </div>
   );
@@ -317,12 +319,12 @@ function ProjectCard({ p }: { p: Project }) {
       <div className="relative max-sm:row-span-2 max-sm:[&_button]:hidden">
         {p.shots ? <Gallery plain shots={p.shots} label={p.title} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 8rem" /> : <Tile p={p} />}
         {(p.cardBadge ?? p.status) && (
-          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:left-1.5 max-sm:top-1.5 max-sm:px-1.5 max-sm:text-[0.62rem] max-sm:leading-snug">
+          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-navy/90 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/60 max-sm:left-1.5 max-sm:top-1.5 max-sm:px-1.5 max-sm:tracking-wide max-sm:leading-snug">
             {p.cardBadge ?? p.status}
           </span>
         )}
       </div>
-      <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:text-[0.68rem]">{keepDots(p.context)}</p>
+      <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted max-sm:mt-0 max-sm:tracking-normal">{keepDots(p.context)}</p>
       <div className="mt-1 max-sm:[&_h3]:text-lg">
         <ProjectTitle p={p} size="md" linked={false} />
       </div>

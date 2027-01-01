@@ -71,7 +71,7 @@ export type Project = {
   oneLine: string; // the card on the main page: one short sentence
   summary?: string; // the panel: about two lines
   details?: string[]; // panel bullets, max 3; projects with screenshots use captions instead
-  metric?: { value: string; label: string };
+  metric?: { value: string; label: string; short?: string }; // short: for the small picture on a phone
   tools?: string[]; // "Built with": the 3-4 main pieces, not a skills claim
   status?: string; // badge on the card (not repeated in the panel)
   cardBadge?: string; // replaces `status` on the card when there is something better to show
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     context: "TD Bank · Summer 2026",
     oneLine: "Found the small slice of card accounts behind an outsized share of fraud losses.",
     summary: "Investigated synthetic identity fraud in the Target Circle Card portfolio using portfolio and credit bureau data.",
-    metric: { value: "~7%", label: "of loss dollars came from ~0.25% of accounts" },
+    metric: { value: "~7%", label: "of loss dollars came from ~0.25% of accounts", short: "of losses from ~0.25% of accounts" },
     tools: ["Python", "SQL", "SAS"],
   },
   {
