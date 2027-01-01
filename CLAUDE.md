@@ -90,7 +90,7 @@ Phone-width screenshot: headless Chrome won't go below ~500px wide, so load the 
   "Details" button at its bottom right (`data-open-details` in `app/clickable-card.tsx`; focus returns to it on close). The first Esc zooms a zoomed
   screenshot back out, the second closes the panel. Screenshot dots are not Tab stops (`tabIndex={-1}`; the arrows and
   arrow keys move). Icons (‹ › ✕ ↗ and the timeline chevron) are drawn SVGs from `app/glyph.tsx`, never typed
-  characters. A project's first link `note` (e.g. the Streamlit "may take ~30 s to wake") also shows beside the card's link line.
+  characters. A project's first link `note` (e.g. the Streamlit "~30 s to wake") also shows beside the card's link line.
 - **Card = one action (second look point 1, 2026-12-16):** the whole card, title included, opens the panel; the card
   title is plain text (the panel title still links out). The first link is its own line at the bottom left of the card,
   "Try the demo" with ↗ (OnBoard: "See the winners", set by `cardLink` in `content.ts`), new tab, and a tap on it never

@@ -66,6 +66,8 @@ export type Clip = { src: string; poster: string; seconds: number; caption: stri
 
 export type Project = {
   title: string;
+  /** A shorter title for the card on a phone, where it stands beside the picture. */
+  cardTitle?: string;
   titleBreaks?: string; // the title with soft hyphens (\u00ad) where a long name may break on phones under 375px (browsers never hyphenate capitalized words)
   context: string;
   /** The longer line inside the project window. */
@@ -191,7 +193,8 @@ export const projects: Project[] = [
   {
     title: "Downstream",
     titleBreaks: "Down\u00adstream",
-    context: "Proposed OMSA capstone with Frontier Commons and IFI",
+    context: "Proposed OMSA capstone",
+    windowContext: "Proposed OMSA capstone with Frontier Commons and IFI",
     status: "In progress",
     oneLine: "Shows IFI which U.S. cities to check on when a crisis hits international students' home countries.",
     summary:
@@ -228,8 +231,10 @@ export const projects: Project[] = [
   },
   {
     title: "Pledge reconciliation dashboard",
+    cardTitle: "Pledge dashboard", // beside the small picture on a phone (Brian, 2027-01-01: the long one left a gap under the picture)
     navLabel: "Pledge dashboard",
-    context: "Frontier Commons Technical Challenge · Aug 2026",
+    context: "Technical Challenge", // one line beside the picture on a phone
+    windowContext: "Frontier Commons Technical Challenge · Aug 2026",
     oneLine: "Checks donors' pledges against their actual gifts to show how much support is really committed.",
     summary:
       "A Streamlit dashboard that checks donors' stated pledges against their actual gift history, from a deliberately messy ledger with four currencies and mixed formats.",
@@ -242,7 +247,7 @@ export const projects: Project[] = [
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
     tools: ["Python", "pandas", "Streamlit"],
     links: [
-      { href: "https://klrju2rpjcgffbf5yktsqp.streamlit.app/", label: "Try the demo", note: "may take ~30 s to wake" },
+      { href: "https://klrju2rpjcgffbf5yktsqp.streamlit.app/", label: "Try the demo", note: "~30 s to wake" },
       { href: "https://github.com/branmuffn/fc-dashboard", label: "GitHub" },
     ],
   },

@@ -127,7 +127,7 @@ function ProjectTitle({ p, size, linked = true }: { p: Project; size: "lg" | "md
           <NewTab />
         </a>
       ) : (
-        p.title
+        p.cardTitle ? <><span className="sm:hidden">{p.cardTitle}</span><span className="max-sm:hidden">{p.title}</span></> : p.title
       )}
     </h3>
   );
