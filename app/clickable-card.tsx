@@ -202,7 +202,13 @@ export function ClickableCard({
   // Opened by early-taps.ts before this script was ready: take it over. From here on the card answers by itself.
   useEffect(() => {
     if (card.current) card.current.dataset.ready = "";
-    if (dialog.current?.open) settle();
+    if (dialog.current?.open) return settle();
+    // A link to one project (yourpage/#project-scribe-bot) shows the card and its window at once; Close leads to the page.
+    if (!id || !panel || window.location.hash !== `#${id}` || !dialog.current) return;
+    card.current?.scrollIntoView({ behavior: "instant", block: "start" }); // before Back's extra step: closing returns to this place
+    dialog.current.showModal();
+    settle();
+    sheet.current!.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the card becomes ready
   }, []);
 
