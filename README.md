@@ -4,7 +4,7 @@ My personal portfolio site, built during the Frontier Commons Build Bootcamp.
 
 Live: https://briantea.vercel.app
 
-**Coming back to this project?** See [RESTART.md](RESTART.md) for how to restart, where everything lives, and what to say to Claude.
+**Coming back to this project?** See [docs/RESTART.md](docs/RESTART.md) for how to restart, where everything lives, and what to say to Claude.
 
 ## Stack
 
