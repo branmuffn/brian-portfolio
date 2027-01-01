@@ -227,7 +227,7 @@ function ProjectPanel({ p }: { p: Project }) {
   return (
     <div>
       <div className="pr-32 max-sm:pr-14">
-        <p className="font-mono text-sm uppercase tracking-wider text-muted max-sm:text-xs">{keepDots(p.context)}</p>
+        <p className="font-mono text-sm uppercase tracking-wider text-muted max-sm:text-xs">{keepDots(p.windowContext ?? p.context)}</p>
         <div className="mt-1">
           <ProjectTitle p={p} size="lg" />
         </div>

@@ -68,6 +68,8 @@ export type Project = {
   title: string;
   titleBreaks?: string; // the title with soft hyphens (\u00ad) where a long name may break on phones under 375px (browsers never hyphenate capitalized words)
   context: string;
+  /** The longer line inside the project window. */
+  windowContext?: string;
   oneLine: string; // the card on the main page: one short sentence
   summary?: string; // the panel: about two lines
   details?: string[]; // panel bullets, max 3; projects with screenshots use captions instead
@@ -93,6 +95,7 @@ export const projects: Project[] = [
     title: "OnBoard",
     titleBreaks: "On\u00adBoard",
     context: "Gloo AI Hackathon 2026 · Team project",
+    windowContext: "Frontier Commons · Gloo AI Hackathon 2026 · Team project", // only inside the window (Brian, 2026-12-31)
     award: "Winner, Best of the Ministry Track · $20,000 team prize",
     status: "In progress",
     cardBadge: "Winner",
