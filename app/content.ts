@@ -242,7 +242,7 @@ export const projects: Project[] = [
     shots: [
       desk(pledgeDashboard.src, "Pledge reconciliation dashboard showing valid monthly support, goal progress and excluded pledges", "Summary", "Monthly support and goal progress, judged from actual gifts rather than the ledger's status column."),
       desk(pledgeBreakdown.src, "Pledge dashboard: every pledge by result, with the monthly value it represents", "Where the pledges went", "Every pledge gets one result, with the monthly value it represents."),
-      desk(pledgeLapsed.src, "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40 tests."),
+      desk(pledgeLapsed.src, "Pledge dashboard: the lapsed pledges table, with days since each donor's last gift (sample data)", "Lapsed pledges", "Every excluded pledge is listed with its last gift, so no row disappears. Covered by 40+ tests."),
     ],
     metric: { value: "71.8%", label: "of the $7,500 monthly goal is actually backed by recent gifts" },
     tools: ["Python", "pandas", "Streamlit"],
