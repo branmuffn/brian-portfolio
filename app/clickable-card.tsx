@@ -208,8 +208,12 @@ export function ClickableCard({
     if (dialog.current?.open) return settle();
     // A link to one project (yourpage/#project-scribe-bot) shows the card and its window at once; Close leads to the page.
     if (!id || !panel || window.location.hash !== `#${id}` || !dialog.current) return;
+    // Only for somebody who came through the link: the side menu writes the same address, and a reload must not open a window.
+    const came = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (came && came.type !== "navigate") return;
     card.current?.scrollIntoView({ behavior: "instant", block: "start" }); // before Back's extra step: closing returns to this place
     dialog.current.showModal();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the window is opened from outside React, once
     settle();
     sheet.current!.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the card becomes ready
