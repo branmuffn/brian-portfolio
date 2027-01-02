@@ -4,20 +4,21 @@ import { getImageProps } from "next/image";
 // tap). getImageProps gives the same addresses and sizes as <Image>, so the browser picks the very file the page will show
 // and finds it already there. Low priority: it never holds up something the visitor is waiting for.
 type Pic = { src: string; width: number; height: number };
-const asked = new Map<string, HTMLImageElement>();
+const asked = new Map<string, HTMLImageElement>(); // by picture and size: a card's small one is not the panel's big one
 
 // Phones set to save data get pictures only when they are needed.
 export const mayWarm = () => !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
 export function warm({ src, width, height }: Pic, sizes: string) {
-  if (asked.has(src) || !mayWarm()) return;
+  const key = `${src} ${sizes}`;
+  if (asked.has(key) || !mayWarm()) return;
   const { props } = getImageProps({ src, width, height, sizes, alt: "" });
   const img = new window.Image();
   img.fetchPriority = "low";
   img.sizes = sizes;
   img.srcset = props.srcSet ?? "";
   img.src = props.src;
-  asked.set(src, img);
+  asked.set(key, img);
 }
 
 // A video's still picture, made small like the screenshots (a third of the file it was).

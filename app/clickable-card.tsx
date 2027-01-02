@@ -8,6 +8,9 @@ import { mayWarm } from "./warm";
 // Tells what is inside a panel (the Gallery) that the panel is open, so it can fetch its next picture ahead of time.
 export const PanelOpen = createContext(false);
 
+// The visitor has made the page bigger with two fingers: one finger now moves around in it, so no swipe counts.
+export const pinched = () => (window.visualViewport?.scale ?? 1) > 1.01;
+
 // A project card. Clicking anywhere on it (title included; only its outside link is skipped)
 // opens a panel with the whole project on one screen. The panel grows out of the card and
 // shrinks back into it on close. Esc, the Close button, or a click outside the panel closes it. On touch screens a
@@ -231,8 +234,9 @@ export function ClickableCard({
   // and it slides away, otherwise it springs back.
   const onTouchStart = (e: TouchEvent) => {
     const el = sheet.current;
+    if (el && pull.current?.on) el.style.transform = ""; // a second finger landed halfway: the panel goes back to its place
     pull.current = null;
-    if (!el || e.touches.length !== 1 || el.scrollTop > 0 || closing.current) return;
+    if (!el || e.touches.length !== 1 || el.scrollTop > 0 || closing.current || pinched()) return;
     if (el.querySelector('[aria-pressed="true"]')) return; // a zoomed screenshot keeps its own gestures
     const t = e.touches[0];
     pull.current = { x: t.clientX, y: t.clientY, t: performance.now(), dy: 0, on: null };

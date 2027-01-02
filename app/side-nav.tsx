@@ -38,7 +38,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
     <nav
       ref={bar}
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-navy/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden land:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-navy/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden land:hidden print:hidden"
     >
       {/* flex-wrap: with very big phone text the four names take two rows instead of running off the screen (2026-12-08) */}
       <ul className="mx-auto flex max-w-xl flex-wrap justify-between px-2">

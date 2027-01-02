@@ -127,7 +127,7 @@ function ProjectTitle({ p, size, linked = true }: { p: Project; size: "lg" | "md
           <NewTab />
         </a>
       ) : (
-        p.cardTitle ? <><span className="sm:hidden">{p.cardTitle}</span><span className="max-sm:hidden">{p.title}</span></> : p.title
+        p.cardTitle ? <><span className="sm:hidden">{p.cardTitle}</span><span className="max-sm:hidden">{p.title}</span></> : p.titleBreaks ?? p.title
       )}
     </h3>
   );
@@ -344,7 +344,7 @@ export default function Home() {
       />
       <a
         href="#content"
-        className="sr-only z-50 rounded bg-accent px-4 py-2 font-semibold text-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded bg-accent px-4 py-2 font-semibold text-navy focus:not-sr-only focus:px-4 focus:py-2 focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
@@ -362,7 +362,7 @@ export default function Home() {
               src={headshot}
               alt="Headshot of Brian Tea"
               priority
-              sizes="224px"
+              sizes="(max-width: 639.98px) 98px, 224px"
               className="h-[184px] w-[184px] rounded-full lg:h-[224px] lg:w-[224px] lg:[@media(max-height:880px)]:h-[160px] lg:[@media(max-height:880px)]:w-[160px] lg:[@media(max-height:760px)]:h-[112px]! lg:[@media(max-height:760px)]:w-[112px]! lg:max-xl:[@media(max-height:740px)]:h-[112px]! lg:max-xl:[@media(max-height:740px)]:w-[112px]! land:row-span-2 land:h-[64px]! land:w-[64px]! land:ring-offset-2 object-cover object-top ring-2 ring-accent/70 ring-offset-4 ring-offset-navy"
             />
             <h1 className="mt-8 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:max-xl:mt-6 lg:max-xl:text-4xl lg:[@media(max-height:760px)]:mt-5 lg:[@media(max-height:760px)]:text-4xl land:mt-0 land:self-end land:text-[1.6rem]">{profile.name}</h1>
